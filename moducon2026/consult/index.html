@@ -126,7 +126,7 @@
 
       <fieldset id="slotField" hidden>
         <legend>상담 시간<span class="req">*</span></legend>
-        <p class="late">⏰ 예약 시간에서 5분이 지나도 오지 않으면 예약이 취소되고 다음 분께 순서가 넘어가요.</p>
+        <p class="late">⏰ 예약 시간에서 5분이 지나도 오지 않으면 관리자가 예약을 취소하고, 그 자리는 빈자리로 다시 열려요.</p>
         <p class="slot-group">오전 · 10:00 ~ 13:00</p>
         <div class="slots" id="slotsAm"></div>
         <p class="slot-group">오후 · 15:00 ~ 17:00</p>
@@ -516,7 +516,7 @@ function showDone(d) {
     : `<div><b>연락</b>12월 14일부터 순차 연락</div><div><b>희망 시간</b>${esc(d.callTime)}</div>`)
     + `<div><b>주제</b>${esc(d.topics.join(', '))}</div><div><b>이름</b>${esc(d.name)}</div>`;
   $('#doneMsg').innerHTML = onsite
-    ? '예약 시간에 부스로 와서 이름을 말씀해 주세요.<br>상담 후 모두의연구소 굿즈를 드려요.<span class="late" style="display:block;margin-top:14px;text-align:left">⏰ 예약 시간에서 <b>5분</b>이 지나도 오지 않으면 예약이 취소돼요. 늦을 것 같으면 부스 스태프에게 미리 알려 주세요.</span>'
+    ? '예약 시간에 부스로 와서 이름을 말씀해 주세요.<br>상담 후 모두의연구소 굿즈를 드려요.<span class="late" style="display:block;margin-top:14px;text-align:left">⏰ 예약 시간에서 <b>5분</b>이 지나도 오지 않으면 관리자가 예약을 취소하고, 그 자리는 빈자리로 다시 열려요. 늦을 것 같으면 부스 스태프에게 미리 알려 주세요.</span>'
     : '신청해 주셔서 감사합니다.<br>담당자가 남겨 주신 번호로 연락드릴게요.';
   $('#done').hidden = false;
   $('#done').scrollIntoView({ behavior: 'smooth', block: 'start' });
