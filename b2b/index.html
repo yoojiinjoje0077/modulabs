@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ga4-measurement-id" content="G-5VD787JWYW">
 <title>클래스 기업교육 문의 | 모두의연구소</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -434,6 +435,30 @@ const COURSES = {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const form = $("#form");
 
+/* GA4 — reco 사이트 공용 측정 ID(맨 위 meta). 개인정보(이름·연락처·이메일)는 보내지 않는다 */
+const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+window.dataLayer = window.dataLayer || [];
+window.gtag = function(){ dataLayer.push(arguments); };
+if (/^G-[A-Z0-9]+$/.test(measurementId)) {
+  gtag("js", new Date());
+  gtag("config", measurementId);
+  const s = document.createElement("script"); s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+  document.head.appendChild(s);
+}
+const track = (name, params = {}) => gtag("event", name, Object.assign({ page_section: "class_b2b_inquiry" }, params));
+track("b2b_page_view");
+
+/* 들어온 UTM 보존 — 시트에도 함께 저장 (없으면 직접 유입) */
+const qs = new URLSearchParams(location.search);
+const UTM = {};
+["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(k => UTM[k] = qs.get(k) || "");
+if (!UTM.utm_source) UTM.utm_source = "(direct)";
+
+/* 처음 입력을 시작한 순간 한 번 */
+let started = false;
+form.addEventListener("input", () => { if (!started) { started = true; track("b2b_form_start"); } });
+
 /* 희망 완료 시기: 다음 분기부터 6개 분기 */
 (() => {
   const now = new Date(); let y = now.getFullYear(), q = Math.floor(now.getMonth() / 3) + 1;
@@ -476,7 +501,7 @@ function applyType() {
   $("#lastNum").textContent = t ? 5 : 4;
 }
 form.addEventListener("change", e => {
-  if (e.target.name === "문의 유형") applyType();
+  if (e.target.name === "문의 유형") { applyType(); track("b2b_type_select", { inquiry_type: e.target.value }); }
   const f = e.target.closest(".field"); if (f) f.classList.remove("bad");
 });
 form.addEventListener("input", e => { const f = e.target.closest(".field"); if (f) f.classList.remove("bad"); });
@@ -519,7 +544,11 @@ function check() {
     }
     if (!ok) { f.classList.add("bad"); first = first || f; }
   });
-  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (first) {
+    first.scrollIntoView({ behavior: "smooth", block: "center" });
+    track("b2b_submit_error", { error_count: $$(".field.bad").length,
+      first_error: (first.querySelector("label.f, .err") || {}).textContent?.replace(/[*()]|여러 개 가능/g, "").trim().slice(0, 40) || "" });
+  }
   return !first;
 }
 
@@ -539,6 +568,7 @@ function collect() {
   data["원하는 결과물"] = many("원하는 결과물");
   ["희망 분량","희망 완료 시기","참고 자료","예산","방문 경로","추가 사항"].forEach(n => data[n] = val(n));
   data["마케팅 수신 동의"] = $("#agreeMkt").checked ? "동의" : "미동의";
+  Object.assign(data, UTM);
   return data;
 }
 
@@ -548,6 +578,9 @@ form.addEventListener("submit", async e => {
   if (!check()) return;
   const data = collect(), btn = $("#submitBtn");
   btn.disabled = true; btn.textContent = "접수하는 중…";
+  track("b2b_submit", { inquiry_type: data["문의 유형"], interest_fields: data["관심 분야"],
+    course_count: data["관심 과정"] ? data["관심 과정"].split(", ").length : 0,
+    company_type: data["기업유형"], people: data["교육 인원"], budget: data["예산"], test_mode: !SHEET_URL });
   try {
     if (SHEET_URL) {
       await fetch(SHEET_URL, { method: "POST", mode: "no-cors",
