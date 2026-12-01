@@ -394,7 +394,7 @@
    설치안내.md 대로 Apps Script 를 배포한 뒤 나온 주소(…/exec)를 따옴표 안에 붙여 넣으세요.
    비워 두면 «테스트 모드»로, 접수 내용을 화면에만 보여 줍니다.
    ─────────────────────────────────────────────── */
-const SHEET_URL = "";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwZdgBicgoX2QTnIyqNlNG-2LeHONfiOUhOSHm-F_Fvl01WRRfBH8Qkc2u_dLH8YYsGzw/exec";   // Apps Script «모두콘 2026 클래스팀 접수 (b2b·상담)»
 
 /* ② 대여 과정 목록 — B2B 추천 과정 21개(2026-11 기준). 바뀌면 여기만 고치세요.
    묶음 이름이 그대로 3번 질문 «관심 분야»의 보기가 됩니다. */
@@ -454,6 +454,8 @@ const qs = new URLSearchParams(location.search);
 const UTM = {};
 ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(k => UTM[k] = qs.get(k) || "");
 if (!UTM.utm_source) UTM.utm_source = "(direct)";
+/* 같은 사이트 안에서 넘어온 경우(예: 모두콘 상담 신청 → ?ref=moducon_consult)는 UTM 대신 ref 로 구분 */
+if (UTM.utm_source === "(direct)" && qs.get("ref")) { UTM.utm_source = "(internal)"; UTM.utm_content = qs.get("ref").replace(/[^a-z0-9_]/gi, "").slice(0, 40); }
 
 /* 처음 입력을 시작한 순간 한 번 */
 let started = false;
@@ -558,6 +560,7 @@ function collect() {
   const visible = el => !el.closest(".hide");
   const val = n => { const el = form.elements[n]; return el && visible(el) ? (el.value || "").trim() : ""; };
   const many = n => $$(`input[name="${n}"]:checked`).filter(visible).map(e => e.value).join(", ");
+  data._form = "b2b";
   data["문의 유형"] = t;
   ["기업명","기업유형","성함","부서명","직급","연락처","회사 이메일","교육 인원","시작 희망 시기","교육 대상"].forEach(n => data[n] = val(n));
   data["관심 분야"] = many("관심 분야");
