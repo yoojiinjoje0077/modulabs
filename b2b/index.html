@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클래스 기업교육 문의 | 모두의연구소</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* ── 여기만 바꾸면 색이 바뀝니다 ── */
+  :root{
+    --coral:#F7585C; --coral-dark:#E2474B; --coral-soft:#FFF1F1;
+    --ink:#1F2937; --sub:#6B7280; --line:#E5E7EB; --bg:#F5F6F8; --white:#fff; --error:#DC2626;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 16px 80px}
+  .card{background:var(--white);border-radius:16px;padding:44px 48px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  @media (max-width:600px){.card{padding:28px 20px}.wrap{padding-top:16px}}
+
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--coral);font-size:17px;letter-spacing:-.02em}
+  .brand span{color:var(--ink);font-weight:600;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  h1{font-size:24px;line-height:1.4;margin:22px 0 8px;letter-spacing:-.02em}
+  .lead{color:var(--sub);margin:0 0 8px}
+
+  .sec{margin-top:40px}
+  .sec-title{font-size:17px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .sec-title .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--coral);color:#fff;font-size:13px}
+  .sec-desc{color:var(--sub);font-size:13.5px;margin:0 0 18px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+  .grid.three{grid-template-columns:1fr 1fr 1fr}
+  .full{grid-column:1/-1}
+  @media (max-width:600px){.grid,.grid.three{grid-template-columns:1fr}}
+
+  label.f{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+  .req{color:var(--coral);margin-left:2px}
+  .opt{color:var(--sub);font-weight:400;font-size:12.5px;margin-left:4px}
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=url],input[type=month],select,textarea{
+    width:100%;border:1px solid var(--line);border-radius:8px;background:var(--white);
+    padding:11px 12px;font:inherit;color:var(--ink);transition:border-color .15s, box-shadow .15s}
+  textarea{resize:vertical;min-height:96px}
+  input::placeholder,textarea::placeholder{color:#9CA3AF}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-soft)}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  select:invalid{color:#9CA3AF}
+  .hint{font-size:12.5px;color:var(--sub);margin-top:6px}
+  .err{display:none;font-size:12.5px;color:var(--error);margin-top:6px}
+  .bad input,.bad select,.bad textarea{border-color:var(--error)}
+  .bad .err{display:block}
+  .bad .choices,.bad .chips,.bad .courses{outline:1px solid var(--error);outline-offset:6px;border-radius:8px}
+
+  /* 문의 유형 카드 */
+  .types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:600px){.types{grid-template-columns:1fr;gap:8px}
+    .type{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:center;padding:12px 14px}
+    .type .ic{grid-row:1/3;font-size:22px}.type b{margin:0}}
+  .type{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:18px 16px;cursor:pointer;transition:.15s;background:var(--white)}
+  .type:hover{border-color:#F9A4A6}
+  .type input{position:absolute;opacity:0;pointer-events:none}
+  .type .ic{font-size:24px}
+  .type b{display:block;margin:8px 0 4px;font-size:15px}
+  .type small{color:var(--sub);font-size:12.5px;line-height:1.5;display:block}
+  .type:has(input:checked){border-color:var(--coral);background:var(--coral-soft)}
+  .type:has(input:focus-visible){box-shadow:0 0 0 3px var(--coral-soft)}
+
+  /* 체크 칩 */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0}
+  .chip span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;transition:.15s;background:var(--white)}
+  .chip input:checked+span{border-color:var(--coral);background:var(--coral-soft);color:var(--coral-dark);font-weight:600}
+  .chip input:focus-visible+span{box-shadow:0 0 0 3px var(--coral-soft)}
+  .chip span::before{content:"";display:inline-block;width:13px;height:13px;margin:0 7px -2px 0;border:1.5px solid #9CA3AF;background:#fff;transition:.15s}
+  .chip input[type=radio]+span::before{border-radius:50%}
+  .chip input[type=checkbox]+span::before{border-radius:3px}
+  .chip input[type=radio]:checked+span::before{border-color:var(--coral);box-shadow:inset 0 0 0 3px #fff;background:var(--coral)}
+  .chip input[type=checkbox]:checked+span::before{border-color:var(--coral);background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' fill='none'%3E%3Cpath d='M1 4l2.5 2.5L9 1' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px no-repeat}
+
+  /* 과정 목록 */
+  .courses{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .group{border-top:1px solid var(--line)}
+  .group:first-child{border-top:0}
+  .group summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;background:#FAFAFB}
+  .group summary::-webkit-details-marker{display:none}
+  .group summary::after{content:"";width:10px;height:10px;border-right:1.5px solid var(--sub);border-bottom:1.5px solid var(--sub);transform:rotate(45deg);margin-top:-4px;transition:.15s}
+  .group[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+  .group .cnt{color:var(--coral);font-size:12.5px;margin-left:6px;font-weight:600}
+  .group ul{list-style:none;margin:0;padding:6px 8px 10px}
+  .group li label{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:8px;cursor:pointer;font-size:14px}
+  .group li label:hover{background:#FAFAFB}
+  .group li input{margin-top:3px;accent-color:var(--coral);width:16px;height:16px;flex:none}
+  .picked{font-size:13px;color:var(--sub);margin-top:8px}
+  .picked b{color:var(--coral)}
+
+  /* 동의 */
+  .agree{border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin-top:40px}
+  .agree label{display:flex;gap:10px;align-items:flex-start;padding:12px 0;cursor:pointer}
+  .agree label+label{border-top:1px solid var(--line)}
+  .agree input{margin-top:3px;accent-color:var(--coral);width:17px;height:17px;flex:none}
+  .agree p{margin:2px 0 0;font-size:12.5px;color:var(--sub)}
+  .agree .all{font-weight:700}
+
+  .counter{text-align:right;font-size:12px;color:var(--sub);margin-top:4px}
+  .submit{width:100%;margin-top:28px;border:0;border-radius:8px;background:var(--coral);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:15px;cursor:pointer;transition:.15s}
+  .submit:hover{background:var(--coral-dark)}
+  .submit:disabled{opacity:.6;cursor:wait}
+  .hide{display:none!important}
+  .hp{position:absolute;left:-9999px}
+
+  /* 완료 · 미리보기 */
+  .done{text-align:center;padding:40px 0}
+  .done .ic{font-size:48px}
+  .done h2{margin:12px 0 8px;font-size:22px}
+  .done p{color:var(--sub);margin:0}
+  .preview{margin-top:28px;text-align:left;border:1px dashed #F9A4A6;border-radius:12px;padding:16px 18px;background:#FFFAFA}
+  .preview h3{margin:0 0 6px;font-size:14px;color:var(--coral-dark)}
+  .preview p{font-size:12.5px;margin:0 0 10px}
+  .preview table{width:100%;border-collapse:collapse;font-size:13px}
+  .preview td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+  .preview td:first-child{color:var(--sub);white-space:nowrap;width:120px}
+  .again{margin-top:20px;border:1px solid var(--line);background:var(--white);border-radius:8px;padding:10px 18px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+
+<form id="form" novalidate>
+  <div class="brand">모두의연구소 <span>클래스</span></div>
+  <h1>임직원 AI 교육,<br>클래스팀과 상의해 보세요</h1>
+  <p class="lead">만들어진 온라인 강의를 바로 쓰거나, 우리 회사에 맞춘 강의를 새로 만들 수 있어요.<br>내용을 남겨 주시면 담당자가 확인하고 영업일 기준 2일 안에 연락드릴게요.</p>
+  <p class="hint"><span class="req" style="margin:0">*</span> 표시는 꼭 적어 주세요.</p>
+
+  <!-- 1. 문의 유형 -->
+  <div class="sec">
+    <p class="sec-title"><span class="num">1</span>어떤 도움이 필요하세요?<span class="req">*</span></p>
+    <p class="sec-desc">고르신 내용에 맞는 질문만 보여 드려요.</p>
+    <div class="field" data-req="radio" data-name="문의 유형">
+      <p class="err" style="margin:0 0 10px">문의 유형을 골라 주세요.</p>
+      <div class="types choices">
+        <label class="type"><input type="radio" name="문의 유형" value="과정 대여">
+          <div class="ic">📚</div><b>만들어진 과정 이용</b>
+          <small>클래스 온라인 강의(VOD)를 골라 임직원이 바로 수강해요.</small></label>
+        <label class="type"><input type="radio" name="문의 유형" value="맞춤 제작">
+          <div class="ic">🎬</div><b>맞춤형 과정 제작</b>
+          <small>우리 회사 업무·도구에 맞춘 강의를 새로 만들어요.</small></label>
+        <label class="type"><input type="radio" name="문의 유형" value="상담 후 결정">
+          <div class="ic">🤔</div><b>아직 잘 모르겠어요</b>
+          <small>상황을 알려주시면 알맞은 방법을 함께 찾아 드려요.</small></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 회사 · 담당자 -->
+  <div class="sec">
+    <p class="sec-title"><span class="num">2</span>회사와 담당자 정보</p>
+    <p class="sec-desc">상담 연락을 드릴 때만 사용해요.</p>
+    <div class="grid">
+      <div class="field" data-req="1">
+        <label class="f" for="company">기업·기관명<span class="req">*</span></label>
+        <input type="text" id="company" name="기업명" placeholder="예: 모두전자" autocomplete="organization">
+        <p class="err">기업·기관명을 적어 주세요.</p>
+      </div>
+      <div class="field" data-req="1">
+        <label class="f" for="ctype">기업 유형<span class="req">*</span></label>
+        <select id="ctype" name="기업유형" required>
+          <option value="" disabled selected>골라 주세요</option>
+          <option>대기업</option><option>중견기업</option><option>중소기업</option><option>스타트업</option>
+          <option>공공기관·지자체</option><option>대학·교육기관</option><option>협회·단체</option><option>기타</option>
+        </select>
+        <p class="err">기업 유형을 골라 주세요.</p>
+      </div>
+      <div class="field" data-req="1">
+        <label class="f" for="name">성함<span class="req">*</span></label>
+        <input type="text" id="name" name="성함" placeholder="예: 홍길동" autocomplete="name">
+        <p class="err">성함을 적어 주세요.</p>
+      </div>
+      <div class="field" data-req="1">
+        <label class="f" for="dept">부서명<span class="req">*</span></label>
+        <input type="text" id="dept" name="부서명" placeholder="예: 인재개발팀">
+        <p class="err">부서명을 적어 주세요.</p>
+      </div>
+      <div class="field" data-req="1">
+        <label class="f" for="pos">직급<span class="req">*</span></label>
+        <select id="pos" name="직급" required>
+          <option value="" disabled selected>골라 주세요</option>
+          <option>사원·주임</option><option>대리</option><option>과장</option><option>차장·팀장</option>
+          <option>부장</option><option>임원</option><option>대표</option><option>기타</option>
+        </select>
+        <p class="err">직급을 골라 주세요.</p>
+      </div>
+      <div class="field" data-req="phone">
+        <label class="f" for="phone">연락처<span class="req">*</span></label>
+        <input type="tel" id="phone" name="연락처" placeholder="예: 010-0000-0000" autocomplete="tel" inputmode="numeric">
+        <p class="err">연락 가능한 번호를 적어 주세요.</p>
+      </div>
+      <div class="field full" data-req="email">
+        <label class="f" for="email">회사 이메일<span class="req">*</span></label>
+        <input type="email" id="email" name="회사 이메일" placeholder="예: name@company.com" autocomplete="email">
+        <p class="err">이메일 주소를 확인해 주세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 교육 대상 -->
+  <div class="sec">
+    <p class="sec-title"><span class="num">3</span>교육 대상과 일정</p>
+    <p class="sec-desc">대상과 목표를 알면 알맞은 과정을 더 정확하게 추천해 드릴 수 있어요.</p>
+    <div class="grid">
+      <div class="field" data-req="1">
+        <label class="f" for="people">교육 인원<span class="req">*</span></label>
+        <select id="people" name="교육 인원" required>
+          <option value="" disabled selected>골라 주세요</option>
+          <option>30명 미만</option><option>30~100명</option><option>100~300명</option><option>300~1,000명</option><option>1,000명 이상</option><option>아직 미정</option>
+        </select>
+        <p class="err">교육 인원을 골라 주세요.</p>
+      </div>
+      <div class="field" data-req="1">
+        <label class="f" for="start">교육 시작 희망 시기<span class="req">*</span></label>
+        <select id="start" name="시작 희망 시기" required>
+          <option value="" disabled selected>골라 주세요</option>
+          <option>1개월 안</option><option>1~3개월 안</option><option>3~6개월 안</option><option>6개월 이후</option><option>아직 미정</option>
+        </select>
+        <p class="err">시작 시기를 골라 주세요.</p>
+      </div>
+      <div class="field full" data-req="1">
+        <label class="f" for="target">교육 대상 (부서 · 직무 · 연령대)<span class="req">*</span></label>
+        <input type="text" id="target" name="교육 대상" placeholder="예: 영업·마케팅 부서 비개발 직군, 30~40대">
+        <p class="err">교육 대상을 적어 주세요.</p>
+      </div>
+      <div class="field full" data-req="checks">
+        <label class="f">관심 분야<span class="req">*</span><span class="opt">(여러 개 가능)</span></label>
+        <div class="chips" id="fields"></div>
+        <p class="err">관심 분야를 하나 이상 골라 주세요.</p>
+      </div>
+      <div class="field full">
+        <label class="f">코딩 경험<span class="opt">(선택 · 하나만)</span></label>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="개발 경험" value="거의 없음"><span>거의 없음</span></label>
+          <label class="chip"><input type="radio" name="개발 경험" value="조금 있음"><span>조금 있음</span></label>
+          <label class="chip"><input type="radio" name="개발 경험" value="개발 직군"><span>개발 직군</span></label>
+          <label class="chip"><input type="radio" name="개발 경험" value="섞여 있음"><span>직군이 섞여 있음</span></label>
+        </div>
+      </div>
+      <div class="field full">
+        <label class="f" for="goal">교육으로 이루고 싶은 것<span class="opt">(선택)</span></label>
+        <textarea id="goal" name="교육 목표" placeholder="예: 보고서·기획 업무에 생성형 AI를 써서 작업 시간을 줄이고 싶어요."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-A. 과정 대여 -->
+  <div class="sec hide" data-for="과정 대여|상담 후 결정">
+    <p class="sec-title"><span class="num">4</span>원하는 과정<span class="opt">(선택)</span></p>
+    <p class="sec-desc">눈에 띄는 과정이 있으면 골라 주세요(여러 개 가능). 없으면 넘어가도 괜찮아요. 고르신 관심 분야의 과정이 먼저 펼쳐져요.</p>
+    <div class="field">
+      <div class="courses" id="courses"></div>
+      <p class="picked" id="picked">고른 과정 <b>0</b>개</p>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="field" data-req="1" data-when="과정 대여">
+        <label class="f" for="period">이용 기간<span class="req" data-only="과정 대여">*</span></label>
+        <select id="period" name="이용 기간" required>
+          <option value="" disabled selected>골라 주세요</option>
+          <option>1개월</option><option>3개월</option><option>6개월</option><option>12개월</option><option>아직 미정</option>
+        </select>
+        <p class="err">이용 기간을 골라 주세요.</p>
+      </div>
+      <div class="field" data-req="1" data-when="과정 대여">
+        <label class="f" for="how">수강 방식<span class="req" data-only="과정 대여">*</span></label>
+        <select id="how" name="수강 방식" required>
+          <option value="" disabled selected>골라 주세요</option>
+          <option>모두의연구소 LMS에서 수강</option>
+          <option>우리 회사 LMS에 올려서 사용</option>
+          <option>잘 모르겠어요</option>
+        </select>
+        <p class="err">수강 방식을 골라 주세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-B. 맞춤 제작 -->
+  <div class="sec hide" data-for="맞춤 제작">
+    <p class="sec-title"><span class="num">4</span>만들고 싶은 과정</p>
+    <p class="sec-desc">정해진 것만 적어 주셔도 돼요. 나머지는 상담하면서 함께 정해요.</p>
+    <div class="grid">
+      <div class="field full" data-req="1" data-when="맞춤 제작">
+        <label class="f" for="topic">교육 주제<span class="req">*</span></label>
+        <input type="text" id="topic" name="제작 주제" placeholder="예: 사내 Microsoft 365 Copilot 업무 활용">
+        <p class="err">교육 주제를 적어 주세요.</p>
+      </div>
+      <div class="field full" data-req="checks" data-name="원하는 결과물" data-when="맞춤 제작">
+        <label class="f">필요한 것 (여러 개 가능)<span class="req">*</span></label>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="원하는 결과물" value="영상 강의(VOD) 촬영·편집"><span>영상 강의(VOD) 촬영·편집</span></label>
+          <label class="chip"><input type="checkbox" name="원하는 결과물" value="커리큘럼 설계"><span>커리큘럼 설계</span></label>
+          <label class="chip"><input type="checkbox" name="원하는 결과물" value="교안·실습 자료"><span>교안·실습 자료</span></label>
+          <label class="chip"><input type="checkbox" name="원하는 결과물" value="강사·전문가 섭외"><span>강사·전문가 섭외</span></label>
+          <label class="chip"><input type="checkbox" name="원하는 결과물" value="LMS 탑재·운영"><span>LMS 탑재·운영</span></label>
+          <label class="chip"><input type="checkbox" name="원하는 결과물" value="기존 자료 개편"><span>기존 자료 개편</span></label>
+        </div>
+        <p class="err">필요한 것을 하나 이상 골라 주세요.</p>
+      </div>
+      <div class="field">
+        <label class="f" for="length">희망 분량<span class="opt">(선택)</span></label>
+        <select id="length" name="희망 분량" required>
+          <option value="" disabled selected>골라 주세요</option>
+          <option>5시간 미만</option><option>5~10시간</option><option>10~20시간</option><option>20시간 이상</option><option>아직 미정</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="f" for="due">희망 완료 시기<span class="opt">(선택)</span></label>
+        <select id="due" name="희망 완료 시기" required>
+          <option value="" disabled selected>골라 주세요</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label class="f" for="ref">참고 자료 링크<span class="opt">(선택)</span></label>
+        <input type="url" id="ref" name="참고 자료" placeholder="예: 기존 교안, 사내 자료, 참고하고 싶은 강의 주소">
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 마무리 -->
+  <div class="sec">
+    <p class="sec-title"><span class="num" id="lastNum">5</span>마지막으로</p>
+    <div class="grid">
+      <div class="field" data-req="1">
+        <label class="f" for="budget">총 교육 예산<span class="req">*</span></label>
+        <select id="budget" name="예산" required>
+          <option value="" disabled selected>골라 주세요</option>
+          <option>500만 원 미만</option><option>500만~1,000만 원</option><option>1,000만~3,000만 원</option>
+          <option>3,000만~5,000만 원</option><option>5,000만 원 이상</option><option>아직 미정</option>
+        </select>
+        <p class="err">예산 범위를 골라 주세요.</p>
+      </div>
+      <div class="field" data-req="1">
+        <label class="f" for="source">어떻게 알게 되셨나요?<span class="req">*</span></label>
+        <select id="source" name="방문 경로" required>
+          <option value="" disabled selected>골라 주세요</option>
+          <option>검색(네이버·구글)</option><option>모두의연구소 홈페이지</option><option>뉴스레터·이메일</option>
+          <option>SNS(인스타그램·링크드인 등)</option><option>지인·기존 고객 추천</option><option>행사·세미나</option><option>기타</option>
+        </select>
+        <p class="err">방문 경로를 골라 주세요.</p>
+      </div>
+      <div class="field full">
+        <label class="f" for="memo">더 알려주실 내용<span class="opt">(선택)</span></label>
+        <textarea id="memo" name="추가 사항" maxlength="300" placeholder="궁금한 점이나 꼭 필요한 조건을 자유롭게 적어 주세요."></textarea>
+        <div class="counter"><span id="memoCount">0</span> / 300</div>
+      </div>
+    </div>
+  </div>
+
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <div class="agree">
+    <label class="all"><input type="checkbox" id="agreeAll"> 전체 동의하기</label>
+    <div class="field" data-req="agree" style="padding:0">
+      <label><input type="checkbox" id="agreePriv" class="ag">
+        <div><b>[필수] 개인정보 수집·이용 동의</b>
+          <p>수집 항목: 기업명, 성함, 부서, 직급, 연락처, 이메일 / 목적: 교육 상담 연락 / 보관: 상담 종료 후 1년<br>동의하지 않을 수 있지만, 그러면 상담 연락을 드리기 어려워요.</p></div></label>
+      <p class="err" style="margin:-6px 0 10px 27px">개인정보 수집에 동의해 주셔야 접수할 수 있어요.</p>
+    </div>
+    <label><input type="checkbox" id="agreeMkt" class="ag">
+      <div><b>[선택] 마케팅 정보 수신 동의</b>
+        <p>새 과정과 기업교육에 도움이 되는 소식을 이메일로 받아보실 수 있어요.</p></div></label>
+  </div>
+
+  <button class="submit" type="submit" id="submitBtn">문의 접수하기</button>
+</form>
+
+<div class="done hide" id="done">
+  <div class="ic">✅</div>
+  <h2>문의가 접수되었어요</h2>
+  <p>담당자가 확인 후 영업일 기준 2일 안에 연락드릴게요.<br>감사합니다.</p>
+  <div class="preview hide" id="preview">
+    <h3>🔧 테스트 모드 — 실제로 저장되지 않았어요</h3>
+    <p>파일 맨 아래 <b>SHEET_URL</b> 에 구글 시트 주소를 넣으면 아래 내용이 시트에 한 줄씩 쌓여요.</p>
+    <table id="previewTable"></table>
+  </div>
+  <button class="again" type="button" onclick="location.reload()">다른 문의 남기기</button>
+</div>
+
+</div>
+</div>
+
+<script>
+/* ───────────────────────────────────────────────
+   ① 구글 시트 연결 주소
+   설치안내.md 대로 Apps Script 를 배포한 뒤 나온 주소(…/exec)를 따옴표 안에 붙여 넣으세요.
+   비워 두면 «테스트 모드»로, 접수 내용을 화면에만 보여 줍니다.
+   ─────────────────────────────────────────────── */
+const SHEET_URL = "";
+
+/* ② 대여 과정 목록 — B2B 추천 과정 21개(2026-11 기준). 바뀌면 여기만 고치세요.
+   묶음 이름이 그대로 3번 질문 «관심 분야»의 보기가 됩니다. */
+const COURSES = {
+  "AI 기획·자동화·협업 도구": [
+    "[입문] 챗GPT 활용법: 중장년층도 오늘부터 시작하는 생활 AI",
+    "[첫걸음] 일상부터 업무까지: ChatGPT와 친해지기",
+    "상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링",
+    "Claude 업무 활용 끝판왕: Web·Cowork·Code 완전정복",
+    "Gemini 실전 활용법: 리서치부터 자동화·대시보드 제작까지",
+    "챗GPT·Codex 실전: 업무 자동화부터 API 연동 웹서비스까지",
+    "[AI 능력자] 비개발자도 할 수 있는 바이브 코딩 업무 자동화"
+  ],
+  "데이터 분석": [
+    "모두를 위한 기초 파이썬(Python): 프로그래밍 시작하기",
+    "[첫걸음] 기본부터 탄탄하게, 파이썬 데이터 분석 첫 만남",
+    "[첫걸음] 데이터를 보는 눈, 파이썬으로 배우는 통계 기초",
+    "AI와 함께 코딩하자! 인공지능/데이터 커리어 첫걸음"
+  ],
+  "콘텐츠 제작·마케팅": [
+    "왕초보도 만드는 AI 이미지·영상: 상세페이지부터 숏폼까지",
+    "AI 아티스트 직강: 상업용 브랜드 광고 이미지 & 영상 제작",
+    "AI로 성과 내는 유튜버의 비밀: 기획부터 채널 운영까지",
+    "[AI 능력자] AI로 시작하는 콘텐츠 크리에이터",
+    "Claude Code로 만드는 콘텐츠 자동화 공장: 카드뉴스·블로그까지"
+  ],
+  "바이브 코딩·서비스 개발": [
+    "[왕초보] 비개발자도 할 수 있는 바이브 코딩 웹 개발",
+    "[AI 능력자] 바이브 코딩 with Cursor: 챗봇, DB 배포까지"
+  ],
+  "AI 기술 심화 (딥러닝·비전·로봇)": [
+    "AI by Hand: 내 손으로 이해하는 딥러닝 기초수학(feat. 파이썬)",
+    "컴퓨터 비전으로 배우는 제조 현장 AI: 탐지부터 경량화·배포까지",
+    "[피지컬 AI] ROS 2 & Gazebo로 배우는 자율주행 로봇 시뮬레이션"
+  ]
+};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const form = $("#form");
+
+/* 희망 완료 시기: 다음 분기부터 6개 분기 */
+(() => {
+  const now = new Date(); let y = now.getFullYear(), q = Math.floor(now.getMonth() / 3) + 1;
+  const opts = [];
+  for (let i = 0; i < 6; i++) { q++; if (q > 4) { q = 1; y++; } opts.push(`${y}년 ${q}분기`); }
+  opts.push("아직 미정");
+  $("#due").insertAdjacentHTML("beforeend", opts.map(o => `<option>${o}</option>`).join(""));
+})();
+
+/* 과정 목록 그리기 */
+$("#courses").innerHTML = Object.entries(COURSES).map(([g, list], i) => `
+  <details class="group"${i === 0 ? " open" : ""}>
+    <summary><span>${g}<span class="cnt"></span></span></summary>
+    <ul>${list.map(c => `<li><label><input type="checkbox" name="관심 과정" value="${c}">${c}</label></li>`).join("")}</ul>
+  </details>`).join("");
+function updatePicked() {
+  $$(".group").forEach(g => {
+    const n = g.querySelectorAll("input:checked").length;
+    g.querySelector(".cnt").textContent = n ? `${n}개 선택` : "";
+  });
+  $("#picked b").textContent = $$('input[name="관심 과정"]:checked').length;
+}
+$("#courses").addEventListener("change", updatePicked);
+
+/* 관심 분야 칩 — 과정 묶음 이름. 고른 분야의 과정 묶음을 펼친다 */
+$("#fields").innerHTML = Object.keys(COURSES).map(g =>
+  `<label class="chip"><input type="checkbox" name="관심 분야" value="${g}"><span>${g}</span></label>`).join("");
+$("#fields").addEventListener("change", () => {
+  const picked = $$('input[name="관심 분야"]:checked').map(e => e.value);
+  if (!picked.some(p => p in COURSES)) return;
+  $$(".group").forEach(g => g.open = picked.includes(g.querySelector("summary > span").firstChild.textContent));
+});
+
+/* 문의 유형에 따라 질문 바꾸기 */
+function currentType() { return (form.querySelector('input[name="문의 유형"]:checked') || {}).value || ""; }
+function applyType() {
+  const t = currentType();
+  $$("[data-for]").forEach(s => s.classList.toggle("hide", !t || !s.dataset.for.split("|").includes(t)));
+  $$("[data-only]").forEach(e => e.classList.toggle("hide", e.dataset.only !== t));
+  $("#lastNum").textContent = t ? 5 : 4;
+}
+form.addEventListener("change", e => {
+  if (e.target.name === "문의 유형") applyType();
+  const f = e.target.closest(".field"); if (f) f.classList.remove("bad");
+});
+form.addEventListener("input", e => { const f = e.target.closest(".field"); if (f) f.classList.remove("bad"); });
+applyType();
+
+/* 연락처 자동 하이픈 */
+$("#phone").addEventListener("input", e => {
+  const d = e.target.value.replace(/\D/g, "").slice(0, 11);
+  e.target.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0,3)}-${d.slice(3)}`
+    : d.startsWith("02") ? d.replace(/^(02)(\d{3,4})(\d{4})$/, "$1-$2-$3")
+    : `${d.slice(0,3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}`;
+});
+
+/* 글자 수 */
+$("#memo").addEventListener("input", e => $("#memoCount").textContent = e.target.value.length);
+
+/* 전체 동의 */
+$("#agreeAll").addEventListener("change", e => { $$(".ag").forEach(c => c.checked = e.target.checked); $("[data-req=agree]").classList.remove("bad"); });
+$$(".ag").forEach(c => c.addEventListener("change", () => $("#agreeAll").checked = $$(".ag").every(x => x.checked)));
+
+/* 검사 */
+function check() {
+  const t = currentType();
+  let first = null;
+  $$(".field[data-req]").forEach(f => {
+    f.classList.remove("bad");
+    if (f.closest(".hide")) return;
+    if (f.dataset.when && !f.dataset.when.split("|").includes(t)) return;
+    const el = f.querySelector("input:not([type=checkbox]):not([type=radio]),select,textarea");
+    const v = el ? el.value.trim() : "";
+    let ok = true;
+    switch (f.dataset.req) {
+      case "radio":   ok = !!f.querySelector("input:checked"); break;
+      case "checks":  ok = !!f.querySelector("input:checked"); break;
+      case "courses": ok = !!f.querySelector("input:checked"); break;
+      case "agree":   ok = $("#agreePriv").checked; break;
+      case "email":   ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); break;
+      case "phone":   ok = v.replace(/\D/g, "").length >= 9; break;
+      default:        ok = v !== "";
+    }
+    if (!ok) { f.classList.add("bad"); first = first || f; }
+  });
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+  return !first;
+}
+
+/* 접수 내용 모으기 — 키 이름이 그대로 시트 열 이름이 됩니다 */
+function collect() {
+  const t = currentType(), data = {};
+  const visible = el => !el.closest(".hide");
+  const val = n => { const el = form.elements[n]; return el && visible(el) ? (el.value || "").trim() : ""; };
+  const many = n => $$(`input[name="${n}"]:checked`).filter(visible).map(e => e.value).join(", ");
+  data["문의 유형"] = t;
+  ["기업명","기업유형","성함","부서명","직급","연락처","회사 이메일","교육 인원","시작 희망 시기","교육 대상"].forEach(n => data[n] = val(n));
+  data["관심 분야"] = many("관심 분야");
+  data["개발 경험"] = many("개발 경험");
+  data["교육 목표"] = val("교육 목표");
+  data["관심 과정"] = many("관심 과정");
+  ["이용 기간","수강 방식","제작 주제"].forEach(n => data[n] = val(n));
+  data["원하는 결과물"] = many("원하는 결과물");
+  ["희망 분량","희망 완료 시기","참고 자료","예산","방문 경로","추가 사항"].forEach(n => data[n] = val(n));
+  data["마케팅 수신 동의"] = $("#agreeMkt").checked ? "동의" : "미동의";
+  return data;
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (form.elements.website.value) return;          // 스팸 막기
+  if (!check()) return;
+  const data = collect(), btn = $("#submitBtn");
+  btn.disabled = true; btn.textContent = "접수하는 중…";
+  try {
+    if (SHEET_URL) {
+      await fetch(SHEET_URL, { method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    } else {
+      $("#previewTable").innerHTML = Object.entries(data).filter(([, v]) => v)
+        .map(([k, v]) => `<tr><td>${k}</td><td>${v.replace(/</g, "&lt;")}</td></tr>`).join("");
+      $("#preview").classList.remove("hide");
+    }
+    form.classList.add("hide"); $("#done").classList.remove("hide"); window.scrollTo(0, 0);
+  } catch (err) {
+    alert("접수 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.");
+    btn.disabled = false; btn.textContent = "문의 접수하기";
+  }
+});
+</script>
+</body>
+</html>
