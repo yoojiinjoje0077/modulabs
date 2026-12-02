@@ -19,7 +19,7 @@
     h1{font-size:clamp(1.8rem,7.2vw,2.4rem);line-height:1.24;letter-spacing:-.06em;margin:0;font-weight:900;word-break:keep-all}
     .lead{color:var(--sub);line-height:1.6;margin:12px 0 0;word-break:keep-all;font-size:.95rem}
     .sent{display:inline-flex;gap:6px;align-items:center;background:#e6f5ec;color:#1f7a4a;border-radius:20px;padding:6px 11px;font-size:.8rem;font-weight:800;margin-top:14px}
-    .agent{background:var(--pri);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden;margin:24px 0 18px}
+    .agent{background:var(--pri);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden;margin:0 0 18px}
     .agent:after{content:"";position:absolute;width:140px;height:140px;border:24px solid rgba(255,255,255,.16);border-radius:50%;right:-40px;top:-60px}
     .agent small{display:block;font-weight:850;font-size:.78rem;letter-spacing:.06em;color:#dfe6fc;margin-bottom:8px}
     .agent strong{display:block;font-size:1.3rem;letter-spacing:-.04em;line-height:1.35}
@@ -42,7 +42,8 @@
     .cta{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:var(--text);color:#fff;font-weight:850;text-decoration:none;text-align:center;padding:10px 14px;line-height:1.4;word-break:keep-all}
     .info{border-radius:16px;padding:15px 16px;margin-top:14px;font-size:.88rem;line-height:1.55;word-break:keep-all}
     .info b{display:block;font-size:.93rem;margin-bottom:3px}
-    .info.y{background:#fff6e5;color:#6b4300}.info.g{background:#e6f5ec;color:#185f3a}.info.b{background:var(--tint);color:#22357a}
+    .info.y{background:#fff6e5;color:#6b4300}.info.r{background:#fdecee;color:#8a1f30}
+    .step{font-size:.82rem;font-weight:850;color:var(--pri-d);letter-spacing:.02em;margin:26px 0 10px}.info.g{background:#e6f5ec;color:#185f3a}.info.b{background:var(--tint);color:#22357a}
     .info a{display:inline-flex;margin-top:9px;font-weight:850;text-underline-offset:3px}
     h3{font-size:1rem;margin:30px 0 12px;letter-spacing:-.03em}
     .links{display:grid;gap:10px}
@@ -51,11 +52,20 @@
     .link b{display:block;font-size:.98rem;letter-spacing:-.03em}.link span.s{display:block;color:var(--mute);font-size:.8rem;margin-top:2px}
     .link .ar{margin-left:auto;color:#b7bfcd;font-weight:900}
     .empty{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center;margin-top:24px;color:var(--sub);line-height:1.6}
+    .celebration[hidden]{display:none}
+    .celebration{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none}
+    .celebration-message{position:relative;z-index:1;display:flex;align-items:center;gap:9px;padding:15px 20px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 12px 36px rgba(23,35,70,.17);font-size:1rem;font-weight:900;animation:celebrate-message 1.9s both}
+    .celebration-message b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#e6f5ec;color:#1f7a4a;font-size:.95rem}
+    .confetti-piece{position:absolute;left:50%;top:50%;width:8px;height:14px;border-radius:2px;background:var(--color);opacity:0;animation:confetti-burst 1.45s var(--delay) ease-out both}
+    @keyframes celebrate-message{0%{transform:scale(.78);opacity:0}15%,75%{transform:scale(1);opacity:1}100%{transform:scale(.96);opacity:0}}
+    @keyframes confetti-burst{0%{transform:translate(-50%,-50%) rotate(0deg) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--rotation));opacity:0}}
+    @media(prefers-reduced-motion:reduce){.celebration-message{animation:none}.confetti-piece{display:none}}
     .foot{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:.78rem;line-height:1.65}.foot a{font-weight:700}
     @media(max-width:380px){main{padding-left:16px;padding-right:16px}.topline{margin-left:-16px;margin-right:-16px}}
   </style>
 </head>
 <body>
+<div class="celebration" id="celebration" role="status" aria-live="polite" hidden><div class="celebration-message"><b aria-hidden="true">✓</b>설문 완료! 결과를 확인해 보세요</div></div>
 <main>
   <div class="topline" aria-hidden="true"></div>
   <header class="brand"><img class="logo" src="../modulabs-logo.svg" alt="모두의연구소"><span class="date">MODUCON 2026</span></header>
@@ -66,12 +76,14 @@
 <script src="../courses.js"></script>
 <script>
 /* ── 설정 ─────────────────────────────────────────────
-   AGENT_URL: 콘텐츠 제작 AI 에이전트 파일의 구글 드라이브 공유 링크 (링크가 있는 사람 누구나 보기)
+   AGENT_URL: AI 에이전트 2개를 공유할 노션 페이지 링크 (링크가 있는 사람 누구나 보기)
    비워 두면 '준비 중'으로 표시 */
 const AGENT_URL = '';
 const LINKHUB_URL = 'https://reco.modulabs.co.kr/moducon2026/';
 const CARD_GUIDE_URL = 'https://reco.modulabs.co.kr/ai-guide';
 const CONSULT_URL = '../../consult/';
+const SALE_URL = '../../sale/';
+const SALE_END = '2026-12-18';   // 이날까지 결과 화면에 할인 안내를 보여 줌 (할인전 종료일)
 /* ─────────────────────────────────────────────────── */
 
 const $ = s => document.querySelector(s);
@@ -117,31 +129,30 @@ function render() {
     return bind();
   }
   const isPkg = c.type === 'package', isNew = c.type === 'new', isKdc = c.type === 'kdc';
+  const gov = ['1', '2', '3'].includes(card);   // 국비지원으로 들으려는 사람 (1 카드 있음 · 2 잘 모름 · 3 발급 희망 · 0 일반 결제)
   const badges = [];
   if (isKdc && card === '1') badges.push('<span class="badge g">국비지원 · 내일배움카드로 수강</span>');
-  if (isNew && card === '1') badges.push('<span class="badge y">내년 국비지원 오픈 예정</span>');
+  if (isKdc && (card === '2' || card === '3')) badges.push('<span class="badge g">국비지원 · 카드 발급 후 수강</span>');
+  if (isNew && gov) badges.push('<span class="badge y">2027년 국비지원 오픈 예정</span>');
   if (isPkg) badges.push('<span class="badge">패키지 · 프로젝트 포함</span>');
   if (!badges.length) badges.push('<span class="badge n">온라인 강의</span>');
 
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // 한국 날짜
+  const saleOn = today <= SALE_END && !(isKdc && gov);   // 국비지원으로 듣는 경우는 할인 안내 대신 국비 안내
   const notes = [];
-  if (isNew && card === '1') notes.push(open
+  if (card === '3' || card === '2') notes.push(`<div class="info b"><b>${card === '3' ? '발급 조건이 맞으면 카드를 새로 만들 수 있어요' : '내일배움카드, 발급 대상인지 확인해 보세요'}</b>카드 지원 혜택과 발급 조건·방법을 한 번에 정리했어요.<br><a href="${esc(withUtm(CARD_GUIDE_URL, 'card_guide'))}" target="_blank" rel="noopener noreferrer" data-track="card_guide">발급 조건·방법 보기 →</a></div>`);
+  if (isNew && gov) notes.push(open
     ? `<div class="info g"><b>국비지원 오픈 알림 신청 완료</b>이 과정이 국비지원으로 열리면 남겨 주신 번호로 연락드릴게요. 지금 바로 일반 결제로 수강할 수도 있어요.</div>`
-    : `<div class="info y"><b>내년 국비지원으로 열릴 예정이에요</b>지금은 일반 결제로 수강할 수 있어요.</div>`);
-  if (card === '0' || card === '2') notes.push(`<div class="info b"><b>${card === '2' ? '내일배움카드, 발급 대상인지 확인해 보세요' : '내일배움카드가 있으면 국비지원 과정도 들을 수 있어요'}</b>카드 지원 혜택과 발급 방법을 한 번에 정리했어요.<br><a href="${esc(withUtm(CARD_GUIDE_URL, 'card_guide'))}" target="_blank" rel="noopener noreferrer" data-track="card_guide">내일배움카드 발급 방법 보기 →</a></div>`);
+    : `<div class="info y"><b>2027년 국비지원으로 열릴 예정이에요</b>지금은 일반 결제로 수강할 수 있어요.</div>`);
+  if (card === '0') notes.push(`<div class="info b"><b>내일배움카드가 있으면 국비지원 과정도 들을 수 있어요</b>카드 지원 혜택과 발급 방법을 한 번에 정리했어요.<br><a href="${esc(withUtm(CARD_GUIDE_URL, 'card_guide'))}" target="_blank" rel="noopener noreferrer" data-track="card_guide">내일배움카드 발급 방법 보기 →</a></div>`);
 
   $('#view').innerHTML = `
     <p class="eyebrow">설문 결과</p>
     <h1>나에게 맞는 과정을<br>찾았어요</h1>
-    <p class="lead">설문에 참여해 주셔서 감사합니다. 약속드린 AI 에이전트와 추천 과정을 확인해 보세요.</p>
+    <p class="lead">아래 <b>① 추천 과정</b>을 확인하고, <b>② AI 에이전트 2개</b>를 받아 가세요.</p>
     ${fromSurvey && smsSent ? '<span class="sent">✓ 이 페이지 주소를 문자로도 보냈어요</span>' : ''}
 
-    <section class="agent">
-      <small>설문 참여 선물</small>
-      <strong>콘텐츠 제작 AI 에이전트</strong>
-      <p>구글 드라이브에서 파일을 내려받아 바로 사용해 보세요.</p>
-      ${AGENT_URL ? `<a href="${esc(AGENT_URL)}" target="_blank" rel="noopener noreferrer" data-track="agent_download">⬇ 에이전트 내려받기</a>` : '<span class="btn">다운로드 링크 준비 중 · 부스 스태프에게 문의해 주세요</span>'}
-    </section>
-
+    <p class="step">① 나에게 맞는 과정</p>
     <article class="course">
       <img src="${esc(c.thumb)}" alt="">
       <div class="cbody">
@@ -152,15 +163,24 @@ function render() {
         <p class="summary">${esc(c.summary)}</p>
         <p class="size" style="margin:0 0 8px;color:var(--text)">${isPkg ? '이런 과정이 들어 있어요' : '이런 걸 직접 만들어요'}</p>
         <ul class="points${isPkg ? ' pk' : ''}">${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-        <a class="cta" href="${esc(withUtm(card !== '1' && c.b2cUrl ? c.b2cUrl : c.url, 'course_' + id))}" target="_blank" rel="noopener noreferrer" data-track="course_detail">과정 자세히 보기</a>
+        <a class="cta" href="${esc(withUtm(!gov && c.b2cUrl ? c.b2cUrl : c.url, 'course_' + id))}" target="_blank" rel="noopener noreferrer" data-track="course_detail">과정 자세히 보기</a>
+        ${saleOn ? `<div class="info r"><b>모두콘 특별 할인 40% · 12월 18일까지</b>이 과정도 할인가로 들을 수 있어요.<br><a href="${esc(SALE_URL)}" data-track="sale">할인가 보기 →</a></div>` : ''}
         ${notes.join('')}
       </div>
     </article>
 
-    <h3>모두콘 부스에서 더 알아보기</h3>
+    <p class="step">② 설문 참여 선물</p>
+    <section class="agent">
+      <small>설문 참여 선물</small>
+      <strong>AI 에이전트 2개</strong>
+      <p>노션 페이지에서 바로 확인하고 써 볼 수 있어요.</p>
+      ${AGENT_URL ? `<a href="${esc(AGENT_URL)}" target="_blank" rel="noopener noreferrer" data-track="agent_open">에이전트 받기</a>` : '<span class="btn">에이전트 링크 준비 중 · 부스 스태프에게 문의해 주세요</span>'}
+    </section>
+
+    <h3>더 알아보기</h3>
     <div class="links">
-      <a class="link" href="${esc(CONSULT_URL)}" data-track="consult"><span class="ic">💬</span><span><b>상담 신청하기</b><span class="s">기업 교육 · 추천 과정 · 국비지원 문의</span></span><span class="ar">›</span></a>
-      <a class="link" href="${esc(withUtm(LINKHUB_URL, 'linkhub'))}" data-track="linkhub"><span class="ic">🏠</span><span><b>부스 안내 전체 보기</b><span class="s">미니 체험 · 현장 혜택 · 특별 할인전</span></span><span class="ar">›</span></a>
+      <a class="link" href="${esc(CONSULT_URL)}" data-track="consult"><span class="ic">💬</span><span><b>상담 신청하기</b><span class="s">과정 추천 · 국비지원 · 기업 교육 상담</span></span><span class="ar">›</span></a>
+      <a class="link" href="${esc(withUtm(LINKHUB_URL, 'linkhub'))}" data-track="linkhub"><span class="ic">🏠</span><span><b>부스 안내 전체 보기</b><span class="s">AI 체험 · 현장 혜택 · 특별 할인전</span></span><span class="ar">›</span></a>
     </div>`;
   bind();
 }
@@ -168,6 +188,29 @@ function bind() {
   document.querySelectorAll('a[data-track]').forEach(a => a.addEventListener('click', () => track('result_click_' + a.dataset.track, { link_url: a.href })));
 }
 render();
+if (c && fromSurvey && q.get('done') === '1') {
+  const celebration = $('#celebration');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const colors = ['#2f55d4', '#7f9af0', '#f5ac54', '#ed7281'];
+    for (let i = 0; i < 24; i++) {
+      const piece = document.createElement('i');
+      const angle = 2 * Math.PI * i / 24;
+      const distance = 95 + (i % 4) * 20;
+      piece.className = 'confetti-piece';
+      piece.style.setProperty('--x', Math.round(Math.cos(angle) * distance) + 'px');
+      piece.style.setProperty('--y', Math.round(Math.sin(angle) * distance) + 'px');
+      piece.style.setProperty('--rotation', (i % 2 ? -1 : 1) * (180 + i * 13) + 'deg');
+      piece.style.setProperty('--delay', (i % 5) * 35 + 'ms');
+      piece.style.setProperty('--color', colors[i % colors.length]);
+      celebration.appendChild(piece);
+    }
+  }
+  celebration.hidden = false;
+  const cleanUrl = new URL(location.href);
+  cleanUrl.searchParams.delete('done');
+  history.replaceState(null, '', cleanUrl);
+  setTimeout(() => { celebration.hidden = true; }, 2000);
+}
 </script>
 </body>
 </html>
