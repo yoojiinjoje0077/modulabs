@@ -58,6 +58,15 @@
     .course-preview h3{font-size:1.06rem;line-height:1.4;letter-spacing:-.03em;margin:0 0 7px;word-break:keep-all}
     .course-preview p{color:#625b56;font-size:.91rem;line-height:1.58;margin:0;word-break:keep-all}
     .course-link{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 14px;margin-top:16px;border-radius:12px;background:#272421;color:#fff;text-align:center;text-decoration:none;font-size:.94rem;font-weight:850;line-height:1.45;word-break:keep-all}
+    .facts{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:.9rem}
+    .facts li{position:relative;padding-left:14px;line-height:1.5}.facts li:before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#ef5264}
+    .guide{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}
+    .chip{border:1.5px solid #e5d9d2;background:#fff;border-radius:999px;padding:7px 11px;font-size:.84rem;font-weight:780;color:#3a332f;line-height:1.2}
+    .chip b{color:#d94759;font-weight:850;margin-left:3px}.chip:active{background:#fff0ef;border-color:#ef5264}
+    .share-wrap{position:relative;margin:18px 0 4px}
+    .bubble{position:relative;display:inline-block;background:#272421;color:#fff;font-size:.8rem;font-weight:780;border-radius:12px;padding:7px 11px;margin:0 0 9px 6px;line-height:1.35}
+    .bubble:after{content:"";position:absolute;left:22px;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#272421}
+    .share{width:100%;min-height:52px;border:1.5px solid #ef5264;border-radius:14px;background:#fff0ef;color:#c73a4d;font-weight:850;font-size:.98rem}
     button:focus-visible,a:focus-visible{outline:3px solid #ef5264;outline-offset:3px}
     @media(max-width:380px){main{padding:0 16px 45px}.topline{margin:0 -16px 22px}.panel{padding:19px 15px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -74,11 +83,25 @@
   <section class="panel" aria-labelledby="scenario-title">
     <p class="step">업무 상황</p>
     <h2 id="scenario-title">매주 법인카드 지출 보고</h2>
-    <div class="memo"><strong>당신은 경영지원 담당자</strong><p>매주 월요일, 지난주 법인카드 내역을 부서별로 정리해보고 반복하는 업무를 자동화 시켜보자.</p></div>
-    <label class="mission" for="prompt">이 보고를 자동화할 프롬프트 작성</label>
-    <p class="hint">실제 회사 자료·개인정보 입력 금지.</p>
-    <textarea id="prompt" maxlength="1000" placeholder="예: 지난주 법인카드 내역을 부서별로..."></textarea>
-    <div class="under-input"><span>목적·자료·결과·검증 기준을 작성해주세요.</span><span id="count">0/1000</span></div>
+    <div class="memo"><strong>당신은 경영지원 담당자</strong><p>매주 월요일, 지난주 법인카드 내역을 부서별로 정리해 재무팀장에게 보고해요.</p>
+      <ul class="facts">
+        <li>부서 4개 · 한 주 사용 내역 40건 안팎</li>
+        <li>자료: 카드사에서 내려받은 엑셀 (날짜·부서·사용처·금액)</li>
+        <li>회사 계정과목 기준표가 있음</li>
+        <li>보고: 재무팀장에게 슬랙 메시지로</li>
+        <li>지금은 손으로 정리해서 매주 2시간 걸림</li>
+      </ul></div>
+    <label class="mission" for="prompt">매주 월요일, AI에게 이 보고를 맡길 프롬프트를 써 보세요</label>
+    <p class="hint">아래 5가지가 채점 기준이에요. 누르면 항목이 입력돼요. 실제 회사 자료·개인정보 입력 금지.</p>
+    <div class="guide" id="guide">
+      <button type="button" class="chip" data-tag="목적">목적<b>15</b></button>
+      <button type="button" class="chip" data-tag="업무 배경">업무 배경<b>15</b></button>
+      <button type="button" class="chip" data-tag="입력 자료">입력 자료<b>25</b></button>
+      <button type="button" class="chip" data-tag="결과 형식">결과 형식<b>20</b></button>
+      <button type="button" class="chip" data-tag="검증 기준">검증 기준<b>25</b></button>
+    </div>
+    <textarea id="prompt" maxlength="1000" placeholder="예: [목적] 지난주 법인카드 사용을 부서별로 정리해 재무팀장에게 보고"></textarea>
+    <div class="under-input"><span>목적 · 업무 배경 · 입력 자료 · 결과 형식 · 검증 기준</span><span id="count">0/1000</span></div>
     <button type="button" class="primary" id="evaluate">내 프롬프트 점수 확인하기</button>
     <p class="status hidden" id="status" role="status"></p>
   </section>
@@ -87,6 +110,11 @@
     <h2 id="result-title">내 프롬프트의 실무 활용도</h2>
     <div class="score" id="score"></div>
     <p class="desc" id="summary"></p>
+    <div class="share-wrap">
+      <span class="bubble">☕ 점수 낮은 사람이 커피 사기!</span>
+      <button type="button" class="share" id="share">📣 동료에게 내 점수 공유하기</button>
+      <p class="note hidden" id="shareMsg" role="status"></p>
+    </div>
     <div class="bars" id="bars"></div>
     <div class="feedback good"><strong>잘한 점</strong><div id="strength"></div></div>
     <div class="feedback fix"><strong>보완할 점</strong><div id="improvement"></div></div>
@@ -131,6 +159,27 @@ const EVAL_API = 'https://moducon-2026-class-booth-links.a01051551913.chatgpt.si
   const status=document.getElementById('status');
   input.addEventListener('input',()=>document.getElementById('count').textContent=input.value.length+'/1000');
   function setStatus(message){status.textContent=message;status.classList.toggle('hidden',!message)}
+  /* 항목 칩: 누르면 커서 자리에 [항목] 을 새 줄로 넣음 */
+  document.getElementById('guide').addEventListener('click',e=>{
+    const chip=e.target.closest('.chip');if(!chip)return;
+    const tag='['+chip.dataset.tag+'] ';const v=input.value;const at=input.selectionStart??v.length;
+    const NL=String.fromCharCode(10);const before=v.slice(0,at);const add=(before&&!before.endsWith(NL)?NL:'')+tag;
+    input.value=before+add+v.slice(at);const pos=before.length+add.length;
+    input.focus();input.setSelectionRange(pos,pos);input.dispatchEvent(new Event('input'));
+    track('booth_game_chip_click',{item_id:chip.dataset.tag});
+  });
+  /* 점수 공유: 휴대폰은 공유 창, 안 되면 문구 복사 */
+  let lastScore=0;
+  const shareMsg=m=>{const el=document.getElementById('shareMsg');el.textContent=m;el.classList.toggle('hidden',!m)};
+  document.getElementById('share').addEventListener('click',async()=>{
+    const url='https://reco.modulabs.co.kr/moducon2026/one-percent/?utm_source=moducon_share&utm_medium=share_onepercent&utm_campaign=moducon2026&utm_content=class_onepercent_score';
+    const text='모두콘 AI 프롬프트 진단에서 '+lastScore+'점 받았어요! 나보다 높게 받을 수 있을까요? ☕ 점수 낮은 사람이 커피 사기';
+    track('booth_game_share_click',{score:lastScore});
+    try{
+      if(navigator.share){await navigator.share({title:'AI 프롬프트 진단',text,url});return}
+      await navigator.clipboard.writeText(text+String.fromCharCode(10)+url);shareMsg('공유 문구를 복사했어요. 메신저에 붙여 넣어 보세요.');
+    }catch(err){if(err&&err.name==='AbortError')return;shareMsg('공유하기를 열지 못했어요. 화면을 캡처해서 보내 보세요.')}
+  });
   button.addEventListener('click',async()=>{
     const prompt=input.value.trim();
     if(prompt.length<30){setStatus('조금 더 구체적으로 작성하면 평가 가능. 최소 30자 필요.');input.focus();return}
@@ -157,7 +206,7 @@ const EVAL_API = 'https://moducon-2026-class-booth-links.a01051551913.chatgpt.si
       document.getElementById('revised').textContent=result.revisedPrompt;
       document.getElementById('result').classList.remove('hidden');
       document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
-      setStatus('');track('booth_game_evaluation_complete',{score:result.total});
+      lastScore=result.total;setStatus('');track('booth_game_evaluation_complete',{score:result.total});
     }catch(error){setStatus(error.message||'평가 연결 확인 필요.');track('booth_game_evaluation_failed')}
     finally{button.disabled=false;button.textContent='내 프롬프트 점수 다시 확인하기'}
   });
