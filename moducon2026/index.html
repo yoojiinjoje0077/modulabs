@@ -137,7 +137,9 @@
   }
   // source=유입 플랫폼, medium=방식_대상, content=소속_소재
   // 부스 체험·설문: 공개 시각(12/12 0시) 전에는 잠가 두고 날짜가 되면 자동으로 열림 (?open=preview 로 미리 확인 가능)
-  const forceOpen = new URLSearchParams(location.search).get('open') === 'preview';
+  // ▼ 잠금 스위치: true = 날짜와 상관없이 전부 열기(수정·점검용) / false = 공개 시각 전까지 잠금
+  const UNLOCK_ALL = true;
+  const forceOpen = UNLOCK_ALL || new URLSearchParams(location.search).get('open') === 'preview';
   document.querySelectorAll('[data-open-at]').forEach((item) => {
     if (forceOpen || Date.now() >= Date.parse(item.dataset.openAt)) return;
     item.dataset.lockedHref = item.getAttribute('href') || '';
