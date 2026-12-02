@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf7">
+  <meta name="description" content="상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링 미니 체험. 업무 자동화 프롬프트를 작성하고 AI 평가받기.">
+  <meta name="robots" content="noindex">
+  <meta name="ga4-measurement-id" content="G-5VD787JWYW">
+  <title>AI 업무 자동화 프롬프트 챌린지 | 모두콘 2026</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root{font-family:Pretendard,sans-serif;color:#24211f;background:#fffaf7;font-size:16px}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}button,a{font:inherit}button{cursor:pointer}
+    main{max-width:560px;margin:auto;padding:0 20px 58px}.topline{height:8px;margin:0 -20px 24px;background:#ef5264}
+    .brand{display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{width:122px;height:auto}.back{font-size:.9rem;font-weight:750;color:#544e49;text-decoration:none;border-bottom:1px solid #a89a91;padding-bottom:3px}
+    .eyebrow{color:#d94759;font-size:.84rem;font-weight:850;letter-spacing:.07em;margin:30px 0 12px}
+    h1{font-size:clamp(2.05rem,8.3vw,3rem);line-height:1.19;letter-spacing:-.06em;margin:0;font-weight:900;word-break:keep-all}
+    .intro{line-height:1.65;color:#625b56;margin:15px 0 22px;word-break:keep-all}
+    .course{font-size:.83rem;font-weight:760;color:#8c635c;background:#fff0eb;border-radius:10px;padding:9px 12px;display:inline-block;line-height:1.45}
+    .progress{display:flex;gap:7px;margin:27px 0 18px}.progress span{height:7px;flex:1;background:#eaded7;border-radius:10px}.progress span.on{background:#ef5264}
+    .panel{background:#fff;border:1px solid #eadfd9;box-shadow:0 8px 26px rgba(68,39,31,.05);border-radius:22px;padding:22px 19px;margin-bottom:17px}
+    .step{color:#d94759;font-weight:850;font-size:.84rem;letter-spacing:.05em;margin:0 0 7px}
+    h2{font-size:1.4rem;line-height:1.32;letter-spacing:-.045em;margin:0 0 11px;word-break:keep-all}
+    .desc{color:#625b56;line-height:1.58;margin:0 0 18px;word-break:keep-all}
+    .memo{background:#fff7f3;border-radius:16px;padding:17px;margin:0 0 20px;line-height:1.7;color:#493d39;word-break:keep-all}
+    .memo strong{display:block;color:#cf4355;margin-bottom:5px}.memo p{margin:0}
+    .choices{display:grid;gap:10px}.choice{width:100%;background:#fff;border:1.5px solid #e5d9d2;border-radius:15px;padding:15px 16px;text-align:left;color:#322c28;line-height:1.55;font-weight:700;word-break:keep-all}
+    .choice:hover,.choice:focus-visible{border-color:#ef5264;outline:none}.choice.selected{background:#fff0ef;border-color:#ef5264}.choice:disabled{cursor:default}
+    .answer{margin:16px 0 0;padding:14px 15px;background:#f2f8f3;border-radius:13px;color:#285940;line-height:1.55;word-break:keep-all}
+    .answer.warn{background:#fff3eb;color:#815031}.answer strong{display:block;margin-bottom:3px}
+    .primary{width:100%;min-height:54px;border:0;border-radius:14px;background:#272421;color:#fff;font-size:1rem;font-weight:850;margin-top:17px;padding:12px 18px}
+    .primary:disabled{opacity:.45;cursor:not-allowed}.secondary{width:100%;min-height:50px;border:1px solid #d9cbc2;border-radius:14px;background:#fff;color:#302925;font-weight:800;margin-top:10px}
+    .mark{display:flex;align-items:center;gap:10px;text-align:left;width:100%;border:1.5px solid #e8ddd7;border-radius:13px;background:#fff;padding:13px 14px;margin:9px 0;color:#2d2926;line-height:1.5}
+    .mark .box{width:22px;height:22px;flex:0 0 22px;border:2px solid #b3a39b;border-radius:6px;display:grid;place-items:center;color:#fff;font-weight:900}.mark.selected{border-color:#ef5264;background:#fff3f2}.mark.selected .box{background:#ef5264;border-color:#ef5264}
+    .mark:disabled{cursor:default}.score{font-size:2.6rem;font-weight:900;letter-spacing:-.07em;color:#e44659;margin:3px 0 8px}.takeaway{background:#fff7f3;border-radius:16px;padding:17px;line-height:1.65;margin:17px 0;word-break:keep-all}
+    .takeaway strong{display:block;margin-bottom:6px}.prompt{white-space:pre-wrap;font:600 .87rem/1.58 Pretendard,sans-serif;color:#403a36;background:#f8f3f0;border:1px solid #ede3de;border-radius:15px;padding:15px;overflow-wrap:anywhere}
+    .note{font-size:.82rem;color:#807771;line-height:1.5;margin:13px 0 0}.hidden{display:none!important}
+    .site-footer{margin-top:38px;padding-top:22px;border-top:1px solid #e9dfd9;color:#827b75;font-size:.81rem;line-height:1.6}
+    .site-footer p{margin:0 0 9px}.site-footer a{color:inherit;text-underline-offset:3px;margin-right:13px}
+    .memo p{margin:0 0 10px}.memo p:last-child{margin-bottom:0}
+    .mission{display:block;font-weight:850;font-size:1rem;line-height:1.5;margin:19px 0 8px;word-break:keep-all}
+    .hint{color:#746c66;font-size:.88rem;line-height:1.55;margin:0 0 13px;word-break:keep-all}
+    textarea{display:block;width:100%;min-height:150px;resize:vertical;border:1.5px solid #d9cbc2;border-radius:15px;padding:15px;color:#302b28;background:#fff;line-height:1.6;font-size:1rem}
+    textarea:focus{outline:3px solid #ffd4d8;border-color:#e74e61}textarea::placeholder{color:#a29a94}
+    .under-input{display:flex;justify-content:space-between;gap:12px;color:#817871;font-size:.79rem;margin:9px 1px 0;line-height:1.45}
+    .primary:disabled{opacity:.5;cursor:wait}.status{margin:13px 0 0;color:#a43a49;font-size:.9rem;line-height:1.5}
+    .score{font-size:3.3rem;font-weight:900;letter-spacing:-.08em;color:#e44659;line-height:1.1;margin:9px 0}
+    .score small{font-size:1.1rem;color:#8b817c;letter-spacing:0}
+    .bars{display:grid;gap:13px;margin:23px 0}.bar-head{display:flex;justify-content:space-between;font-size:.9rem;font-weight:780;margin-bottom:6px}
+    .bar{height:9px;background:#f1e8e3;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;border-radius:20px;background:#ef5264}
+    .feedback{background:#f7f3f0;border-radius:15px;padding:16px;margin:14px 0;line-height:1.6;word-break:keep-all}
+    .feedback strong{display:block;margin-bottom:6px}.feedback.good{background:#eff7f1}.feedback.good strong{color:#257244}.feedback.fix strong{color:#c44556}
+    .example{white-space:pre-wrap;font:600 .9rem/1.6 Pretendard,sans-serif;color:#403a36;background:#fff8f4;border:1px solid #ede3de;border-radius:15px;padding:16px;overflow-wrap:anywhere}
+    .course-preview{margin-top:24px;border:1px solid #eadfd9;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(68,39,31,.04)}
+    .course-thumbnail{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#fce7e6}
+    .course-preview-body{padding:18px 17px 17px}
+    .course-preview h3{font-size:1.06rem;line-height:1.4;letter-spacing:-.03em;margin:0 0 7px;word-break:keep-all}
+    .course-preview p{color:#625b56;font-size:.91rem;line-height:1.58;margin:0;word-break:keep-all}
+    .course-link{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 14px;margin-top:16px;border-radius:12px;background:#272421;color:#fff;text-align:center;text-decoration:none;font-size:.94rem;font-weight:850;line-height:1.45;word-break:keep-all}
+    button:focus-visible,a:focus-visible{outline:3px solid #ef5264;outline-offset:3px}
+    @media(max-width:380px){main{padding:0 16px 45px}.topline{margin:0 -16px 22px}.panel{padding:19px 15px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="topline" aria-hidden="true"></div>
+  <header class="brand"><img class="logo" src="../modulabs-logo.svg" alt="모두의연구소"><a class="back" href="../">모두콘 안내로 돌아가기</a></header>
+  <p class="eyebrow">MODUCON 2026</p>
+  <h1>반복 업무를 AI에게 맡긴다면,<br>어떻게 요청해야할까?</h1>
+  <p class="intro">업무를 보고 적절한 프롬프트를 작성하여 개선점을 확인해보자.</p>
+  <span class="course">상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링</span>
+  <section class="panel" aria-labelledby="scenario-title">
+    <p class="step">업무 상황</p>
+    <h2 id="scenario-title">매주 법인카드 지출 보고</h2>
+    <div class="memo"><strong>당신은 경영지원 담당자</strong><p>매주 월요일, 지난주 법인카드 내역을 부서별로 정리해보고 반복하는 업무를 자동화 시켜보자.</p></div>
+    <label class="mission" for="prompt">이 보고를 자동화할 프롬프트 작성</label>
+    <p class="hint">실제 회사 자료·개인정보 입력 금지.</p>
+    <textarea id="prompt" maxlength="1000" placeholder="예: 지난주 법인카드 내역을 부서별로..."></textarea>
+    <div class="under-input"><span>목적·자료·결과·검증 기준을 작성해주세요.</span><span id="count">0/1000</span></div>
+    <button type="button" class="primary" id="evaluate">내 프롬프트 점수 확인하기</button>
+    <p class="status hidden" id="status" role="status"></p>
+  </section>
+  <section class="panel hidden" id="result" aria-labelledby="result-title">
+    <p class="step">AI 평가 결과</p>
+    <h2 id="result-title">내 프롬프트의 실무 활용도</h2>
+    <div class="score" id="score"></div>
+    <p class="desc" id="summary"></p>
+    <div class="bars" id="bars"></div>
+    <div class="feedback good"><strong>잘한 점</strong><div id="strength"></div></div>
+    <div class="feedback fix"><strong>보완할 점</strong><div id="improvement"></div></div>
+    <h2 style="font-size:1.1rem;margin-top:24px">이렇게 고쳐서 다시 요청 가능</h2>
+    <pre class="example" id="revised"></pre>
+    <button type="button" class="secondary" id="retry">다시 작성하기</button>
+    <section class="course-preview" aria-labelledby="course-preview-title">
+      <img class="course-thumbnail" src="https://resources-public-prd.modulabs.co.kr/class/images/5ba43697-529d-40c1-9405-44216931b9ed.png" alt="상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링 과정 썸네일" width="1200" height="750" loading="lazy">
+      <div class="course-preview-body">
+        <h3 id="course-preview-title">프롬프트 설계에서 업무 자동화까지</h3>
+        <p>업무 요청을 구조화하고 GPTs·시트·엑셀·Codex로 반복 업무를 처리하며, 결과 검증과 재사용까지 익히는 실습 과정.</p>
+        <a class="course-link" id="course-link" href="https://class.modulabs.co.kr/classes/57?utm_source=moducon_linkhub&amp;utm_medium=linkhub_all&amp;utm_campaign=moducon2026&amp;utm_content=class_team_one_percent_game_result" target="_blank" rel="noopener noreferrer">상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링 과정 확인하기</a>
+      </div>
+    </section>
+  </section>
+
+  <footer class="site-footer">
+    <p>(주)모두의연구소 · 대표 김승일 · 사업자등록번호 517-88-00184<br>서울특별시 강남구 강남대로 324 역삼디오슈페리움 2층 · 070-7743-5882</p>
+    <p><a href="https://modulabs.co.kr/policy/privacy-policy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a><a href="https://modulabs.co.kr/policy/terms-of-use" target="_blank" rel="noopener noreferrer">이용약관</a></p>
+    <p>© 2026 MODULABS. All rights reserved.</p>
+  </footer>
+</main>
+<script>
+/* 채점은 ChatGPT 사이트의 서버가 맡음 (이 페이지는 reco 사이트에서 보여 줌) */
+const EVAL_API = 'https://moducon-2026-class-booth-links.a01051551913.chatgpt.site/api/evaluate';
+
+  const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
+  if (/^G-[A-Z0-9]+$/.test(measurementId)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){dataLayer.push(arguments)};
+    gtag('js', new Date());
+    gtag('config', measurementId);
+    gtag('event', 'booth_game_view', {game_id:'one_percent_prompt'});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+    document.head.appendChild(script);
+  }
+  const track = (name, params={}) => {if(window.gtag) gtag('event',name,{game_id:'one_percent_prompt',...params})};
+  const input=document.getElementById('prompt');
+  const button=document.getElementById('evaluate');
+  const status=document.getElementById('status');
+  input.addEventListener('input',()=>document.getElementById('count').textContent=input.value.length+'/1000');
+  function setStatus(message){status.textContent=message;status.classList.toggle('hidden',!message)}
+  button.addEventListener('click',async()=>{
+    const prompt=input.value.trim();
+    if(prompt.length<30){setStatus('조금 더 구체적으로 작성하면 평가 가능. 최소 30자 필요.');input.focus();return}
+    button.disabled=true;button.textContent='점수 확인 중';setStatus('작성한 요청문 분석 중.');track('booth_game_evaluation_started');
+    try{
+      let vid='';try{vid=localStorage.getItem('moducon_vid')||'';if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('moducon_vid',vid);}}catch(e){vid=String(Date.now());}
+      const response=await fetch(EVAL_API,{method:'POST',headers:{'Content-Type':'application/json','X-Visitor-Id':vid},body:JSON.stringify({prompt})});
+      const result=await response.json();
+      if(!response.ok)throw new Error(result.message||'잠시 후 다시 시도 필요.');
+      const score=document.getElementById('score');score.replaceChildren(document.createTextNode(String(result.total)));
+      const denominator=document.createElement('small');denominator.textContent='/100';score.append(denominator);
+      document.getElementById('summary').textContent=result.summary;
+      const bars=document.getElementById('bars');bars.replaceChildren();
+      for(const item of result.criteria){
+        const row=document.createElement('div');const head=document.createElement('div');head.className='bar-head';
+        const label=document.createElement('span');label.textContent=item.label;
+        const value=document.createElement('span');value.textContent=item.score+'/'+item.max;
+        head.append(label,value);const track=document.createElement('div');track.className='bar';
+        const fill=document.createElement('span');fill.style.width=(item.score/item.max*100)+'%';
+        track.append(fill);row.append(head,track);bars.append(row);
+      }
+      document.getElementById('strength').textContent=result.strength;
+      document.getElementById('improvement').textContent=result.improvement;
+      document.getElementById('revised').textContent=result.revisedPrompt;
+      document.getElementById('result').classList.remove('hidden');
+      document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+      setStatus('');track('booth_game_evaluation_complete',{score:result.total});
+    }catch(error){setStatus(error.message||'평가 연결 확인 필요.');track('booth_game_evaluation_failed')}
+    finally{button.disabled=false;button.textContent='내 프롬프트 점수 다시 확인하기'}
+  });
+  document.getElementById('retry').addEventListener('click',()=>{document.getElementById('result').classList.add('hidden');input.focus();input.scrollIntoView({behavior:'smooth',block:'center'})});
+  document.getElementById('course-link').addEventListener('click',()=>track('booth_game_course_click',{item_id:'one_percent_course_detail'}));
+</script>
+</body>
+</html>
