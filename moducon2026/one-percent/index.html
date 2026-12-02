@@ -7,6 +7,13 @@
   <meta name="description" content="상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링 미니 체험. 업무 자동화 프롬프트를 작성하고 AI 평가받기.">
   <meta name="robots" content="noindex">
   <meta name="ga4-measurement-id" content="G-5VD787JWYW">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모두의연구소">
+  <meta property="og:title" content="AI 프롬프트 진단 | 모두콘 2026">
+  <meta property="og:description" content="업무 상황을 보고 프롬프트를 쓰면 AI가 점수를 매겨 줘요. 동료와 점수 내기 해 보세요! ☕">
+  <meta property="og:image" content="https://resources-public-prd.modulabs.co.kr/class/images/5ba43697-529d-40c1-9405-44216931b9ed.png">
+  <meta property="og:url" content="https://reco.modulabs.co.kr/moducon2026/one-percent/">
+  <meta name="twitter:card" content="summary_large_image">
   <title>AI 업무 자동화 프롬프트 챌린지 | 모두콘 2026</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
@@ -172,7 +179,7 @@ const EVAL_API = 'https://moducon-2026-class-booth-links.a01051551913.chatgpt.si
   let lastScore=0;
   const shareMsg=m=>{const el=document.getElementById('shareMsg');el.textContent=m;el.classList.toggle('hidden',!m)};
   document.getElementById('share').addEventListener('click',async()=>{
-    const url='https://reco.modulabs.co.kr/moducon2026/one-percent/?utm_source=moducon_share&utm_medium=share_onepercent&utm_campaign=moducon2026&utm_content=class_onepercent_score';
+    const url='https://reco.modulabs.co.kr/moducon2026/one-percent/?utm_source=moducon_share&utm_medium=share_onepercent&utm_campaign=moducon2026';
     const text='모두콘 AI 프롬프트 진단에서 '+lastScore+'점 받았어요! 나보다 높게 받을 수 있을까요? ☕ 점수 낮은 사람이 커피 사기';
     track('booth_game_share_click',{score:lastScore});
     try{
