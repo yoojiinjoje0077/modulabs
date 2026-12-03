@@ -77,6 +77,11 @@
     button:focus-visible,a:focus-visible{outline:3px solid #ef5264;outline-offset:3px}
     @media(max-width:380px){main{padding:0 16px 45px}.topline{margin:0 -16px 22px}.panel{padding:19px 15px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+    /* 톤앤매너(리플렛): 제목은 굵고 자간 살짝 좁게, 본문·설명은 보통 굵기 */
+    h1{font-weight:800;letter-spacing:-.045em}h2{font-weight:700;letter-spacing:-.035em}
+    .eyebrow,.step,.mission,.course,.back{font-weight:700}.intro,.hint,.desc{font-weight:400}
+    .primary,.secondary,.share,.course-link{font-weight:700}.chip{font-weight:600}.chip b{font-weight:700}
+    .score{font-weight:800}.bar-head{font-weight:600}
   </style>
 </head>
 <body>
@@ -84,8 +89,8 @@
   <div class="topline" aria-hidden="true"></div>
   <header class="brand"><img class="logo" src="../modulabs-logo.svg" alt="모두의연구소"><a class="back" href="../">모두콘 안내로 돌아가기</a></header>
   <p class="eyebrow">MODUCON 2026</p>
-  <h1>반복 업무를 AI에게 맡긴다면,<br>어떻게 요청해야할까?</h1>
-  <p class="intro">업무를 보고 적절한 프롬프트를 작성하여 개선점을 확인해보자.</p>
+  <h1>반복 업무를 AI에게 맡긴다면,<br>어떻게 요청해야 할까요?</h1>
+  <p class="intro">업무 상황을 보고 프롬프트를 써 보세요. AI가 점수와 고칠 점을 알려 드려요.</p>
   <span class="course">상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링</span>
   <section class="panel" aria-labelledby="scenario-title">
     <p class="step">업무 상황</p>
@@ -99,7 +104,7 @@
         <li>지금은 손으로 정리해서 매주 2시간 걸림</li>
       </ul></div>
     <label class="mission" for="prompt">매주 월요일, AI에게 이 보고를 맡길 프롬프트를 써 보세요</label>
-    <p class="hint">아래 5가지가 채점 기준이에요. 누르면 항목이 입력돼요. 실제 회사 자료·개인정보 입력 금지.</p>
+    <p class="hint">아래 5가지가 채점 기준이에요. 누르면 항목이 입력돼요. 실제 회사 자료나 개인정보는 넣지 말아 주세요.</p>
     <div class="guide" id="guide">
       <button type="button" class="chip" data-tag="목적">목적<b>15</b></button>
       <button type="button" class="chip" data-tag="업무 배경">업무 배경<b>15</b></button>
@@ -108,7 +113,7 @@
       <button type="button" class="chip" data-tag="검증 기준">검증 기준<b>25</b></button>
     </div>
     <textarea id="prompt" maxlength="1000" placeholder="예: [목적] 지난주 법인카드 사용을 부서별로 정리해 재무팀장에게 보고"></textarea>
-    <div class="under-input"><span>목적 · 업무 배경 · 입력 자료 · 결과 형식 · 검증 기준</span><span id="count">0/1000</span></div>
+    <div class="under-input"><span>최소 30자 · 최대 1,000자</span><span id="count">0/1000</span></div>
     <button type="button" class="primary" id="evaluate">내 프롬프트 점수 확인하기</button>
     <p class="status hidden" id="status" role="status"></p>
   </section>
@@ -125,7 +130,7 @@
     <div class="bars" id="bars"></div>
     <div class="feedback good"><strong>잘한 점</strong><div id="strength"></div></div>
     <div class="feedback fix"><strong>보완할 점</strong><div id="improvement"></div></div>
-    <h2 style="font-size:1.1rem;margin-top:24px">이렇게 고쳐서 다시 요청 가능</h2>
+    <h2 style="font-size:1.1rem;margin-top:24px">이렇게 고치면 더 좋아요</h2>
     <pre class="example" id="revised"></pre>
     <button type="button" class="secondary" id="retry">다시 작성하기</button>
     <section class="course-preview" aria-labelledby="course-preview-title">
@@ -189,13 +194,13 @@ const EVAL_API = 'https://moducon-2026-class-booth-links.a01051551913.chatgpt.si
   });
   button.addEventListener('click',async()=>{
     const prompt=input.value.trim();
-    if(prompt.length<30){setStatus('조금 더 구체적으로 작성하면 평가 가능. 최소 30자 필요.');input.focus();return}
-    button.disabled=true;button.textContent='점수 확인 중';setStatus('작성한 요청문 분석 중.');track('booth_game_evaluation_started');
+    if(prompt.length<30){setStatus('30자 이상 써 주세요. 위 칩을 누르면 항목을 쉽게 채울 수 있어요.');input.focus();return}
+    button.disabled=true;button.textContent='점수 확인 중';setStatus('AI가 프롬프트를 읽고 있어요. 10초 정도 걸려요.');track('booth_game_evaluation_started');
     try{
       let vid='';try{vid=localStorage.getItem('moducon_vid')||'';if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('moducon_vid',vid);}}catch(e){vid=String(Date.now());}
       const response=await fetch(EVAL_API,{method:'POST',headers:{'Content-Type':'application/json','X-Visitor-Id':vid},body:JSON.stringify({prompt})});
       const result=await response.json();
-      if(!response.ok)throw new Error(result.message||'잠시 후 다시 시도 필요.');
+      if(!response.ok)throw new Error(result.message||'잠시 후 다시 시도해 주세요.');
       const score=document.getElementById('score');score.replaceChildren(document.createTextNode(String(result.total)));
       const denominator=document.createElement('small');denominator.textContent='/100';score.append(denominator);
       document.getElementById('summary').textContent=result.summary;
@@ -214,7 +219,7 @@ const EVAL_API = 'https://moducon-2026-class-booth-links.a01051551913.chatgpt.si
       document.getElementById('result').classList.remove('hidden');
       document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
       lastScore=result.total;setStatus('');track('booth_game_evaluation_complete',{score:result.total});
-    }catch(error){setStatus(error.message||'평가 연결 확인 필요.');track('booth_game_evaluation_failed')}
+    }catch(error){setStatus(error.message||'채점 서버와 연결되지 않았어요. 잠시 후 다시 시도해 주세요.');track('booth_game_evaluation_failed')}
     finally{button.disabled=false;button.textContent='내 프롬프트 점수 다시 확인하기'}
   });
   document.getElementById('retry').addEventListener('click',()=>{document.getElementById('result').classList.add('hidden');input.focus();input.scrollIntoView({behavior:'smooth',block:'center'})});
