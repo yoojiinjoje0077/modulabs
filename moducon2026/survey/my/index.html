@@ -62,6 +62,12 @@
     @media(prefers-reduced-motion:reduce){.celebration-message{animation:none}.confetti-piece{display:none}}
     .foot{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:.78rem;line-height:1.65}.foot a{font-weight:700}
     @media(max-width:380px){main{padding-left:16px;padding-right:16px}.topline{margin-left:-16px;margin-right:-16px}}
+    /* 톤앤매너(리플렛): 제목은 굵고 자간 살짝 좁게, 본문·설명은 보통 굵기 */
+    h1{font-weight:800;letter-spacing:-.045em}
+    .course h2{font-weight:700;letter-spacing:-.035em}h3{font-weight:700}
+    .eyebrow,.step,.badge,.size{font-weight:700}.lead,.summary{font-weight:400}
+    .agent small{font-weight:700}.agent strong{font-weight:800}.agent span.btn{font-weight:600}
+    .info a,.cta{font-weight:700}
   </style>
 </head>
 <body>
@@ -76,7 +82,7 @@
 <script src="../courses.js"></script>
 <script>
 /* ── 설정 ─────────────────────────────────────────────
-   AGENT_URL: AI 에이전트 2개를 공유할 노션 페이지 링크 (링크가 있는 사람 누구나 보기)
+   AGENT_URL: AI 에이전트 2종(홍보 영상·견적서 만들기)을 공유할 노션 페이지 링크 (링크가 있는 사람 누구나 보기)
    비워 두면 '준비 중'으로 표시 */
 const AGENT_URL = '';
 const LINKHUB_URL = 'https://reco.modulabs.co.kr/moducon2026/';
@@ -149,7 +155,7 @@ function render() {
   $('#view').innerHTML = `
     <p class="eyebrow">설문 결과</p>
     <h1>나에게 맞는 과정을<br>찾았어요</h1>
-    <p class="lead">아래 <b>① 추천 과정</b>을 확인하고, <b>② AI 에이전트 2개</b>를 받아 가세요.</p>
+    <p class="lead">아래 <b>① 추천 과정</b>을 확인하고, <b>② AI 에이전트 2종</b>을 받아 가세요.</p>
     ${fromSurvey && smsSent ? '<span class="sent">✓ 이 페이지 주소를 문자로도 보냈어요</span>' : ''}
 
     <p class="step">① 나에게 맞는 과정</p>
@@ -172,8 +178,8 @@ function render() {
     <p class="step">② 설문 참여 선물</p>
     <section class="agent">
       <small>설문 참여 선물</small>
-      <strong>AI 에이전트 2개</strong>
-      <p>노션 페이지에서 바로 확인하고 써 볼 수 있어요.</p>
+      <strong>AI 에이전트 2종</strong>
+      <p>홍보 영상 만들기 · 견적서 만들기<br>노션 페이지에서 바로 확인하고 써 볼 수 있어요.</p>
       ${AGENT_URL ? `<a href="${esc(AGENT_URL)}" target="_blank" rel="noopener noreferrer" data-track="agent_open">에이전트 받기</a>` : '<span class="btn">에이전트 링크 준비 중 · 부스 스태프에게 문의해 주세요</span>'}
     </section>
 

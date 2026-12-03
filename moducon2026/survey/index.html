@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="1분 설문하고 나에게 맞는 AI 과정과 AI 에이전트 2개를 받아 보세요.">
+  <meta name="description" content="1분 설문하고 나에게 맞는 AI 과정과 AI 에이전트 2종을 받아 보세요.">
   <meta name="ga4-measurement-id" content="G-5VD787JWYW">
   <title>AI 에이전트 받고 나에게 맞는 과정 찾기 · 모두콘 2026</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -64,6 +64,15 @@
     .foot a{color:inherit;font-weight:700}
     @media(max-width:380px){main{padding-left:16px;padding-right:16px}.topline{margin-left:-16px;margin-right:-16px}.opt{padding:13px 14px}.opt .em{flex-basis:36px;height:36px}}
     @media(prefers-reduced-motion:reduce){.screen{animation:none}}
+    /* 톤앤매너(리플렛): 제목은 굵고 자간 살짝 좁게, 본문·설명은 보통 굵기 */
+    h1{font-weight:800;letter-spacing:-.045em}
+    h2{font-weight:700;letter-spacing:-.035em}
+    .eyebrow{font-weight:700}.lead{font-weight:400}
+    .gift small{font-weight:700}.gift strong{font-weight:800;letter-spacing:-.035em}
+    .gift-sub{position:relative;z-index:1;margin:8px 0 0;font-size:.88rem;color:#dfe6fc;font-weight:500}
+    .opt .tt{font-weight:700}.opt .ds{font-weight:400}
+    .bar[hidden]{display:none}
+    .label,.btn,.prev,.count{font-weight:700}.check{font-weight:600}.note{font-weight:500}
   </style>
 </head>
 <body>
@@ -218,9 +227,9 @@ function render() {
   if (cur === 'intro') {
     v.innerHTML = `<section class="screen">
       <p class="eyebrow">MODUCON 2026</p>
-      <h1>1분 설문하고<br>AI 에이전트 2개 받기</h1>
+      <h1>1분 설문하고<br>AI 에이전트 2종 받아 가세요</h1>
       <p class="lead">질문 4~5개 · 1분이면 끝나요.</p>
-      <div class="gift"><small>설문 참여 선물</small><strong>AI 에이전트 2개<br>+ 나에게 맞는 과정 안내</strong></div>
+      <div class="gift"><small>설문 참여 선물</small><strong>AI 에이전트 2종<br>+ 나에게 맞는 강의 추천</strong><p class="gift-sub">홍보 영상 만들기 · 견적서 만들기</p></div>
       <img class="journey" src="./survey-journey.png" alt="질문에 답하고, 이름과 번호를 남기면, 추천 과정과 에이전트를 문자로 받아요" width="2172" height="724">
       <button class="btn pri" id="startBtn" type="button">시작하기</button></section>`;
     $('#startBtn').onclick = () => { track('survey_start'); go('card'); };
