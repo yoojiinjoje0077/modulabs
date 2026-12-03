@@ -56,6 +56,11 @@
     [hidden]{display:none!important}
     @media(max-width:380px){main{padding-left:16px;padding-right:16px}.topline{margin-left:-16px;margin-right:-16px}.chips{margin:0 -16px;padding-left:16px;padding-right:16px}}
     @media(prefers-reduced-motion:reduce){.item{transition:none}}
+    /* 톤앤매너(리플렛): 제목·숫자는 굵게, 이름표·설명은 한 단계 가볍게 */
+    .hero h1{font-weight:800;letter-spacing:-.045em}.hero small{font-weight:700}
+    h2{font-weight:700;letter-spacing:-.03em}.name{font-weight:700}.label{font-weight:700}
+    .kind,.chip,.back{font-weight:600}.period,.cta,.card-note a{font-weight:700}
+    .off,.price b,.price strong{font-weight:800}
   </style>
 </head>
 <body>
@@ -69,7 +74,7 @@
   <section class="hero">
     <small>MODUCON 2026</small>
     <h1>모두콘 기간 한정<br>특별 할인전</h1>
-    <p>패키지·단과 모두 <b>40%</b> 할인. 업무 자동화부터 콘텐츠 제작, AI 개발까지 지금 필요한 AI 실무를 시작하세요.</p>
+    <p>패키지·단과 모두 <b>40%</b> 할인해요. 업무 자동화부터 콘텐츠 제작, AI 개발까지 지금 필요한 AI 실무를 시작해 보세요.</p>
     <span class="period" id="period">📅 할인 기간 확정 후 안내</span>
   </section>
 
@@ -85,12 +90,12 @@
   <div id="list"></div>
 
   <div class="card-note">
-    <p><b>내일배움카드가 있다면?</b> 「상위 1% 일잘러」 「AI와 함께 코딩하자」 「AI by Hand」는 국비지원으로 수강료 90%를 지원받을 수 있어요.</p>
+    <p><b>내일배움카드가 있다면?</b> 「상위 1% 일잘러」 「AI와 함께 코딩하자」 「AI by Hand」는 수강료 대부분을 국비로 지원받아 1~2만 원대에 들을 수 있어요.</p>
     <a href="https://reco.modulabs.co.kr/ai-guide" target="_blank" rel="noopener noreferrer" data-track="card_guide">내일배움카드 알아보기 →</a>
   </div>
 
   <ul class="notes">
-    <li>표시 가격은 모두의연구소 클래스 홈페이지 기준이며, 결제 페이지의 최종 금액이 우선합니다.</li>
+    <li>표시 가격은 모두의연구소 클래스 홈페이지 기준이며, 결제 페이지의 최종 금액이 우선이에요.</li>
     <li>할인율은 정가 기준이에요. 할인 기간(11.27~12.18)이 끝나면 단과는 정가, 패키지는 정가 대비 20% 할인가로 바뀌어요.</li>
   </ul>
 
@@ -185,9 +190,9 @@ function card(it) {
       <span class="desc">${esc(c.summary)}</span>
       <span class="size">${esc(c.size)}</span>
       ${it.sale ? `<div class="price"><b>${pct}%</b><strong>${won(it.sale)}</strong><s>${won(it.price)}</s></div>
-        ${it.prev && it.prev > it.sale ? `<span class="extra">할인 전 판매가 ${won(it.prev)}보다 <em>${won(it.prev - it.sale)}</em> 더 저렴</span>` : ''}`
+        ${it.prev && it.prev > it.sale ? `<span class="extra">할인 전 판매가 ${won(it.prev)}보다 <em>${won(it.prev - it.sale)}</em> 더 저렴해요</span>` : ''}`
                 : `<div class="price tbd"><strong>할인가 확인 중</strong><s>${won(it.price)}</s></div>`}
-      <a class="cta" href="${esc(courseUrl(it.id))}" target="_blank" rel="noopener noreferrer" data-track="course_${it.id}">과정 보러 가기</a>
+      <a class="cta" href="${esc(courseUrl(it.id))}" target="_blank" rel="noopener noreferrer" data-track="course_${it.id}">강의 보러 가기</a>
     </div></article>`;
 }
 
