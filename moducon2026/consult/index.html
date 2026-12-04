@@ -85,6 +85,27 @@
     @keyframes celebrate-message{0%{transform:scale(.78);opacity:0}15%,75%{transform:scale(1);opacity:1}100%{transform:scale(.96);opacity:0}}
     @keyframes confetti-burst{0%{transform:translate(-50%,-50%) rotate(0deg) scale(.4);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--rotation));opacity:0}}
     @media(prefers-reduced-motion:reduce){.celebration-message{animation:none}.confetti-piece{display:none}}
+    /* ===== 디자인(리플렛): 미색 바탕 · 검은 상자 · 초록 강조 (설문·링크 모음과 같은 체계) ===== */
+    :root{color:#0b0a0f;background:#f4f4ed}
+    .topline{background:#0b0a0f}
+    .eyebrow{color:#237534}.hero p.lead,.q-hint,.back{color:#4c4a45}
+    .gift{background:#0b0a0f;border-radius:0;padding:20px 20px 50px}
+    .gift:after{inset:auto 0 0 0;width:auto;height:44px;border:0;border-radius:0;background:repeating-linear-gradient(90deg,rgba(138,241,136,.85) 0 3px,rgba(138,241,136,0) 3px 8px);-webkit-mask:linear-gradient(to bottom,transparent,#000);mask:linear-gradient(to bottom,transparent,#000)}
+    .gift small{color:#8af188}.gift p{color:#cfcdd6}
+    .q{padding-top:18px;border-top:2px solid #0b0a0f}
+    .door{border-radius:10px;border-color:#cfcbbf}.door:hover{border-color:#237534}.door.on{border-color:#237534;background:#e5f1e1}
+    .door .em{border-radius:8px;background:#e5f1e1}.door .ar{color:#237534}
+    #b2bDoor .em{background:#ece4fd}#b2bDoor .ar{color:#743cec}#b2bDoor:hover{border-color:#743cec}
+    .door:focus-visible,.choice input:focus-visible+span{outline-color:#237534}
+    .panel{border-radius:0;border:0;border-top:2px solid #0b0a0f;box-shadow:none;background:#fff}
+    .req{color:#237534}
+    .choice>span{border-radius:8px;border-color:#cfcbbf}.choice input:checked+span{border-color:#237534;background:#e5f1e1}
+    input[type=text],input[type=tel]{border-radius:8px;border-color:#cfcbbf}
+    input:focus{border-color:#237534;box-shadow:0 0 0 3px rgba(35,117,52,.18)}
+    .check input{accent-color:#237534}.consent,.ticket{background:#efeee4;border-radius:8px}
+    .btn{border-radius:8px;background:#0b0a0f}.btn:focus-visible{outline-color:#237534}.btn.dark{background:#0b0a0f}
+    .done .mark{background:#e5f1e1;color:#237534}
+    .site-footer{border-top-color:#d8d6cb;color:#6f6c65}
   </style>
 </head>
 <body>
