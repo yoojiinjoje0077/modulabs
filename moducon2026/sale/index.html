@@ -61,6 +61,27 @@
     h2{font-weight:700;letter-spacing:-.03em}.name{font-weight:700}.label{font-weight:700}
     .kind,.chip,.back{font-weight:600}.period,.cta,.card-note a{font-weight:700}
     .off,.price b,.price strong{font-weight:800}
+    /* ===== 디자인(리플렛): 미색 바탕 · 검은 상자 · 초록 강조 (설문·상담과 같은 체계) ===== */
+    :root{--bg:#f4f4ed;--line:#d8d6cb;--text:#0b0a0f;--sub:#4c4a45;--mute:#6f6c65;--pri:#237534;--pri-d:#1c5e2a;--tint:#e5f1e1}
+    .topline{background:var(--text)}
+    .hero{background:var(--text);border-radius:0;padding:28px 22px 66px}
+    .hero:after{inset:auto 0 0 0;width:auto;height:54px;border:0;border-radius:0;background:repeating-linear-gradient(90deg,rgba(138,241,136,.85) 0 3px,rgba(138,241,136,0) 3px 8px);-webkit-mask:linear-gradient(to bottom,transparent,#000);mask:linear-gradient(to bottom,transparent,#000)}
+    .hero small{color:#8af188}.hero p{color:#cfcdd6}
+    .period{background:rgba(138,241,136,.14);color:#8af188;border-radius:6px;position:relative;z-index:1}
+    .chip{border-radius:6px;border-color:#cfcbbf}.chip.on{background:var(--text);border-color:var(--text)}
+    .chip:focus-visible,.cta:focus-visible{outline-color:var(--pri)}
+    h2{padding-top:16px;border-top:2px solid var(--text)}
+    .item{border-radius:0;box-shadow:none;border-color:var(--line)}.item:hover{box-shadow:none;border-color:var(--text)}
+    .off{background:var(--text);color:#8af188;border-radius:4px}
+    .kind{border-radius:4px}
+    .price s{color:#9a968c}
+    .cta{border-radius:8px}
+    .card-note{border-radius:0;border:0;border-top:2px solid var(--text);background:#fff}
+    .card-note a{border-radius:8px}
+    .site-footer{border-top-color:var(--line)}
+    .card-note{margin:0 0 18px;padding:14px 16px;gap:10px}.card-note p{font-size:.9rem;flex-basis:220px}.card-note a{padding:9px 13px;font-size:.88rem}
+    .pkg-head{margin:22px 0 10px;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:8px}.pkg-head span{font-size:.75rem;font-weight:600;color:var(--pri-d);background:var(--tint);border-radius:4px;padding:3px 7px}
+    .extra{color:#d92d2d;font-weight:700;font-size:.84rem;margin-top:-2px}
   </style>
 </head>
 <body>
@@ -77,6 +98,10 @@
     <p>패키지·단과 모두 <b>40%</b> 할인해요. 업무 자동화부터 콘텐츠 제작, AI 개발까지 지금 필요한 AI 실무를 시작해 보세요.</p>
     <span class="period" id="period">📅 할인 기간 확정 후 안내</span>
   </section>
+  <div class="card-note">
+    <p><b>내일배움카드가 있다면?</b> 「상위 1% 일잘러」 「AI와 함께 코딩하자」 「AI by Hand」는 수강료 대부분을 국비로 지원받아 1~2만 원대에 들을 수 있어요.</p>
+    <a href="https://reco.modulabs.co.kr/ai-guide" target="_blank" rel="noopener noreferrer" data-track="card_guide">내일배움카드 알아보기 →</a>
+  </div>
 
   <div class="chips" role="tablist" aria-label="분야">
     <button class="chip on" type="button" data-f="all" role="tab" aria-selected="true">전체</button>
@@ -89,10 +114,6 @@
 
   <div id="list"></div>
 
-  <div class="card-note">
-    <p><b>내일배움카드가 있다면?</b> 「상위 1% 일잘러」 「AI와 함께 코딩하자」 「AI by Hand」는 수강료 대부분을 국비로 지원받아 1~2만 원대에 들을 수 있어요.</p>
-    <a href="https://reco.modulabs.co.kr/ai-guide" target="_blank" rel="noopener noreferrer" data-track="card_guide">내일배움카드 알아보기 →</a>
-  </div>
 
   <ul class="notes">
     <li>표시 가격은 모두의연구소 클래스 홈페이지 기준이며, 결제 페이지의 최종 금액이 우선이에요.</li>
@@ -190,23 +211,28 @@ function card(it) {
       <span class="desc">${esc(c.summary)}</span>
       <span class="size">${esc(c.size)}</span>
       ${it.sale ? `<div class="price"><b>${pct}%</b><strong>${won(it.sale)}</strong><s>${won(it.price)}</s></div>
-        ${it.prev && it.prev > it.sale ? `<span class="extra">할인 전 판매가 ${won(it.prev)}보다 <em>${won(it.prev - it.sale)}</em> 더 저렴해요</span>` : ''}`
+        <span class="extra">${won(it.price - it.sale)} 할인</span>`
                 : `<div class="price tbd"><strong>할인가 확인 중</strong><s>${won(it.price)}</s></div>`}
       <a class="cta" href="${esc(courseUrl(it.id))}" target="_blank" rel="noopener noreferrer" data-track="course_${it.id}">강의 보러 가기</a>
     </div></article>`;
 }
 
 function render(f) {
+  // 단과를 먼저 보여 주고, 그 분야 패키지는 «한 번에 묶어 듣기»로 뒤에 붙임 (패키지는 첫 번째 분야에만)
+  const isPkg = it => it.f.includes('package');
+  const home = it => it.f.find(x => x !== 'package');
+  const block = (k, t, d) => {
+    const singles = ITEMS.filter(it => !isPkg(it) && it.f.includes(k));
+    const pkgs = ITEMS.filter(it => isPkg(it) && (f === 'all' ? home(it) === k : it.f.includes(k)));
+    if (!singles.length && !pkgs.length) return '';
+    return `<h2>${t}</h2><p class="sec-sub">${d}</p>`
+      + (singles.length ? `<div class="grid">${singles.map(card).join('')}</div>` : '')
+      + (pkgs.length ? `<p class="pkg-head">한 번에 묶어 듣기 · 패키지 <span>프로젝트 포함</span></p><div class="grid">${pkgs.map(card).join('')}</div>` : '');
+  };
   let html = '';
-  if (f === 'all') {
-    SECTIONS.forEach(([k, t, d]) => {
-      const list = ITEMS.filter(it => k === 'package' ? it.f.includes('package') : (!it.f.includes('package') && it.f.includes(k)));
-      if (list.length) html += `<h2>${t}</h2><p class="sec-sub">${d}</p><div class="grid">${list.map(card).join('')}</div>`;
-    });
-  } else {
-    const sec = SECTIONS.find(s => s[0] === f);
-    html = `<h2>${sec[1]}</h2><p class="sec-sub">${sec[2]}</p><div class="grid">${ITEMS.filter(it => it.f.includes(f)).map(card).join('')}</div>`;
-  }
+  if (f === 'all') SECTIONS.filter(s => s[0] !== 'package').forEach(([k, t, d]) => { html += block(k, t, d); });
+  else if (f === 'package') { const sec = SECTIONS[0]; html = `<h2>${sec[1]}</h2><p class="sec-sub">${sec[2]}</p><div class="grid">${ITEMS.filter(isPkg).map(card).join('')}</div>`; }
+  else { const sec = SECTIONS.find(s => s[0] === f); html = block(...sec); }
   $('#list').innerHTML = html;
 }
 
