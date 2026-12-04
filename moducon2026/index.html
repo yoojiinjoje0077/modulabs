@@ -65,24 +65,56 @@
     .title{font-weight:700;letter-spacing:-.025em}.sub{font-weight:400;color:#6e6964}
     .open-tag,.notice{font-weight:700}
     .benefit{display:flex;align-items:center;gap:14px}.benefit-copy{flex:1;min-width:0}.benefit-copy h2{word-break:keep-all}.benefit-icon{flex:0 0 84px;width:84px;height:84px;color:#d94759}.benefit-icon svg{width:100%;height:100%;display:block}
+    /* ===== 디자인(리플렛): 미색 바탕 · 검은 표지 · 초록 강조 · 줄로 나누는 잡지형 ===== */
+    :root{--ink:#0b0a0f;--paper:#f4f4ed;--rule:#d8d6cb;--g:#237534;--neon:#8af188}
+    :root{background:var(--paper);color:var(--ink)}
+    main{padding-top:0}
+    .cover{position:relative;overflow:hidden;margin:0 -20px;padding:20px 20px 78px;background:var(--ink);color:#fff}
+    .cover:after{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;pointer-events:none;
+      background:repeating-linear-gradient(90deg,rgba(138,241,136,.9) 0 3px,rgba(138,241,136,0) 3px 8px);
+      -webkit-mask:linear-gradient(to bottom,transparent,#000 85%);mask:linear-gradient(to bottom,transparent,#000 85%)}
+    .cover:before{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none;background:linear-gradient(to bottom,rgba(43,138,62,0),rgba(43,138,62,.55))}
+    .cover .brand{position:relative;z-index:1}.cover .logo{filter:brightness(0) invert(1)}.cover .date{color:#c9c7d1}
+    .cover-label{position:relative;z-index:1;margin:26px 0 0;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.28);color:var(--neon);font-size:.86rem;font-weight:700;letter-spacing:.02em}
+    .cover h1{position:relative;z-index:1;margin:18px 0 0;color:#fff}.cover h1 em{font-style:normal;color:var(--neon)}
+    .cover-sub{position:relative;z-index:1;margin:16px 0 0;color:#d6d4dc;font-size:1rem;line-height:1.65;word-break:keep-all}
+    .section-head{margin:30px 0 0;padding-bottom:10px;border-bottom:2px solid var(--ink);align-items:flex-end}
+    .section-head h2{font-size:1.06rem}.section-head .num{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+    a.feature{margin:16px 0 0;border-radius:0;background:var(--neon);color:var(--ink);padding:22px 20px}
+    a.feature:after{display:none}a.feature:hover{box-shadow:none;transform:none}
+    .feature small{display:inline-block;background:var(--ink);color:#fff;border-radius:4px;padding:4px 8px;font-size:.78rem;letter-spacing:0}
+    .feature .title{color:var(--ink);margin-top:12px}.feature .sub{color:#2d2b33}
+    .feature .cta{background:var(--ink);color:#fff;border-radius:6px}
+    .feature .open-tag{background:var(--ink);color:var(--neon)}.feature.locked .title{color:var(--ink)}
+    .links{gap:0}
+    .card,.card.locked,.card.pending{min-height:0;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;box-shadow:none;padding:17px 2px;gap:14px}
+    a.card:hover{transform:none;box-shadow:none;background:rgba(43,138,62,.05)}
+    .card:after{content:"→";color:var(--g);font-weight:700;margin-left:4px}.card.locked:after{display:none}
+    .icon,.locked .icon,.pending .icon{flex:0 0 28px;width:28px;height:28px;background:none;color:var(--g)}
+    .title,.locked .title{color:var(--ink)}.sub{color:#5d5b55}
+    .open-tag{background:transparent;border:1px solid var(--g);color:var(--g)}
+    .detail.benefit{margin:0!important;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;box-shadow:none;padding:18px 2px}
+    .benefit .eyebrow{color:var(--g)}.benefit-icon{color:var(--g);flex-basis:72px;width:72px;height:72px}
+    .letter{border-radius:0;margin-top:38px}
+    .site-footer{border-top:2px solid var(--ink)}
   </style>
 </head>
 <body>
 <main>
-  <div class="topline" aria-hidden="true"></div>
-  <header class="brand"><img class="logo" src="./modulabs-logo.svg" alt="모두의연구소" /><span class="date">2026. 12. 12</span></header>
-  <section class="hero" aria-labelledby="heading">
-    <p class="eyebrow">MODUCON 2026</p>
-    <h1 id="heading">나에게 필요한 AI,<br>직접 해 보고 찾아요</h1>
-    <p>AI 체험부터 나에게 맞는 강의, 국비지원·현장 혜택까지 한곳에서 확인해 보세요.</p>
+  <section class="cover" aria-labelledby="heading">
+    <header class="brand"><img class="logo" src="./modulabs-logo.svg" alt="모두의연구소" /><span class="date">2026. 12. 12</span></header>
+    <p class="cover-label">MODUCON 2026 · 클래스팀 부스</p>
+    <h1 id="heading">나에게 필요한 AI,<br><em>직접 해 보고</em> 찾아요</h1>
+    <p class="cover-sub">AI 체험부터 나에게 맞는 강의, 국비지원·현장 혜택까지 한곳에서 확인해 보세요.</p>
   </section>
+  <div class="section-head"><h2>나에게 맞는 강의 찾기</h2><span class="num">01</span></div>
   <a class="feature" data-track="agent_survey" data-status="ready" data-open-at="2026-12-12T00:00:00+09:00" data-locked-sub="12월 12일 부스에서 열려요" href="./survey/" aria-label="나에게 맞는 과정 찾고 AI 에이전트 2종 받기">
     <small>1분 설문</small>
     <span class="title">나에게 맞는 과정 찾고,<br>AI 에이전트 2종 받아 가세요</span>
     <span class="sub">몇 가지만 고르면 나에게 맞는 AI 과정을 알려 드리고, 홍보 영상·견적서를 만드는 AI 에이전트 2종을 드려요.</span>
     <span class="cta">설문 시작하기 <span aria-hidden="true">→</span></span>
   </a>
-  <div class="section-head"><h2>직접 해 보기</h2></div>
+  <div class="section-head"><h2>직접 해 보기</h2><span class="num">02</span></div>
   <nav class="links" aria-label="부스 체험">
     <a class="card" data-track="expression_booth" data-status="ready" data-open-at="2026-12-12T00:00:00+09:00" data-locked-sub="12월 12일 부스에서 열려요" href="https://class-workspace.pages.modulabs.xyz/expression-booth/" target="_blank" rel="noopener noreferrer" aria-label="AI가 읽는 내 표정, AI와 함께 코딩하자 강의, 새 창">
       <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 9h.01M16 9h.01M8 15c1.1 1.4 2.4 2 4 2s2.9-.6 4-2"/></svg></span>
@@ -97,7 +129,7 @@
       <span class="copy"><span class="title">프롬프트 작성력 테스트</span><span class="sub">AI에게 일 시키는 실력, 점수로 확인해 봐요</span></span>
     </a>
   </nav>
-  <div class="section-head"><h2>혜택과 상담</h2></div>
+  <div class="section-head"><h2>혜택과 상담</h2><span class="num">03</span></div>
   <nav class="links" aria-label="혜택과 상담">
     <section class="detail benefit" id="benefits" aria-labelledby="benefits-title" style="margin:0">
       <div class="benefit-copy">
