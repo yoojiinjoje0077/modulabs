@@ -68,6 +68,39 @@
     .eyebrow,.step,.badge,.size{font-weight:700}.lead,.summary{font-weight:400}
     .agent small{font-weight:700}.agent strong{font-weight:800}.agent span.btn{font-weight:600}
     .info a,.cta{font-weight:700}
+    /* ===== 디자인(리플렛): 미색 바탕 · 검은 상자 · 초록 강조 (링크트리와 같은 체계) ===== */
+    :root{--bg:#f4f4ed;--line:#d8d6cb;--line2:#cfcbbf;--text:#0b0a0f;--sub:#4c4a45;--mute:#6f6c65;--pri:#237534;--pri-d:#1c5e2a;--tint:#e5f1e1;--tint2:#dcecd6;--neon:#8af188;--ink:#0b0a0f}
+    :root{background:var(--bg)}
+    .topline{background:var(--ink)}
+    .agent{background:var(--ink);border-radius:0;padding:22px 22px 54px}
+    .agent:after{content:"";position:absolute;inset:auto 0 0 0;width:auto;height:50px;border:0;border-radius:0;right:0;bottom:0;background:repeating-linear-gradient(90deg,rgba(138,241,136,.85) 0 3px,rgba(138,241,136,0) 3px 8px);-webkit-mask:linear-gradient(to bottom,transparent,#000);mask:linear-gradient(to bottom,transparent,#000)}
+    .agent small{color:var(--neon)}.agent p{color:#cfcdd6}
+    .agent a{background:var(--neon);color:var(--ink);border-radius:8px}.agent span.btn{background:rgba(255,255,255,.14);color:#fff;border-radius:8px}
+    .course{border-radius:0;border:0;border-top:2px solid var(--ink);box-shadow:none;background:transparent}.course img{border-radius:0}
+    .cta{background:var(--ink);border-radius:8px}.points li{background:#efeee4;border-radius:6px}
+    .badge{border-radius:4px}.info{border-radius:8px}.info.r{background:#e9f4e5;color:#1c5e2a}
+    .link{border-radius:0;border:0;border-bottom:1px solid var(--line);box-shadow:none;background:transparent}
+    .sent{background:var(--tint);color:var(--pri-d)}
+    /* 아이펠 테스트에서 가져온 것: 캐릭터 · 추천 이유 · 공유 · 다른 강의 · 다시 하기 */
+    .agent{overflow:visible;margin-top:104px}.agent:after{z-index:0}.agent>*:not(.peek):not(.peek-bubble){position:relative;z-index:1}
+    .peek{position:absolute;right:12px;top:-98px;width:124px;height:100px;z-index:-1;pointer-events:none;image-rendering:pixelated}
+    .peek{transform-origin:60% 100%;animation:peek-up .6s steps(4,end) .4s both,peek-offer 2.4s steps(2,end) 1.2s infinite}
+    .peek-bubble{opacity:0;animation:bubble-in .4s ease-out 1.1s forwards,bubble-nudge 2.4s steps(2,end) 1.2s infinite}
+    @keyframes peek-up{from{transform:translateY(70px)}to{transform:translateY(0)}}
+    @keyframes peek-offer{0%,40%,100%{transform:translate(0,0)}50%,85%{transform:translate(-8px,-4px)}}
+    @keyframes bubble-in{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+    @keyframes bubble-nudge{0%,40%,100%{translate:0 0}50%,85%{translate:-8px 0}}
+    @media(prefers-reduced-motion:reduce){.peek,.peek-bubble{animation:none;opacity:1}}
+    .peek-bubble{position:absolute;right:142px;top:-62px;background:#fff;color:var(--ink);font-weight:800;font-size:.82rem;border-radius:0;padding:6px 11px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+    .why{margin:0 0 12px;padding:12px 14px;background:var(--tint);color:var(--pri-d);border-radius:8px;font-size:.92rem;line-height:1.55;font-weight:600;word-break:keep-all}
+    .share{display:block;width:100%;min-height:50px;margin:14px 0 0;border:1.5px solid var(--pri);border-radius:8px;background:#fff;color:var(--pri-d);font:inherit;font-weight:700;cursor:pointer}
+    .share-msg{margin:8px 0 0;color:var(--mute);font-size:.84rem}
+    .others{display:grid;gap:0;border-top:2px solid var(--ink)}
+    .other{display:flex;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+    .other img{width:64px;height:40px;object-fit:cover;flex:0 0 64px;background:var(--tint)}
+    .other b{display:block;font-size:.9rem;line-height:1.4;font-weight:700;word-break:keep-all}.other small{display:block;color:var(--mute);font-size:.78rem;margin-top:2px}
+    .other .ar{margin-left:auto;color:var(--pri);font-weight:700}
+    .again{text-align:center;margin:22px 0 0}.again a{color:var(--mute);font-size:.88rem;font-weight:600;text-underline-offset:3px}
   </style>
 </head>
 <body>
@@ -89,6 +122,13 @@ const LINKHUB_URL = 'https://reco.modulabs.co.kr/moducon2026/';
 const CARD_GUIDE_URL = 'https://reco.modulabs.co.kr/ai-guide';
 const CONSULT_URL = '../../consult/';
 const SALE_URL = '../../sale/';
+const SURVEY_URL = '../';
+const SHARE_URL = 'https://reco.modulabs.co.kr/moducon2026/survey/?utm_source=moducon_share&utm_medium=share_survey&utm_campaign=moducon2026';
+// ③ 다른 강의도 둘러보기: 같은 묶음의 강의 (설문의 분야 묶음과 같음)
+const GROUPS = [['57','318','319','313'], ['314','315','317'], ['137','136'], ['307','309','310','308','311'], ['312','314']];
+// ① 추천 이유: 하는 일 → 문장
+const JOB_TEXT = { '사무·기획': '사무·기획 일을 하시고', '마케팅·콘텐츠': '마케팅·영업·콘텐츠 일을 하시고', '개발·데이터': '개발·데이터 일을 하시고',
+  '학생·취업 준비': '취업을 준비하시고', '창업·자영업': '창업·자영업을 하시고' };
 const SALE_END = '2026-12-18';   // 이날까지 결과 화면에 할인 안내를 보여 줌 (할인전 종료일)
 /* ─────────────────────────────────────────────────── */
 
@@ -145,6 +185,14 @@ function render() {
 
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // 한국 날짜
   const saleOn = today <= SALE_END && !(isKdc && gov);   // 국비지원으로 듣는 경우는 할인 안내 대신 국비 안내
+  // ① 추천 이유 (설문에서 넘어온 답이 있을 때만)
+  const qj = q.get('j') || '', qg = q.get('g') || '', qst = q.get('st') || '';
+  const pool = card === '1' ? '국비지원 강의 중에서' : (card === '2' || card === '3') ? '국비로 들을 수 있는 강의 중에서'
+    : qst === '패키지' ? '실무까지 한 번에 끝내는 패키지 중에서' : '한 과정씩 들을 수 있는 강의 중에서';
+  const why = qg ? [JOB_TEXT[qj] || '', '‘' + qg + '’에 관심 있다고 하셔서,', pool, '이 강의를 골랐어요.'].filter(Boolean).join(' ') : '';
+  // ③ 같은 묶음의 다른 강의 최대 2개
+  const grp = GROUPS.find(g => g.includes(id)) || [];
+  const others = grp.filter(x => x !== id && window.MODU_COURSES[x]).slice(0, 2).map(x => ({ id: x, c: window.MODU_COURSES[x] }));
   const notes = [];
   if (card === '3' || card === '2') notes.push(`<div class="info b"><b>${card === '3' ? '발급 조건이 맞으면 카드를 새로 만들 수 있어요' : '내일배움카드, 발급 대상인지 확인해 보세요'}</b>카드 지원 혜택과 발급 조건·방법을 한 번에 정리했어요.<br><a href="${esc(withUtm(CARD_GUIDE_URL, 'card_guide'))}" target="_blank" rel="noopener noreferrer" data-track="card_guide">발급 조건·방법 보기 →</a></div>`);
   if (isNew && gov) notes.push(open
@@ -159,6 +207,7 @@ function render() {
     ${fromSurvey && smsSent ? '<span class="sent">✓ 이 페이지 주소를 문자로도 보냈어요</span>' : ''}
 
     <p class="step">① 나에게 맞는 과정</p>
+    ${why ? `<p class="why">💡 ${esc(why)}</p>` : ''}
     <article class="course">
       <img src="${esc(c.thumb)}" alt="">
       <div class="cbody">
@@ -174,9 +223,13 @@ function render() {
         ${notes.join('')}
       </div>
     </article>
+    <button class="share" id="shareBtn" type="button">📣 친구에게 내 추천 강의 공유하기</button>
+    <p class="share-msg" id="shareMsg" hidden></p>
+    ${others.length ? `<h3>다른 강의도 둘러보기</h3><div class="others">${others.map(o => `<a class="other" href="${esc(withUtm(!gov && o.c.b2cUrl ? o.c.b2cUrl : o.c.url, 'other_' + o.id))}" target="_blank" rel="noopener noreferrer" data-track="other_${o.id}"><img src="${esc(o.c.thumb)}" alt=""><span><b>${esc(o.c.name)}</b><small>${esc(o.c.size)}</small></span><span class="ar">›</span></a>`).join('')}</div>` : ''}
 
     <p class="step">② 설문 참여 선물</p>
     <section class="agent">
+      <img class="peek" src="../bear-peek.png" alt="" width="124" height="100"><span class="peek-bubble">선물 받아 가세요!</span>
       <small>설문 참여 선물</small>
       <strong>AI 에이전트 2종</strong>
       <p>홍보 영상 만들기 · 견적서 만들기<br>노션 페이지에서 바로 확인하고 써 볼 수 있어요.</p>
@@ -187,8 +240,19 @@ function render() {
     <div class="links">
       <a class="link" href="${esc(CONSULT_URL)}" data-track="consult"><span class="ic">💬</span><span><b>상담 신청하기</b><span class="s">과정 추천 · 국비지원 · 기업 교육 상담</span></span><span class="ar">›</span></a>
       <a class="link" href="${esc(withUtm(LINKHUB_URL, 'linkhub'))}" data-track="linkhub"><span class="ic">🏠</span><span><b>부스 안내 전체 보기</b><span class="s">AI 체험 · 현장 혜택 · 특별 할인전</span></span><span class="ar">›</span></a>
-    </div>`;
+    </div>
+    <p class="again"><a href="${esc(SURVEY_URL)}" data-track="survey_again">↺ 설문 다시 하기</a></p>`;
   bind();
+  const shareBtn = $('#shareBtn');
+  if (shareBtn) shareBtn.addEventListener('click', async () => {
+    const text = '모두콘에서 나에게 맞는 AI 강의를 찾았어요: ' + c.name + '. 1분 설문하고 너도 찾아봐요!';
+    const msg = m => { const el = $('#shareMsg'); el.textContent = m; el.hidden = !m; };
+    track('result_share_click');
+    try {
+      if (navigator.share) { await navigator.share({ title: '나에게 맞는 AI 강의 찾기', text, url: SHARE_URL }); return; }
+      await navigator.clipboard.writeText(text + String.fromCharCode(10) + SHARE_URL); msg('공유 문구를 복사했어요. 메신저에 붙여 넣어 보세요.');
+    } catch (e) { if (e && e.name === 'AbortError') return; msg('공유하기를 열지 못했어요. 화면을 캡처해서 보내 보세요.'); }
+  });
 }
 function bind() {
   document.querySelectorAll('a[data-track]').forEach(a => a.addEventListener('click', () => track('result_click_' + a.dataset.track, { link_url: a.href })));

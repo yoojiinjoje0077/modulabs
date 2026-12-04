@@ -73,6 +73,32 @@
     .opt .tt{font-weight:700}.opt .ds{font-weight:400}
     .bar[hidden]{display:none}
     .label,.btn,.prev,.count{font-weight:700}.check{font-weight:600}.note{font-weight:500}
+    /* ===== 디자인(리플렛): 미색 바탕 · 검은 상자 · 초록 강조 (링크트리와 같은 체계) ===== */
+    :root{--bg:#f4f4ed;--line:#d8d6cb;--line2:#cfcbbf;--text:#0b0a0f;--sub:#4c4a45;--mute:#6f6c65;--pri:#237534;--pri-d:#1c5e2a;--tint:#e5f1e1;--tint2:#dcecd6;--neon:#8af188;--ink:#0b0a0f}
+    :root{background:var(--bg)}
+    .topline{background:var(--ink)}
+    .gift{background:var(--ink);border-radius:0;padding:20px 20px 46px}
+    .gift:after{content:"";position:absolute;inset:auto 0 0 0;width:auto;height:44px;border:0;border-radius:0;right:0;bottom:0;background:repeating-linear-gradient(90deg,rgba(138,241,136,.85) 0 3px,rgba(138,241,136,0) 3px 8px);-webkit-mask:linear-gradient(to bottom,transparent,#000);mask:linear-gradient(to bottom,transparent,#000)}
+    .gift small{color:var(--neon)}.gift-sub{color:#cfcdd6}
+    .btn{border-radius:8px}.btn.pri{background:var(--ink)}
+    .opt{border-radius:10px}.opt .em{background:var(--tint);border-radius:8px}.opt.on{border-color:var(--pri);background:var(--tint)}
+    .track i{background:var(--pri)}.note{background:#efeee4;color:#4c4a45}
+    input:focus{box-shadow:0 0 0 3px rgba(35,117,52,.18)}
+    .consent,.pick{border-radius:10px}.pick img{border-radius:6px}
+    .gift{overflow:visible;margin-top:34px}.gift strong,.gift small,.gift-sub{position:relative;z-index:2;max-width:62%}
+    .bear{position:absolute;right:4px;bottom:2px;width:120px;height:131px;z-index:2;pointer-events:none;image-rendering:pixelated}
+    .bubble{position:absolute;right:118px;top:10px;white-space:nowrap;z-index:3;background:#fff;color:var(--ink);font-weight:800;font-size:.8rem;border-radius:0;padding:6px 11px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+    .bear{animation:px-jump 2.4s steps(3,end) .3s infinite}
+    .bubble{transform-origin:100% 50%;animation:bubble-pop 2.6s ease-in-out .3s infinite}
+    @keyframes px-jump{0%,24%,100%{transform:translateY(0)}6%{transform:translateY(-12px)}12%{transform:translateY(0)}18%{transform:translateY(-6px)}}
+    @keyframes bubble-pop{0%,100%{transform:scale(1)}14%{transform:scale(1.12) rotate(-3deg)}26%{transform:scale(1)}}
+    @media(prefers-reduced-motion:reduce){.bear,.bubble{animation:none}}
+    /* 좁은 화면: 말풍선을 곰 머리 바로 위(곰 자리 안)로 옮겨 글자와 닿지 않게 */
+    @media(max-width:389px){.gift .bubble{right:14px;top:auto;bottom:138px}}
+    .steps3{list-style:none;margin:6px 0 4px;padding:0;border-top:2px solid var(--ink)}
+    .steps3 li{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:13px 2px;border-bottom:1px solid var(--line);font-weight:700;font-size:.98rem}
+    .steps3 b{flex:0 0 18px;color:var(--pri);font-size:1.15rem;font-weight:800}
+    .steps3 span{flex-basis:100%;margin-left:30px;margin-top:-2px;color:var(--mute);font-weight:400;font-size:.86rem}
   </style>
 </head>
 <body>
@@ -164,20 +190,21 @@ const S = {
     { v: 'AI 입문', e: '🌱', t: 'AI 입문', d: '생활 속에서 챗GPT 시작하기', course: '312' },
     { v: 'AI 개발', e: '🧑‍💻', t: 'AI 개발', d: '코딩·딥러닝 첫걸음', go: 'devPick' } ] },
 
-  workPick: { key: 'pick', eyebrow: 'Q. 과정 선택', title: '가장 끌리는 과정을 골라 주세요', opts: [
-    { v: '57', e: '🎯', t: '상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링', d: '업무 요청 설계·GPTs·엑셀 보고서 자동화', course: '57' },
-    { v: '318', e: '🟠', t: 'Claude 업무 활용 끝판왕', d: '문서·파일 통합, 발표자료, 업무 루틴', course: '318' },
-    { v: '319', e: '🟢', t: '챗GPT·Codex 실전', d: '보고서 자동화부터 API 연동 웹서비스', course: '319' },
-    { v: '313', e: '🔷', t: 'Gemini 실전 활용법', d: '리서치·시트 자동화·대시보드', course: '313' } ] },
+  // 강의 이름 대신 «무엇을 해결해 주는지»로 고르게 함 — 강의 이름은 결과 화면에서 보여 줌
+  workPick: { key: 'pick', eyebrow: 'Q. 해 보고 싶은 것', title: 'AI로 어떤 일을 가장 줄이고 싶으세요?', lead: '지금 가장 시간이 많이 드는 일을 골라 주세요.', opts: [
+    { v: '57', e: '🎯', t: '원하는 답 나오게 AI 시키기', course: '57' },
+    { v: '318', e: '📑', t: '자료를 보고서·발표로 정리', course: '318' },
+    { v: '319', e: '⚙️', t: '반복 업무 자동화·웹 도구', course: '319' },
+    { v: '313', e: '🔎', t: '구글 도구로 조사·시트 자동화', course: '313' } ] },
 
-  contentPick: { key: 'pick', eyebrow: 'Q. 과정 선택', title: '가장 끌리는 과정을 골라 주세요', opts: [
-    { v: '314', e: '🎨', t: '왕초보도 만드는 AI 이미지·영상', d: '상세페이지부터 숏폼까지', course: '314' },
-    { v: '315', e: '▶️', t: 'AI로 성과 내는 유튜버의 비밀', d: '기획부터 채널 운영까지', course: '315' },
-    { v: '317', e: '🗂️', t: 'Claude Code로 만드는 콘텐츠 자동화 공장', d: '카드뉴스·블로그까지', course: '317' } ] },
+  contentPick: { key: 'pick', eyebrow: 'Q. 해 보고 싶은 것', title: '어떤 콘텐츠를 만들고 싶으세요?', lead: '가장 먼저 만들고 싶은 걸 골라 주세요.', opts: [
+    { v: '314', e: '🎨', t: '광고 이미지·숏폼 영상 만들기', course: '314' },
+    { v: '315', e: '▶️', t: '유튜브 채널 기획·운영', course: '315' },
+    { v: '317', e: '🗂️', t: '카드뉴스·블로그 자동 생산', course: '317' } ] },
 
-  devPick: { key: 'pick', eyebrow: 'Q. 과정 선택', title: '가장 끌리는 과정을 골라 주세요', opts: [
-    { v: '137', e: '🧑‍💻', t: 'AI와 함께 코딩하자! 인공지능/데이터 커리어 첫걸음', d: '파이썬부터 딥러닝 서비스까지', course: '137' },
-    { v: '136', e: '🧠', t: 'AI by Hand: 내 손으로 이해하는 딥러닝 기초수학', d: '손으로 계산하며 이해하는 AI 원리', course: '136' } ] },
+  devPick: { key: 'pick', eyebrow: 'Q. 해 보고 싶은 것', title: '어떤 쪽이 더 끌리세요?', lead: '둘 다 코딩이 처음이어도 시작할 수 있어요.', opts: [
+    { v: '137', e: '🧑‍💻', t: '파이썬으로 AI 서비스 만들기', course: '137' },
+    { v: '136', e: '🧠', t: 'AI 판단 원리부터 이해하기', course: '136' } ] },
 
   job: { key: 'job', eyebrow: 'Q. 하는 일', title: '지금 어떤 일을 하고 계세요?', lead: '과정 안내를 더 잘 맞춰 드리기 위한 질문이에요.', opts: [
     { v: '사무·기획', e: '🗂️', t: '사무·기획·경영지원', go: 'afterJob' },
@@ -229,8 +256,8 @@ function render() {
       <p class="eyebrow">MODUCON 2026</p>
       <h1>1분 설문하고<br>AI 에이전트 2종 받아 가세요</h1>
       <p class="lead">질문 4~5개 · 1분이면 끝나요.</p>
-      <div class="gift"><small>설문 참여 선물</small><strong>AI 에이전트 2종<br>+ 나에게 맞는 강의 추천</strong><p class="gift-sub">홍보 영상 만들기 · 견적서 만들기</p></div>
-      <img class="journey" src="./survey-journey.png" alt="질문에 답하고, 이름과 번호를 남기면, 추천 과정과 에이전트를 문자로 받아요" width="2172" height="724">
+      <div class="gift"><img class="bear" src="./bear.png" alt="" width="120" height="131"><span class="bubble">어서 와요!</span><small>설문 참여 선물</small><strong>AI 에이전트 2종<br>+ 나에게 맞는 강의 추천</strong><p class="gift-sub">홍보 영상 만들기 · 견적서 만들기</p></div>
+      <ol class="steps3"><li><b>1</b>질문에 답하기<span>탭으로 4~5번 고르면 끝나요</span></li><li><b>2</b>이름·번호 남기기<span>결과를 받을 연락처예요</span></li><li><b>3</b>문자로 받기<span>추천 강의와 AI 에이전트 2종</span></li></ol>
       <button class="btn pri" id="startBtn" type="button">시작하기</button></section>`;
     $('#startBtn').onclick = () => { track('survey_start'); go('card'); };
     return;
@@ -312,7 +339,7 @@ async function submit(e) {
   }
   track('survey_submit', { course_id: A.course, course_type: c.type, card: A.card, style: data.style, job: data.job,
     open_alert: data.openAlert ? 'Y' : 'N', marketing_opt_in: data.marketing ? 'Y' : 'N', sms: res.sms || '', duration_sec: Math.round((Date.now() - startedAt) / 1000) });
-  const q = new URLSearchParams({ c: A.course, k: ({ '있음': '1', '잘 모름': '2', '발급 희망': '3', '일반 결제': '0' })[A.card] || '0', o: data.openAlert ? '1' : '0', s: res.sms === 'sent' ? '1' : '0', from: 'survey', done: '1' });
+  const q = new URLSearchParams({ c: A.course, k: ({ '있음': '1', '잘 모름': '2', '발급 희망': '3', '일반 결제': '0' })[A.card] || '0', o: data.openAlert ? '1' : '0', s: res.sms === 'sent' ? '1' : '0', from: 'survey', done: '1', j: A.job || '', g: A.topic || A.goal || '', st: A.style || '' });
   location.href = RESULT_PATH + '?' + q.toString();
 }
 
