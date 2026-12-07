@@ -97,6 +97,18 @@
     .benefit .eyebrow{color:var(--g)}.benefit-icon{color:var(--g);flex-basis:72px;width:72px;height:72px}
     .letter{border-radius:0;margin-top:38px}
     .site-footer{border-top:2px solid var(--ink)}
+    /* 현장 혜택: 리플렛 «모두콘 현장 혜택» 면과 같은 짜임 */
+    .perks{padding:18px 2px 6px;border-bottom:1px solid var(--rule)}
+    .perks-label{margin:0 0 8px;color:var(--g);font-weight:700;font-size:.84rem}
+    .perks h3{margin:0;font-size:1.35rem;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
+    .perks-sub{margin:8px 0 14px;color:#4e4946;font-size:.9rem;line-height:1.6}
+    .perk-rows{margin:0}
+    .perk{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--rule)}
+    .perk dt{display:flex;gap:7px;align-items:flex-start;font-weight:700;font-size:.95rem;line-height:1.4;color:var(--ink);word-break:keep-all}
+    .perk dt svg{flex:0 0 20px;width:20px;height:20px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .perk dd{margin:0}.perk dd b{display:block;font-weight:700;font-size:.95rem;line-height:1.4;color:var(--ink)}
+    .perk dd b em{display:inline-block;margin-left:4px;padding:1px 6px;border:1px solid var(--g);border-radius:4px;color:var(--g);font-style:normal;font-size:.72rem;font-weight:700;vertical-align:2px}
+    .perk dd span{display:block;margin-top:3px;color:#6f6c65;font-size:.86rem;line-height:1.45}
   </style>
 </head>
 <body>
@@ -131,12 +143,14 @@
   </nav>
   <div class="section-head"><h2>혜택과 상담</h2><span class="num">03</span></div>
   <nav class="links" aria-label="혜택과 상담">
-    <section class="detail benefit" id="benefits" aria-labelledby="benefits-title" style="margin:0">
-      <div class="benefit-copy">
-        <p class="eyebrow">현장 혜택</p><h2 id="benefits-title">카드가 있다면<br>웰컴 선물을 드려요</h2>
-        <p class="note" style="margin-top:10px;color:#4e4946;font-size:.92rem;line-height:1.6">부스에서 내일배움카드나 고용24 화면을 보여 주세요.</p>
-      </div>
-      <span class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.4" rx="1.1"/><rect x="3.6" y="7.6" width="16.8" height="3" rx=".9"/><path d="M12 7.6V20"/><path d="M12 7.6C10.8 5 7.6 4.1 7 6c-.5 1.6 2.4 1.9 5 1.6z"/><path d="M12 7.6c1.2-2.6 4.4-3.5 5-1.6.5 1.6-2.4 1.9-5 1.6z"/></svg></span>
+    <section class="perks" id="benefits" aria-labelledby="benefits-title">
+      <p class="perks-label">모두콘 현장 혜택</p>
+      <h3 id="benefits-title">오늘, 부스에 들르면</h3>
+      <p class="perks-sub">하나만 해도 선물을 드려요.<br>두 선물 모두 선착순이라 일찍 마감될 수 있어요.</p>
+      <dl class="perk-rows">
+        <div class="perk"><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.6"/><path d="M3 9.5h18"/></svg>카드가<br>있다면</dt><dd><b>웰컴 선물을 드려요 <em>선착순</em></b><span>내일배움카드를 보여 주세요</span></dd></div>
+        <div class="perk"><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9.5h8M8 12.5h5"/></svg>현장 상담</dt><dd><b>모두의연구소 굿즈를 드려요 <em>선착순</em></b><span>10:00~17:00 언제든</span></dd></div>
+      </dl>
     </section>
     <a class="card" data-track="b2c_discount" data-status="ready" data-open-at="2026-11-27T00:00:00+09:00" data-locked-sub="11월 27일 오픈" data-open-label="11/27 오픈" data-locked-msg="특별 할인전은 11월 27일에 열려요" href="./sale/" aria-label="모두콘 기간 한정 특별 할인전">
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3l13 13-5 5L3 8Z"/><circle cx="7" cy="7" r="1"/></svg></span>
