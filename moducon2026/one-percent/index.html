@@ -82,6 +82,30 @@
     .eyebrow,.step,.mission,.course,.back{font-weight:700}.intro,.hint,.desc{font-weight:400}
     .primary,.secondary,.share,.course-link{font-weight:700}.chip{font-weight:600}.chip b{font-weight:700}
     .score{font-weight:800}.bar-head{font-weight:600}
+    /* ===== 디자인(리플렛): 미색 바탕 · 검정 · 초록 강조 (설문·상담·할인과 같은 체계) ===== */
+    :root{color:#0b0a0f;background:#f4f4ed}
+    .topline{background:#0b0a0f}
+    .eyebrow,.step{color:#237534}.intro,.desc,.hint,.course-preview p{color:#4c4a45}.back{color:#4c4a45;border-bottom-color:#a9a598}
+    .course{background:#e5f1e1;color:#1c5e2a;border-radius:6px}
+    .progress span{background:#d8d6cb;border-radius:0}.progress span.on{background:#237534}
+    .panel{border-radius:0;border:0;border-top:2px solid #0b0a0f;box-shadow:none}
+    .memo,.takeaway{background:#efeee4;border-radius:8px;color:#2c2a26}.memo strong{color:#1c5e2a}
+    .facts li:before{background:#237534;border-radius:0}
+    .chip{border-radius:6px;border-color:#cfcbbf}.chip b{color:#237534}.chip:active{background:#e5f1e1;border-color:#237534}
+    textarea{border-radius:8px;border-color:#cfcbbf}textarea:focus{outline:3px solid rgba(35,117,52,.2);border-color:#237534}
+    .primary,.course-link{border-radius:8px;background:#0b0a0f}.secondary{border-radius:8px;border-color:#cfcbbf}
+    .choice,.mark{border-radius:8px;border-color:#cfcbbf}.choice:hover,.choice:focus-visible{border-color:#237534}
+    .choice.selected,.mark.selected{background:#e5f1e1;border-color:#237534}.mark.selected .box{background:#237534;border-color:#237534}
+    .status{color:#b42318}
+    .score{color:#0b0a0f}.score small{color:#6f6c65}
+    .bar{background:#e4e2d8;border-radius:0}.bar span{background:#237534;border-radius:0}
+    .feedback{background:#efeee4;border-radius:8px}.feedback.good{background:#e5f1e1}.feedback.good strong{color:#1c5e2a}.feedback.fix strong{color:#b42318}
+    .example,.prompt{background:#fff;border-color:#d8d6cb;border-radius:8px}
+    .course-preview{border-radius:0;border:0;border-top:2px solid #0b0a0f;box-shadow:none}
+    .bubble{background:#0b0a0f;color:#8af188;border-radius:6px}.bubble:after{border-top-color:#0b0a0f}
+    .share{border-radius:8px;border-color:#237534;background:#e5f1e1;color:#1c5e2a}
+    button:focus-visible,a:focus-visible{outline-color:#237534}
+    .site-footer{border-top-color:#d8d6cb;color:#6f6c65}
   </style>
 </head>
 <body>
@@ -104,13 +128,13 @@
         <li>지금은 손으로 정리해서 매주 2시간 걸림</li>
       </ul></div>
     <label class="mission" for="prompt">매주 월요일, AI에게 이 보고를 맡길 프롬프트를 써 보세요</label>
-    <p class="hint">아래 5가지가 채점 기준이에요. 누르면 항목이 입력돼요. 실제 회사 자료나 개인정보는 넣지 말아 주세요.</p>
+    <p class="hint"><b>배점표 (100점 만점)</b> 아래 5가지로 채점해요. 누르면 항목이 입력돼요. 실제 회사 자료나 개인정보는 넣지 말아 주세요.</p>
     <div class="guide" id="guide">
-      <button type="button" class="chip" data-tag="목적">목적<b>15</b></button>
-      <button type="button" class="chip" data-tag="업무 배경">업무 배경<b>15</b></button>
-      <button type="button" class="chip" data-tag="입력 자료">입력 자료<b>25</b></button>
-      <button type="button" class="chip" data-tag="결과 형식">결과 형식<b>20</b></button>
-      <button type="button" class="chip" data-tag="검증 기준">검증 기준<b>25</b></button>
+      <button type="button" class="chip" data-tag="목적">목적<b>15점</b></button>
+      <button type="button" class="chip" data-tag="업무 배경">업무 배경<b>15점</b></button>
+      <button type="button" class="chip" data-tag="입력 자료">입력 자료<b>25점</b></button>
+      <button type="button" class="chip" data-tag="결과 형식">결과 형식<b>20점</b></button>
+      <button type="button" class="chip" data-tag="검증 기준">검증 기준<b>25점</b></button>
     </div>
     <textarea id="prompt" maxlength="1000" placeholder="예: [목적] 지난주 법인카드 사용을 부서별로 정리해 재무팀장에게 보고"></textarea>
     <div class="under-input"><span>최소 30자 · 최대 1,000자</span><span id="count">0/1000</span></div>
