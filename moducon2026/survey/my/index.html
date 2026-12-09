@@ -120,7 +120,6 @@
 const AGENT_URL = 'https://modulabs.pro/moducon-agent';   // 비틀리(modulabs.pro) → https://adorable-hail-415.notion.site/moducon-marketing
 const LINKHUB_URL = 'https://reco.modulabs.co.kr/moducon2026/';
 const CARD_GUIDE_URL = 'https://reco.modulabs.co.kr/ai-guide';
-const CONSULT_URL = '../../consult/';
 const SALE_URL = '../../sale/';
 const SURVEY_URL = '../';
 const SHARE_URL = 'https://reco.modulabs.co.kr/moducon2026/survey/?utm_source=moducon_share&utm_medium=share_survey&utm_campaign=moducon2026';
@@ -137,7 +136,6 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const q = new URLSearchParams(location.search);
 const id = q.get('c'), card = q.get('k'), open = q.get('o') === '1', smsSent = q.get('s') === '1', fromSurvey = q.get('from') === 'survey';
 let nm = ''; try { nm = fromSurvey ? (sessionStorage.getItem('moducon_name') || '') : ''; } catch (x) {}
-  let ct = ''; try { ct = fromSurvey ? (sessionStorage.getItem('moducon_consult_time') || '') : ''; } catch (x) {}
 const c = window.MODU_COURSES[id];
 
 /* GA4 */
@@ -239,7 +237,6 @@ function render() {
 
     <h3>더 알아보기</h3>
     <div class="links">
-      <a class="link" href="${esc(CONSULT_URL)}" data-track="consult"><span class="ic">💬</span><span><b>상담 신청하기</b><span class="s">${ct === 'now' ? '지금 부스에서 바로 상담 · 이 결과로 이어서 상담해요' : ct ? '12월 12일 ' + esc(ct) + ' 부스 상담 · 이 결과로 이어서 상담해요' : fromSurvey ? '부스에서 이 결과로 바로 이어서 상담해요 · 굿즈 선착순' : '과정 추천 · 국비지원 · 기업 교육 상담'}</span></span><span class="ar">›</span></a>
       <a class="link" href="${esc(withUtm(LINKHUB_URL, 'linkhub'))}" data-track="linkhub"><span class="ic">🏠</span><span><b>부스 안내 전체 보기</b><span class="s">AI 체험 · 현장 혜택 · 특별 할인전</span></span><span class="ar">›</span></a>
     </div>
     <p class="again"><a href="${esc(SURVEY_URL)}" data-track="survey_again">↺ 설문 다시 하기</a></p>`;
