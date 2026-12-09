@@ -299,7 +299,7 @@ function render() {
 }
 
 /* 부스 상담 희망 (모두 선택) — 12월 12일 10:00~16:50, 10분 단위, 한 시간대 5명 */
-const CONSULT_YES = '받아 볼래요', CONSULT_NO = '현장 상담은 어려워요';
+const CONSULT_NOW = '지금 바로 받을래요', CONSULT_YES = '시간 정해서 받을래요', CONSULT_NO = '현장 상담은 어려워요';
 const SLOT_CAP = 5, EVENT_DAY = '2026-12-12';
 const CONSULT_TIMES = [];
 const CONSULT_HOURS = ['10', '11', '12', '13', '14', '15', '16'];
@@ -322,7 +322,8 @@ function renderExtra(msg) {
     <p class="lead">내 상황에 맞는 AI 과정을 2~3분 안에 알려 드려요.</p>
     <p class="note">현장 상담을 받으면 모두의연구소 굿즈를 선착순으로 드려요.</p>
     <div class="xfield" style="margin-top:18px"><p class="label">현장 상담${opt}</p>
-      <div class="chips">${chip('consult', CONSULT_YES)}${chip('consult', CONSULT_NO)}</div>
+      <div class="chips">${chip('consult', CONSULT_NOW)}${chip('consult', CONSULT_YES)}${chip('consult', CONSULT_NO)}</div>
+      <p class="picked" id="nowBox" hidden>결과를 받은 뒤 부스 직원에게 휴대폰 번호를 말해 주세요. 바로 이어서 상담해 드려요.</p>
       <div class="later" id="laterBox" hidden>부스에 오기 어렵다면 행사가 끝난 뒤 전화·문자로 상담받을 수 있어요.<br>
         <a href="../consult/" target="_blank" rel="noopener" data-track="survey_consult_later">「상담 신청하기」 페이지에서 신청하기 →</a></div></div>
     <div class="xfield" id="timeField" hidden><p class="label">언제가 편하세요?${opt}</p>
@@ -355,6 +356,7 @@ function renderExtra(msg) {
     $('#picked').hidden = !A.consultTime;
     if (A.consultTime) $('#picked').textContent = `12월 12일 ${A.consultTime}에 부스로 오시면 바로 상담해 드려요.`;
     $('#laterBox').hidden = A.consult !== CONSULT_NO;
+    $('#nowBox').hidden = A.consult !== CONSULT_NOW;
   };
   paint();
   loadSlots().then(() => { if (cur === 'extra') paint(); });
@@ -409,7 +411,7 @@ async function submit(e) {
   const name = $('#name').value.trim(), phone = $('#phone').value.trim();
   const err = !name ? '이름을 입력해 주세요.' : !/^01\d{8,9}$/.test(phone.replace(/\D/g, '')) ? '휴대폰 번호를 확인해 주세요.' : !$('#privacy').checked ? '개인정보 수집·이용에 동의해 주세요.' : '';
   $('#err').textContent = err; if (err) return;
-  try { sessionStorage.setItem('moducon_name', name); sessionStorage.setItem('moducon_consult_time', A.consultTime || ''); } catch (x) {}   // 결과 화면에서 이름 부르기 (주소에는 넣지 않음)
+  try { sessionStorage.setItem('moducon_name', name); sessionStorage.setItem('moducon_consult_time', A.consult === CONSULT_NOW ? 'now' : (A.consultTime || '')); } catch (x) {}   // 결과 화면에서 이름 부르기 (주소에는 넣지 않음)
   const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '결과 만드는 중…';
   const c = C[A.course];
   const data = Object.assign({

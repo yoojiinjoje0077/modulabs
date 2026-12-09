@@ -129,7 +129,7 @@ const GROUPS = [['57','318','319','313'], ['314','315','317'], ['137','136'], ['
 // ① 추천 이유: 하는 일 → 문장
 const JOB_TEXT = { '사무·기획': '사무·기획 일을 하시고', '마케팅·콘텐츠': '마케팅·영업·콘텐츠 일을 하시고', '개발·데이터': '개발·데이터 일을 하시고',
   '학생·취업 준비': '취업을 준비하시고', '창업·자영업': '창업·자영업을 하시고' };
-const SALE_END = '2026-12-18';   // 이날까지 결과 화면에 할인 안내를 보여 줌 (할인전 종료일)
+const SALE_END = '2026-12-18T17:00:00+09:00';   // 이때까지 결과 화면에 할인 안내를 보여 줌 (할인전 마감)
 /* ─────────────────────────────────────────────────── */
 
 const $ = s => document.querySelector(s);
@@ -185,8 +185,7 @@ function render() {
   if (isPkg) badges.push('<span class="badge">패키지 · 프로젝트 포함</span>');
   if (!badges.length) badges.push('<span class="badge n">온라인 강의</span>');
 
-  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // 한국 날짜
-  const saleOn = today <= SALE_END && !(isKdc && gov);   // 국비지원으로 듣는 경우는 할인 안내 대신 국비 안내
+  const saleOn = Date.now() < Date.parse(SALE_END) && !(isKdc && gov);   // 국비지원으로 듣는 경우는 할인 안내 대신 국비 안내
   // ① 추천 이유 (설문에서 넘어온 답이 있을 때만)
   const qj = q.get('j') || '', qg = q.get('g') || '', qst = q.get('st') || '';
   const pool = card === '1' ? '국비지원 강의 중에서' : (card === '2' || card === '3') ? '국비로 들을 수 있는 강의 중에서'
@@ -221,7 +220,7 @@ function render() {
         <p class="size" style="margin:0 0 8px;color:var(--text)">${isPkg ? '이런 과정이 들어 있어요' : '이런 걸 직접 만들어요'}</p>
         <ul class="points${isPkg ? ' pk' : ''}">${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
         <a class="cta" href="${esc(withUtm(!gov && c.b2cUrl ? c.b2cUrl : c.url, 'course_' + id))}" target="_blank" rel="noopener noreferrer" data-track="course_detail">과정 자세히 보기</a>
-        ${saleOn ? `<div class="info r"><b>모두콘 특별 할인 40% · 12월 18일까지</b>이 과정도 할인가로 들을 수 있어요.<br><a href="${esc(SALE_URL)}" data-track="sale">할인가 보기 →</a></div>` : ''}
+        ${saleOn ? `<div class="info r"><b>모두콘 특별 할인 40% · 12월 18일 17시까지</b>이 과정도 할인가로 들을 수 있어요.<br><a href="${esc(SALE_URL)}" data-track="sale">할인가 보기 →</a></div>` : ''}
         ${notes.join('')}
       </div>
     </article>
@@ -240,7 +239,7 @@ function render() {
 
     <h3>더 알아보기</h3>
     <div class="links">
-      <a class="link" href="${esc(CONSULT_URL)}" data-track="consult"><span class="ic">💬</span><span><b>상담 신청하기</b><span class="s">${ct ? '12월 12일 ' + esc(ct) + ' 부스 상담 · 이 결과로 이어서 상담해요' : fromSurvey ? '부스에서 이 결과로 바로 이어서 상담해요 · 굿즈 선착순' : '과정 추천 · 국비지원 · 기업 교육 상담'}</span></span><span class="ar">›</span></a>
+      <a class="link" href="${esc(CONSULT_URL)}" data-track="consult"><span class="ic">💬</span><span><b>상담 신청하기</b><span class="s">${ct === 'now' ? '지금 부스에서 바로 상담 · 이 결과로 이어서 상담해요' : ct ? '12월 12일 ' + esc(ct) + ' 부스 상담 · 이 결과로 이어서 상담해요' : fromSurvey ? '부스에서 이 결과로 바로 이어서 상담해요 · 굿즈 선착순' : '과정 추천 · 국비지원 · 기업 교육 상담'}</span></span><span class="ar">›</span></a>
       <a class="link" href="${esc(withUtm(LINKHUB_URL, 'linkhub'))}" data-track="linkhub"><span class="ic">🏠</span><span><b>부스 안내 전체 보기</b><span class="s">AI 체험 · 현장 혜택 · 특별 할인전</span></span><span class="ar">›</span></a>
     </div>
     <p class="again"><a href="${esc(SURVEY_URL)}" data-track="survey_again">↺ 설문 다시 하기</a></p>`;
