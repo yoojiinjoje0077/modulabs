@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f4ed">
+  <title>전체 과정 로드맵 · 상담용 · 모두콘 2026</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root{font-family:Pretendard,sans-serif;color:#0b0a0f;background:#f4f4ed;font-size:15px;
+      --ink:#0b0a0f;--mute:#5b5952;--line:#cfcbbf;--green:#237534;--neon:#8af188;--soft:#e5f1e1;--amber:#a35a00;--amberSoft:#fbeedb;--violet:#5b33c4;--violetSoft:#ece4fd}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}a{color:inherit}
+    main{max-width:1280px;margin:0 auto;padding:0 24px 60px}
+    .topline{height:8px;background:var(--ink);margin:0 -24px 26px}
+    .brand{display:flex;justify-content:space-between;align-items:center;gap:16px}.logo{width:118px;height:auto;display:block}
+    .staff-tag{font-size:.78rem;font-weight:700;color:var(--mute);border:1px solid var(--line);padding:5px 10px;border-radius:999px;background:#fff}
+    .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 30px;padding:26px 0 18px;border-bottom:2px solid var(--ink)}
+    .eyebrow{color:var(--green);font-weight:700;font-size:.82rem;letter-spacing:.08em;margin:0 0 8px}
+    h1{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.2;letter-spacing:-.045em;margin:0;font-weight:800;word-break:keep-all}
+    .lead{color:var(--mute);margin:10px 0 0;line-height:1.6;word-break:keep-all;max-width:620px}
+    .legend{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+    .legend li{display:flex;align-items:center;gap:7px;font-size:.84rem;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;word-break:keep-all}
+    .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 7px;border-radius:5px;white-space:nowrap;line-height:1.3}
+    .tag.kdc{background:var(--soft);color:var(--green)}.tag.new{background:var(--amberSoft);color:var(--amber)}.tag.pkg{background:var(--ink);color:var(--neon)}.tag.b2c{background:var(--violetSoft);color:var(--violet)}
+
+    /* 시작 질문 */
+    .start{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0 0;background:var(--ink);color:#fff;padding:16px 20px}
+    .start .q{font-size:.8rem;font-weight:700;color:var(--neon);letter-spacing:.06em}
+    .start b{font-size:1.15rem;letter-spacing:-.03em;font-weight:800}
+    .start span.note{margin-left:auto;font-size:.8rem;color:#bcbac4}
+
+    .lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;margin-top:0}
+    .lane{background:#fff;border-top:4px solid var(--green);padding:0 18px 18px;position:relative}
+    .lane.paid{border-top-color:var(--violet)}
+    .lane-head{padding:16px 0 12px;border-bottom:1px solid #e6e3d8;margin-bottom:6px}
+    .lane-head .answers{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+    .ans{font-size:.8rem;font-weight:700;border:1.5px solid var(--green);color:var(--green);padding:4px 9px;border-radius:999px;white-space:nowrap}
+    .lane.paid .ans{border-color:var(--violet);color:var(--violet)}
+    .lane-head h2{margin:0;font-size:1.2rem;letter-spacing:-.035em;font-weight:800;word-break:keep-all}
+    .lane-head p{margin:5px 0 0;color:var(--mute);font-size:.86rem;line-height:1.5;word-break:keep-all}
+    .stepq{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:.84rem;font-weight:700;color:var(--mute)}
+    .stepq i{font-style:normal;background:#efeee4;color:var(--ink);font-size:.74rem;padding:2px 7px;border-radius:4px}
+
+    /* 갈래: 왼쪽 답 → 오른쪽 강의 */
+    .branch{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px dashed #e0ddd1}
+    .branch:first-of-type{border-top:0}
+    .pick{position:relative;padding:9px 18px 9px 10px;background:#f7f6f0;border-radius:6px;font-size:.88rem;font-weight:700;line-height:1.35;word-break:keep-all}
+    .pick:after{content:"";position:absolute;right:-10px;top:50%;width:10px;height:2px;background:var(--line)}
+    .pick small{display:block;font-weight:400;color:var(--mute);font-size:.76rem;margin-top:3px;line-height:1.4}
+    .pick .e{margin-right:4px}
+    .courses{display:grid;gap:8px}
+    .sub{grid-column:1/-1;margin:2px 0 0}
+    .subwrap{border-left:3px solid var(--line);padding-left:12px;margin-left:4px}
+    .subhead{font-size:.95rem;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px;display:flex;align-items:center;gap:8px}
+    .subhead small{font-weight:400;color:var(--mute);font-size:.8rem}
+
+    /* 강의 칸 */
+    .course{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;border:1px solid #e3e0d5;border-radius:8px;padding:7px;background:#fff;transition:border-color .15s,background .15s}
+    .course:hover{border-color:var(--green);background:#fbfbf7}
+    .course img{width:64px;height:40px;object-fit:cover;border-radius:4px;background:#eee;display:block}
+    .course .t{font-size:.88rem;font-weight:700;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+    .course .m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:4px;font-size:.74rem;color:var(--mute)}
+    .course .id{font-variant-numeric:tabular-nums;color:#9a978d}
+    .course.pkg{border-color:var(--ink)}
+    .course .inc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+    .course .inc span{font-size:.72rem;background:#f4f4ed;border-radius:4px;padding:2px 6px;color:#3f3d38}
+    .course .also{grid-column:1/-1;font-size:.74rem;color:var(--violet);font-weight:600;margin-top:1px}
+    .lane.paid .course:hover{border-color:var(--violet)}
+
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+    .fact{background:#fff;border-top:2px solid var(--ink);padding:14px 16px;font-size:.86rem;line-height:1.6;color:#2e2c28;word-break:keep-all}
+    .fact b{display:block;font-size:.92rem;margin-bottom:4px;color:var(--ink)}
+    .src{margin-top:16px;font-size:.76rem;color:#8a877e;line-height:1.6}
+    @media(max-width:980px){.lanes{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+    @media(max-width:560px){main{padding:0 14px 50px}.topline{margin:0 -14px 22px}.branch{grid-template-columns:1fr}.pick:after{display:none}.lane{padding:0 12px 14px}.start span.note{margin-left:0}}
+    @media print{:root{background:#fff;font-size:11px}main{max-width:none;padding:0}.topline{margin:0 0 12px}.course{break-inside:avoid}.lanes{grid-template-columns:1fr 1.25fr}.facts{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="topline" aria-hidden="true"></div>
+  <header class="brand">
+    <img class="logo" src="./modulabs-logo.svg" alt="모두의연구소">
+    <span class="staff-tag">부스 상담용 · 내부 자료</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">MODUCON 2026 · 클래스 전체 과정 로드맵</p>
+      <h1>설문 답을 따라가면<br>추천 강의가 보여요</h1>
+      <p class="lead">1분 설문이 고객 답에 따라 어떤 강의를 추천하는지 한 장에 모았어요. 강의를 누르면 상세페이지가 새 창으로 열려요.</p>
+    </div>
+    <ul class="legend" aria-label="표시 설명">
+      <li><span class="tag kdc">국비지원</span>지금 내일배움카드로 수강</li>
+      <li><span class="tag new">2027 국비 예정</span>지금은 일반 결제</li>
+      <li><span class="tag pkg">패키지</span>여러 강의 + 프로젝트 · 일반 결제</li>
+    </ul>
+  </section>
+
+  <div class="start">
+    <span class="q">설문 첫 질문</span>
+    <b>국비지원(내일배움카드)으로 들으실 건가요?</b>
+    <span class="note">다음 질문 「하는 일」은 추천 강의를 바꾸지 않아요</span>
+  </div>
+
+  <div class="lanes" id="lanes"></div>
+
+  <div class="facts">
+    <div class="fact"><b>국비지원 강의 3개는 일반 결제도 돼요</b>카드가 없는 분이 그 강의를 원하면 일반 결제 페이지로 안내해요. 각 강의 칸의 «일반 결제 페이지» 번호를 보면 돼요.</div>
+    <div class="fact"><b>「2027 국비 예정」 강의</b>지금은 일반 결제로 수강할 수 있어요. 설문에서 «국비 오픈 알림»을 고른 분께는 국비로 열리면 연락드려요.</div>
+    <div class="fact"><b>카드가 없거나 잘 모르는 분</b>국비 쪽으로 추천되고, 결과 화면에 카드 발급 방법이 함께 나와요. 문자로 다시 받고 싶어 하면 «내일배움카드 안내 문자 받기» 페이지로 안내해요.</div>
+  </div>
+  <p class="src">근거: 설문 페이지(moducon2026/survey)의 질문·추천 규칙과 과정 데이터(courses.js, class.modulabs.co.kr 상세페이지 2026-11-25 확인). 설문 규칙이 바뀌면 이 페이지도 함께 고쳐야 해요.</p>
+</main>
+
+<script src="../survey/courses.js"></script>
+<script>
+/* 설문(survey/index.html)의 질문 갈래를 그대로 옮긴 것. 각 갈래: 답(e·t·d) → 추천 강의 ID 목록 또는 다음 질문(sub) */
+const GOV = [
+  { e: '⚡', t: '업무에 바로 쓰는 AI 자동화', d: '회의록·보고서·엑셀 취합', ids: ['57'] },
+  { e: '🧑‍💻', t: 'AI·데이터 직무로 커리어 시작', d: '데이터 분석·예측 모델·딥러닝', ids: ['137'] },
+  { e: '🧠', t: 'AI가 작동하는 원리', d: '손으로 계산하며 이해', ids: ['136'] },
+  { e: '🌱', t: 'AI가 처음이에요', d: '다음 질문: 입문 주제', ids: ['312', '314'] },
+  { e: '🎬', t: '콘텐츠 제작', d: '다음 질문: 콘텐츠 주제', ids: ['314', '315', '317'] },
+];
+const PKG = [
+  { e: '⚡', t: 'AI로 끝내는 실무', ids: ['307'] },
+  { e: '🎬', t: 'AI 콘텐츠 만들기', ids: ['309'] },
+  { e: '🚀', t: '바이브코딩 실전 서비스 개발', ids: ['310'] },
+  { e: '📊', t: '데이터 분석 첫걸음', ids: ['308'] },
+  { e: '🧠', t: 'AI 개발 첫걸음', ids: ['311'] },
+];
+const SINGLE = [
+  { e: '⚡', t: '업무 자동화', d: '다음 질문: 가장 줄이고 싶은 일', ids: ['57', '318', '319', '313'] },
+  { e: '🎬', t: '콘텐츠 제작', d: '다음 질문: 만들고 싶은 콘텐츠', ids: ['314', '315', '317'] },
+  { e: '🌱', t: 'AI 입문', d: '생활 속 챗GPT', ids: ['312'] },
+  { e: '🧑‍💻', t: 'AI 개발', d: '다음 질문: 더 끌리는 쪽', ids: ['137', '136'] },
+];
+/* 패키지에 든 강의 (패키지 소개의 강의명과 단과 강의명이 같은 것만 연결) */
+const INCLUDES = { '307': ['313', '318', '319'], '309': ['314', '317'], '311': ['137', '136'] };
+
+const C = window.MODU_COURSES;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const shortName = id => (C[id].label || C[id].name.replace(/^\[[^\]]+\]\s*/, '').split(':')[0]);
+const TAG = { kdc: '<span class="tag kdc">국비지원</span>', new: '<span class="tag new">2027 국비 예정</span>', package: '<span class="tag pkg">패키지</span>' };
+
+function course(id, lane) {
+  const c = C[id];
+  const inc = INCLUDES[id] ? `<span class="inc">${INCLUDES[id].map(i => `<span>${esc(shortName(i))}</span>`).join('')}${c.points.filter(p => !INCLUDES[id].some(i => p.includes(shortName(i).slice(0, 6)))).map(p => `<span>${esc(p)}</span>`).join('')}</span>`
+    : c.type === 'package' ? `<span class="inc">${c.points.map(p => `<span>${esc(p)}</span>`).join('')}</span>` : '';
+  const also = c.type === 'kdc' && lane === 'gov' ? `<span class="also">카드가 없으면 일반 결제 페이지 ${esc(c.b2c)}번</span>`
+    : c.type === 'kdc' && lane === 'paid' ? `<span class="also">일반 결제 페이지 ${esc(c.b2c)}번 · 카드가 있으면 국비 ${esc(id)}번</span>` : '';
+  const href = lane === 'paid' && c.b2cUrl ? c.b2cUrl : c.url;
+  return `<a class="course${c.type === 'package' ? ' pkg' : ''}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">
+    <img src="${esc(c.thumb)}" alt="" loading="lazy">
+    <span><span class="t">${esc(c.label ? c.label + ' · ' + c.name : c.name)}</span>
+    <span class="m">${TAG[c.type]}<span>${esc(c.size)}</span><span class="id">${esc(lane === 'paid' && c.b2c ? c.b2c : id)}번</span></span></span>${inc}${also}</a>`;
+}
+const branch = (b, lane) => `<div class="branch"><div class="pick"><span class="e" aria-hidden="true">${b.e}</span>${esc(b.t)}${b.d ? `<small>${esc(b.d)}</small>` : ''}</div><div class="courses">${b.ids.map(id => course(id, lane)).join('')}</div></div>`;
+
+document.getElementById('lanes').innerHTML = `
+<section class="lane gov">
+  <div class="lane-head">
+    <div class="answers"><span class="ans">💳 카드가 있어요</span><span class="ans">🪪 없지만 국비로 듣고 싶어요</span><span class="ans">🤔 잘 모르겠어요</span></div>
+    <h2>국비지원 강의로 안내</h2>
+    <p>카드가 없으면 결과 화면에서 발급 방법을 함께 알려 줘요.</p>
+  </div>
+  <p class="stepq"><i>다음 질문</i>AI로 무엇을 배우고 싶으세요?</p>
+  ${GOV.map(b => branch(b, 'gov')).join('')}
+</section>
+<section class="lane paid">
+  <div class="lane-head">
+    <div class="answers"><span class="ans">💰 일반 결제로 볼게요</span></div>
+    <h2>일반 결제 강의로 안내</h2>
+    <p>먼저 «패키지»인지 «단과»인지 고르고, 그다음 주제를 골라요.</p>
+  </div>
+  <p class="stepq"><i>다음 질문</i>어떻게 배우고 싶으세요?</p>
+  <div class="subwrap">
+    <p class="subhead">📦 한 번에 실무 활용까지 <small>패키지 · 어떤 분야를 끝내고 싶으세요?</small></p>
+    ${PKG.map(b => branch(b, 'paid')).join('')}
+  </div>
+  <div class="subwrap" style="margin-top:14px">
+    <p class="subhead">🧩 한 강의씩 차근차근 <small>단과 · 어떤 분야가 궁금하세요?</small></p>
+    ${SINGLE.map(b => branch(b, 'paid')).join('')}
+  </div>
+</section>`;
+</script>
+</body>
+</html>
