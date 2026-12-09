@@ -96,6 +96,21 @@
     .detail.benefit{margin:0!important;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;box-shadow:none;padding:18px 2px}
     .benefit .eyebrow{color:var(--g)}.benefit-icon{color:var(--g);flex-basis:72px;width:72px;height:72px}
     .letter{border-radius:0;margin-top:38px}
+    /* 할인전: 매출로 이어지는 줄이라 목록 안에서 가장 눈에 띄게 */
+    .card.sale,.card.sale.locked{background:var(--ink);border-bottom:0;margin:10px 0 4px;padding:16px 16px;gap:14px}
+    a.card.sale:hover{background:#1d1c23}
+    .card.sale .pct{flex:0 0 auto;min-width:64px;color:var(--neon);font-size:2.1rem;font-weight:800;letter-spacing:-.05em;line-height:1}
+    .card.sale .pct small{font-size:1.05rem;margin-left:1px}
+    .card.sale .title{color:#fff}.card.sale .sub{color:#cfcdd6}.card.sale:after{color:var(--neon)}
+    .card.sale.locked .open-tag{border-color:var(--neon);color:var(--neon)}
+    /* 뉴스레터: 부가 안내라 한 단계 약하게 (테두리 버튼 · 작은 제목) */
+    .letter{padding:18px 18px 14px}
+    .letter-logo{width:88px}
+    .letter-top{margin-bottom:10px}
+    .letter h2{font-size:1.12rem;margin-bottom:6px}
+    .letter p{font-size:.86rem;margin-bottom:12px}
+    .letter-btn{min-height:44px;background:transparent;color:#4a1426;border:1.5px solid #4a1426;font-size:.92rem}
+    .letter small{margin-top:8px}
     .site-footer{border-top:2px solid var(--ink)}
     /* 현장 혜택: 리플렛 «모두콘 현장 혜택» 면과 같은 짜임 */
     .perks{margin:16px 0 8px;padding:18px 16px 4px;border:1.5px solid var(--ink);border-radius:8px}
@@ -152,9 +167,9 @@
         <div class="perk"><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9.5h8M8 12.5h5"/></svg>현장 상담</dt><dd><em>선착순</em><b>모두의연구소 굿즈를 드려요</b><span>10:00~17:00</span></dd></div>
       </dl>
     </section>
-    <a class="card" data-track="b2c_discount" data-status="ready" data-open-at="2026-12-12T10:00:00+09:00" data-locked-sub="12월 12일 오픈" data-open-label="12/12 오픈" data-locked-msg="특별 할인전은 12월 12일 모두콘 당일에 열려요" href="./sale/" aria-label="모두콘 기간 한정 특별 할인전">
-      <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3l13 13-5 5L3 8Z"/><circle cx="7" cy="7" r="1"/></svg></span>
-      <span class="copy"><span class="title">모두콘 기간 한정 특별 할인전</span><span class="sub">패키지·단과 40% · 12월 12일 10시~18일 17시</span></span>
+    <a class="card sale" data-track="b2c_discount" data-status="ready" data-open-at="2026-12-12T10:00:00+09:00" data-locked-sub="12월 12일 10시 오픈 · 패키지·단과 강의" data-open-label="12/12 오픈" data-locked-msg="특별 할인전은 12월 12일 모두콘 당일에 열려요" href="./sale/" aria-label="모두콘 기간 한정 특별 할인전">
+      <span class="pct" aria-hidden="true">40<small>%</small></span>
+      <span class="copy"><span class="title">모두콘 기간 한정 특별 할인전</span><span class="sub">패키지·단과 · 12.12 10시~12.18 17시</span></span>
     </a>
     <a class="card" data-track="ai_guide" data-status="ready" href="https://reco.modulabs.co.kr/ai-guide" target="_blank" rel="noopener noreferrer" aria-label="내일배움카드 알아보기, 새 창">
       <span class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
