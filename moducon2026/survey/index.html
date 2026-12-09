@@ -40,6 +40,7 @@
     .opt .tx{flex:1;min-width:0}.opt .tt{display:block;font-weight:800;font-size:1rem;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
     .opt .ds{display:block;color:var(--mute);font-size:.82rem;margin-top:3px;line-height:1.45;word-break:keep-all}
     .opt .ar{color:#b7bfcd;font-weight:900}
+    .biz{margin:12px 0 0;text-align:center;color:var(--sub);font-size:.84rem;line-height:1.5;word-break:keep-all}
     .note{background:#fff6e5;color:#7a4b00;border-radius:12px;padding:10px 12px;font-size:.84rem;font-weight:650;line-height:1.5;margin:14px 0 0;word-break:keep-all}
     .hint{color:var(--sub);font-size:.82rem;line-height:1.5;margin:7px 2px 0;word-break:keep-all}
     .xfield{margin:0 0 20px}.xfield .label{margin-bottom:9px}
@@ -274,7 +275,8 @@ function render() {
       <p class="lead">질문 4~6개 · 1분이면 끝나요.</p>
       <div class="gift"><img class="bear" src="./bear.png" alt="" width="120" height="131"><span class="bubble">어서 와요!</span><small>설문 참여 선물</small><strong>AI 에이전트 2종<br>+ 나에게 맞는 강의 추천</strong><p class="gift-sub">홍보 영상 만들기 · 견적서 만들기</p></div>
       <ol class="steps3"><li><b>1</b>질문에 답하기<span>대부분 탭으로 고르면 끝나요</span></li><li><b>2</b>이름·번호 남기기<span>부스 상담 때 결과를 바로 찾아요</span></li><li><b>3</b>바로 받기<span>추천 강의와 AI 에이전트 2종</span></li><li><b>4</b>부스에서 상담받기<span>내 상황에 맞는 AI 강의를 2~3분 안에 알려 드려요</span></li></ol>
-      <button class="btn pri" id="startBtn" type="button">시작하기</button></section>`;
+      <button class="btn pri" id="startBtn" type="button">시작하기</button>
+      <p class="biz">회사 교육 상담은 부스 직원에게 바로 말씀해 주세요.</p></section>`;
     $('#startBtn').onclick = () => { track('survey_start'); go('card'); };
     return;
   }

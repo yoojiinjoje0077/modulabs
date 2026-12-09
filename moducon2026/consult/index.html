@@ -32,6 +32,8 @@
     .door b{display:block;font-size:1.02rem;letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
     .door span.ds{display:block;color:#6d7586;font-size:.83rem;margin-top:3px;line-height:1.45;word-break:keep-all}
     .door .ar{margin-left:auto;color:#b7bfcd;font-weight:900}
+    .door span.ds.booth{color:#237534;font-weight:600}
+    #when{margin-top:22px}
     .panel{background:#fff;border:1px solid #e2e7f0;border-radius:22px;padding:22px 20px;box-shadow:0 3px 12px rgba(23,35,70,.04);margin-top:18px}
     fieldset{border:0;margin:0 0 20px;padding:0}
     legend,.label{display:block;font-weight:800;font-size:.95rem;margin-bottom:10px;letter-spacing:-.02em;padding:0}
@@ -128,12 +130,11 @@
   <div class="gift" id="giftBox">
     <small>모두콘 현장 상담 선물</small>
     <strong>부스에서 현장 상담을 받으면<br>모두의연구소 굿즈를 드려요</strong>
-    <p>12월 12일 10:00~17:00 언제든<br>선물은 선착순이라 <span class="keep">준비한 수량이 끝나면 마감돼요</span></p>
+    <p>12월 12일 10:00~17:00<br>선물은 선착순이라 <span class="keep">준비한 수량이 끝나면 마감돼요</span></p>
   </div>
 
   <div id="start">
-    <p class="q" id="qTitle">부스에 오거나 기다리기 어렵다면,<br>전화·문자로 상담해 드려요</p>
-    <p class="q-hint" id="qHint">모두콘 당일 현장 상담은 신청 없이 부스에서 바로 받을 수 있어요.</p>
+    <p class="q" id="qTitle">누구를 위한 상담인가요?</p>
     <div class="doors">
       <button class="door" type="button" id="personalDoor" aria-controls="form">
         <span class="em" aria-hidden="true">🙋</span>
@@ -142,9 +143,25 @@
       </button>
       <a class="door" id="b2bDoor" href="../../b2b/?ref=moducon_consult" data-track="b2b">
         <span class="em" aria-hidden="true">🏢</span>
-        <span><b>회사 · 팀 교육</b><span class="ds">임직원 AI 교육 도입 문의</span></span>
+        <span><b>회사 · 팀 교육</b><span class="ds">임직원 AI 교육 도입 문의</span><span class="ds booth" id="b2bBooth">모두콘 당일엔 부스 직원에게 말씀해 주세요. 바로 상담해 드려요.</span></span>
         <span class="ar" aria-hidden="true">›</span>
       </a>
+    </div>
+  </div>
+
+  <div id="when" hidden>
+    <p class="q">언제 상담받고 싶으세요?</p>
+    <div class="doors">
+      <a class="door" id="boothDoor" href="../survey/" data-track="booth_survey">
+        <span class="em" aria-hidden="true">📍</span>
+        <span><b>모두콘 부스에서 바로</b><span class="ds">1분 설문 뒤 상담 시간을 골라요 · AI 에이전트 2종도 드려요</span></span>
+        <span class="ar" aria-hidden="true">›</span>
+      </a>
+      <button class="door" type="button" id="laterDoor" aria-controls="form">
+        <span class="em" aria-hidden="true">📞</span>
+        <span><b>행사 후 전화·문자로</b><span class="ds">신청서를 남기면 담당자가 연락드려요</span></span>
+        <span class="ar" aria-hidden="true">›</span>
+      </button>
     </div>
   </div>
 
@@ -228,6 +245,7 @@
    API_URL: 상담 신청 접수 시트의 Apps Script 웹 앱 주소(…/exec). 비워 두면 미리보기 모드(저장 안 됨).
    부스 안내판 QR 은 이 페이지 주소에 ?at=booth 를 붙인다 → 신청 경로가 «부스»로 기록되고 완료 화면에 선물 안내가 나온다. */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwZdgBicgoX2QTnIyqNlNG-2LeHONfiOUhOSHm-F_Fvl01WRRfBH8Qkc2u_dLH8YYsGzw/exec';   // Apps Script «모두콘 2026 클래스팀 접수 (b2b·상담)»
+const BOOTH_END = '2026-12-12T17:00:00+09:00';   // 이 시각까지만 «모두콘 부스에서 바로» 선택지를 보여 줌
 const CALL_FROM = '2026-12-14';   // 이 날짜 전 신청은 «12월 14일(월)부터 순차 연락», 이후는 «영업일 1~2일 안에»
 /* ─────────────────────────────────────────────────── */
 
@@ -264,12 +282,25 @@ $$('a[data-track]').forEach(a => a.addEventListener('click', () => track('consul
 if (DEMO) $('#demoNote').hidden = false;
 // 부스 QR(?at=booth)로 들어와도 화면은 같고, 시트 «신청 경로»에만 «부스 QR»로 기록
 
-/* 개인 상담 열기 */
+/* 개인 상담: 부스 운영 중이면 «부스에서 바로 / 행사 후» 먼저 묻기, 끝났으면 바로 신청서 */
+const BOOTH_ON = Date.now() < Date.parse(BOOTH_END);
+if (!BOOTH_ON) $('#b2bBooth').hidden = true;
+function openForm() {
+  form.hidden = false;
+  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 $('#personalDoor').addEventListener('click', () => {
   $('#personalDoor').classList.add('on');
-  form.hidden = false;
   track('consult_open_personal');
-  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (BOOTH_ON) {
+    $('#when').hidden = false;
+    $('#when').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else openForm();
+});
+$('#laterDoor').addEventListener('click', () => {
+  $('#laterDoor').classList.add('on');
+  track('consult_open_later');
+  openForm();
 });
 
 /* 전화 선택 시에만 시간 묻기 */
@@ -357,7 +388,7 @@ function showDone(d) {
   const when = today < CALL_FROM ? '12월 14일(월)부터 순차 연락' : '영업일 기준 1~2일 안에 연락';
   $('#ticket').innerHTML = `<div><b>궁금한 것</b>${esc(d['궁금한 것'])}</div><div><b>안내</b>${esc(d['안내 방법'])}${d['전화 편한 시간'] ? ' · ' + esc(d['전화 편한 시간']) : ''}</div><div><b>연락</b>${when}</div><div><b>이름</b>${esc(d['이름'])}</div>`;
   $('#doneMsg').innerHTML = '신청해 주셔서 감사합니다.<br>담당자가 남겨 주신 번호로 연락드릴게요.';
-  $('#start').hidden = true; form.hidden = true; $('#giftBox').hidden = true;
+  $('#start').hidden = true; $('#when').hidden = true; form.hidden = true; $('#giftBox').hidden = true;
   $('#done').hidden = false;
   celebrate();
   window.scrollTo({ top: 0, behavior: 'smooth' });
