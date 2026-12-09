@@ -90,6 +90,7 @@
     .card,.card.locked,.card.pending{min-height:0;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;box-shadow:none;padding:17px 2px;gap:14px}
     a.card:hover{transform:none;box-shadow:none;background:rgba(43,138,62,.05)}
     .card:after{content:"→";color:var(--g);font-weight:700;margin-left:4px}.card.locked:after{display:none}
+    a.card[target="_blank"]:after{content:"↗"}   /* 새 창으로 열리는 항목은 ↗ 로 구분 */
     .icon,.locked .icon,.pending .icon{flex:0 0 28px;width:28px;height:28px;background:none;color:var(--g)}
     .title,.locked .title{color:var(--ink)}.sub{color:#5d5b55}
     .open-tag{background:transparent;border:1px solid var(--g);color:var(--g)}
