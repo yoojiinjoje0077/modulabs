@@ -42,6 +42,19 @@
     .opt .ar{color:#b7bfcd;font-weight:900}
     .note{background:#fff6e5;color:#7a4b00;border-radius:12px;padding:10px 12px;font-size:.84rem;font-weight:650;line-height:1.5;margin:14px 0 0;word-break:keep-all}
     .hint{color:var(--sub);font-size:.82rem;line-height:1.5;margin:7px 2px 0;word-break:keep-all}
+    .xfield{margin:0 0 20px}.xfield .label{margin-bottom:9px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1.5px solid var(--line2);border-radius:8px;background:#fff;color:var(--text);padding:10px 14px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+    .chip.on{border-color:var(--pri);background:var(--tint);color:var(--pri-d)}.chip:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+    .picked{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--tint);color:var(--pri-d);font-size:.88rem;font-weight:700;line-height:1.5;word-break:keep-all}
+    .optional{color:var(--mute);font-weight:500;font-size:.85em;margin-left:4px}
+    .times{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.hours{grid-template-columns:repeat(7,1fr);margin-bottom:10px}
+    .times .chip{padding:9px 0;font-size:.86rem;text-align:center;font-variant-numeric:tabular-nums}
+    .chip:disabled{background:#ebeae3;border-color:#ebeae3;color:#a9a69c;text-decoration:line-through;cursor:not-allowed}
+    .later{border:1.5px solid var(--line2);border-radius:10px;background:#fff;padding:13px 14px;margin-top:10px;font-size:.88rem;line-height:1.55;color:var(--sub);word-break:keep-all}
+    .later a{display:inline-block;margin-top:6px;color:var(--pri-d);font-weight:700}
+    textarea{width:100%;border:1.5px solid var(--line2);border-radius:10px;padding:12px 14px;background:#fff;font:inherit;font-size:.95rem;line-height:1.5;resize:vertical}
+    textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(35,117,52,.18)}
     .field{margin-bottom:10px}.label{display:block;font-weight:800;font-size:.93rem;margin-bottom:8px}.req{color:var(--pri);margin-left:3px}
     input[type=text],input[type=tel]{width:100%;border:1.5px solid var(--line2);border-radius:13px;padding:13px 14px;background:#fff;font-size:1rem}
     input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(47,85,212,.15)}
@@ -222,13 +235,15 @@ let hist = [];         // 지나온 화면
 let cur = 'intro';
 
 function remaining(id) {   // 남은 질문 수 추정 (진행 막대용)
-  return ({ intro: 5, card: 4, job: 3, goalA: 2, style: 3, pkgTopic: 1, field: 2, introTopic: 1, contentTopic: 1, workPick: 1, contentPick: 1, devPick: 1, contact: 0 })[id] ?? 1;
+  return ({ intro: 6, card: 5, job: 4, goalA: 3, style: 4, pkgTopic: 2, field: 3, introTopic: 2, contentTopic: 2, workPick: 2, contentPick: 2, devPick: 2, extra: 1, contact: 0 })[id] ?? 1;
 }
+let maxTotal = 0;
 function progress() {
   const bar = $('#bar');
   bar.hidden = cur === 'intro';
   const done = hist.filter(h => h !== 'intro').length;
-  const total = done + remaining(cur) + 1;
+  if (cur === 'intro' || done === 0) maxTotal = 0;
+  const total = maxTotal = Math.max(maxTotal, done + remaining(cur) + 1);   // 전체 수가 줄어 보이지 않게
   $('#fill').style.width = Math.round((done + (cur === 'contact' ? 0.6 : 0)) / total * 100) + '%';
   $('#count').textContent = cur === 'contact' ? '마지막' : `${done + 1} / ${total}`;
 }
@@ -256,13 +271,14 @@ function render() {
     v.innerHTML = `<section class="screen">
       <p class="eyebrow">MODUCON 2026</p>
       <h1>1분 설문하고<br>AI 에이전트 2종 받아 가세요</h1>
-      <p class="lead">질문 4~5개 · 1분이면 끝나요.</p>
+      <p class="lead">질문 5~6개 · 1분이면 끝나요.</p>
       <div class="gift"><img class="bear" src="./bear.png" alt="" width="120" height="131"><span class="bubble">어서 와요!</span><small>설문 참여 선물</small><strong>AI 에이전트 2종<br>+ 나에게 맞는 강의 추천</strong><p class="gift-sub">홍보 영상 만들기 · 견적서 만들기</p></div>
-      <ol class="steps3"><li><b>1</b>질문에 답하기<span>탭으로 4~5번 고르면 끝나요</span></li><li><b>2</b>이름·번호 남기기<span>부스 상담 때 결과를 바로 찾아요</span></li><li><b>3</b>바로 받기<span>추천 강의와 AI 에이전트 2종</span></li><li><b>4</b>부스에서 상담받기<span>내 상황에 맞는 AI 과정을 2~3분 안에 알려 드려요</span></li></ol>
+      <ol class="steps3"><li><b>1</b>질문에 답하기<span>대부분 탭으로 고르면 끝나요</span></li><li><b>2</b>이름·번호 남기기<span>부스 상담 때 결과를 바로 찾아요</span></li><li><b>3</b>바로 받기<span>추천 강의와 AI 에이전트 2종</span></li><li><b>4</b>부스에서 상담받기<span>내 상황에 맞는 AI 과정을 2~3분 안에 알려 드려요</span></li></ol>
       <button class="btn pri" id="startBtn" type="button">시작하기</button></section>`;
     $('#startBtn').onclick = () => { track('survey_start'); go('card'); };
     return;
   }
+  if (cur === 'extra') return renderExtra();
   if (cur === 'contact') return renderContact();
   const s = S[cur];
   v.innerHTML = `<section class="screen">
@@ -277,9 +293,83 @@ function render() {
     if (o.course) A.course = o.course;
     track('survey_answer', { step: cur, answer: o.v });
     // 하는 일 다음: 국비지원으로 들을 사람은 국비 과정, 일반 결제는 학습 방식 질문으로
-    const next = o.course ? 'contact' : o.go === 'afterJob' ? (A.card === '일반 결제' ? 'style' : 'goalA') : o.go;
+    const next = o.course ? 'extra' : o.go === 'afterJob' ? (A.card === '일반 결제' ? 'style' : 'goalA') : o.go;
     setTimeout(() => go(next), 160);
   }));
+}
+
+/* 부스 상담 희망 (모두 선택) — 12월 12일 10:00~16:50, 10분 단위, 한 시간대 5명 */
+const CONSULT_YES = '받아 볼래요', CONSULT_NO = '현장 상담은 어려워요';
+const SLOT_CAP = 5, EVENT_DAY = '2026-12-12';
+const CONSULT_TIMES = [];
+const CONSULT_HOURS = ['10', '11', '12', '13', '14', '15', '16'];
+for (const h of CONSULT_HOURS) for (let m = 0; m < 60; m += 10) CONSULT_TIMES.push(h + ':' + String(m).padStart(2, '0'));
+const slotOpen = t => (slotCounts[t] || 0) < SLOT_CAP && !slotPast(t);   // 5명이 차거나 지난 시간은 닫힘
+let slotCounts = {};
+function slotPast(t) {   // 행사 당일, 이미 지난 시간
+  const now = new Date(Date.now() + 9 * 3600e3).toISOString();   // 한국 시간
+  return now.slice(0, 10) === EVENT_DAY && now.slice(11, 16) >= t.padStart(5, '0');
+}
+function loadSlots() {
+  if (DEMO) return Promise.resolve();
+  return fetch(API_URL + '?action=survey_slots').then(r => r.json()).then(j => { if (j.ok) slotCounts = j.counts || {}; }).catch(() => {});
+}
+function renderExtra(msg) {
+  const chip = (k, x, label) => `<button type="button" class="chip${A[k] === x ? ' on' : ''}" data-k="${k}" data-v="${esc(x)}" aria-pressed="${A[k] === x}">${esc(label || x)}</button>`;
+  const opt = '<span class="optional">(선택)</span>';
+  $('#view').innerHTML = `<section class="screen">
+    <p class="eyebrow">Q. 부스 상담</p><h2>부스에서 상담도 받아 보실래요?</h2>
+    <p class="lead">내 상황에 맞는 AI 과정을 2~3분 안에 알려 드려요.</p>
+    <p class="note">현장 상담을 받으면 모두의연구소 굿즈를 선착순으로 드려요.</p>
+    <div class="xfield" style="margin-top:18px"><p class="label">현장 상담${opt}</p>
+      <div class="chips">${chip('consult', CONSULT_YES)}${chip('consult', CONSULT_NO)}</div>
+      <div class="later" id="laterBox" hidden>부스에 오기 어렵다면 행사가 끝난 뒤 전화·문자로 상담받을 수 있어요.<br>
+        <a href="../consult/" target="_blank" rel="noopener" data-track="survey_consult_later">「상담 신청하기」 페이지에서 신청하기 →</a></div></div>
+    <div class="xfield" id="timeField" hidden><p class="label">언제가 편하세요?${opt}</p>
+      <p class="hint" style="margin:-3px 2px 10px">12월 12일 · 시를 먼저 고른 뒤 분을 골라 주세요.</p>
+      ${msg ? `<p class="error" role="alert" style="margin:0 0 10px">${esc(msg)}</p>` : ''}
+      <div class="times hours">${CONSULT_HOURS.map(h => chip('consultHour', h, h + '시')).join('')}</div>
+      <div class="times" id="minutes">${CONSULT_TIMES.map(t => chip('consultTime', t)).join('')}</div>
+      <p class="picked" id="picked" hidden></p></div>
+    <div class="xfield"><label class="label" for="question">더 궁금한 점이 있으세요?${opt}</label>
+      <textarea id="question" rows="2" maxlength="500" placeholder="예) 국비지원 신청 방법, 수강 기간">${esc(A.question || '')}</textarea></div>
+    <div class="xfield"><label class="label" for="wantEdu">추천 과정 말고 더 배우고 싶은 게 있으세요?${opt}</label>
+      <textarea id="wantEdu" rows="2" maxlength="500" placeholder="예) 엑셀 업무 자동화, 사내 보고서 작성">${esc(A.wantEdu || '')}</textarea></div>
+    <button class="btn pri" id="extraBtn" type="button">다음</button></section>`;
+  const paint = () => {   // 화면을 다시 그리지 않고 선택·마감 표시만 바꿈
+    $('#view').querySelectorAll('.chip').forEach(c => {
+      if (c.dataset.k === 'consultTime') {
+        const open = slotOpen(c.dataset.v);
+        if (!open && A.consultTime === c.dataset.v) A.consultTime = '';
+        c.hidden = !open || c.dataset.v.slice(0, 2) !== A.consultHour;   // 고른 시의 열린 분만 보임
+      }
+      if (c.dataset.k === 'consultHour') {
+        const open = CONSULT_TIMES.some(t => t.slice(0, 2) === c.dataset.v && slotOpen(t));
+        c.disabled = !open; c.title = open ? '' : '마감';
+        if (!open && A.consultHour === c.dataset.v) A.consultHour = '';
+      }
+      const on = A[c.dataset.k] === c.dataset.v; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on);
+    });
+    $('#timeField').hidden = A.consult !== CONSULT_YES;
+    $('#minutes').hidden = !A.consultHour;
+    $('#picked').hidden = !A.consultTime;
+    if (A.consultTime) $('#picked').textContent = `12월 12일 ${A.consultTime}에 부스로 오시면 바로 상담해 드려요.`;
+    $('#laterBox').hidden = A.consult !== CONSULT_NO;
+  };
+  paint();
+  loadSlots().then(() => { if (cur === 'extra') paint(); });
+  $('#view').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.k, v = b.dataset.v;
+    A[k] = A[k] === v ? '' : v;   // 한 번 더 누르면 선택 해제
+    if (k === 'consult' && A.consult !== CONSULT_YES) A.consultTime = A.consultHour = '';
+    if (k === 'consultHour' && (A.consultTime || '').slice(0, 2) !== A.consultHour) A.consultTime = '';
+    paint();
+  }));
+  $('#extraBtn').onclick = () => {
+    A.question = $('#question').value.trim(); A.wantEdu = $('#wantEdu').value.trim();
+    track('survey_extra', { consult: A.consult || '', consult_time: A.consultTime || '', has_question: A.question ? 'Y' : 'N', has_want_edu: A.wantEdu ? 'Y' : 'N' });
+    go('contact');
+  };
 }
 
 function renderContact() {
@@ -319,13 +409,14 @@ async function submit(e) {
   const name = $('#name').value.trim(), phone = $('#phone').value.trim();
   const err = !name ? '이름을 입력해 주세요.' : !/^01\d{8,9}$/.test(phone.replace(/\D/g, '')) ? '휴대폰 번호를 확인해 주세요.' : !$('#privacy').checked ? '개인정보 수집·이용에 동의해 주세요.' : '';
   $('#err').textContent = err; if (err) return;
-  try { sessionStorage.setItem('moducon_name', name); } catch (x) {}   // 결과 화면에서 이름 부르기 (주소에는 넣지 않음)
+  try { sessionStorage.setItem('moducon_name', name); sessionStorage.setItem('moducon_consult_time', A.consultTime || ''); } catch (x) {}   // 결과 화면에서 이름 부르기 (주소에는 넣지 않음)
   const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '결과 만드는 중…';
   const c = C[A.course];
   const data = Object.assign({
     action: 'survey', card: ({ '발급 희망': '없음', '일반 결제': '없음' })[A.card] || A.card, cardPlan: A.card, style: A.style || '프리캠', goal: A.goal || '', topic: A.topic || A.pick || '',
     courseId: A.course, courseName: c.name, courseType: c.type, job: A.job || '',
     name, phone, privacy: true, marketing: $('#marketing').checked, openAlert: !!($('#openAlert') && $('#openAlert').checked),
+    consultWant: A.consult || '', consultTime: A.consultTime || '', question: A.question || '', wantEdu: A.wantEdu || '',
     website: document.querySelector('input[name=website]').value,
   }, utm);
   let res;
@@ -333,6 +424,12 @@ async function submit(e) {
     if (DEMO) { await new Promise(r => setTimeout(r, 600)); res = { ok: true, sms: 'demo' }; }
     else res = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) })).json();
   } catch (x) { res = { ok: false, error: 'network' }; }
+  if (!res.ok && res.error === 'slot_full') {
+    track('survey_submit_error', { reason: 'slot_full' });
+    A.consultTime = ''; hist.pop(); cur = 'extra'; progress();
+    renderExtra('방금 그 시간이 마감됐어요. 다른 시간을 골라 주세요.'); window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
   if (!res.ok) {
     btn.disabled = false; btn.textContent = '결과 받기';
     $('#err').textContent = res.error === 'invalid' ? '입력 내용을 다시 확인해 주세요.' : '연결이 불안정해요. 잠시 후 다시 눌러 주세요.';
