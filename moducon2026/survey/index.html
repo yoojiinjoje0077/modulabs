@@ -97,7 +97,7 @@
     /* 좁은 화면: 말풍선을 곰 머리 바로 위(곰 자리 안)로 옮겨 글자와 닿지 않게 */
     @media(max-width:389px){.gift .bubble{right:14px;top:auto;bottom:138px}}
     .steps3{list-style:none;margin:6px 0 4px;padding:0;border-top:2px solid var(--ink)}
-    .steps3 li{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:13px 2px;border-bottom:1px solid var(--line);font-weight:700;font-size:.98rem}
+    .steps3 li{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line);font-weight:700;font-size:.98rem}
     .steps3 b{flex:0 0 18px;color:var(--pri);font-size:1.15rem;font-weight:800}
     .steps3 span{flex-basis:100%;margin-left:30px;margin-top:-2px;color:var(--mute);font-weight:400;font-size:.86rem}
   </style>
@@ -258,7 +258,7 @@ function render() {
       <h1>1분 설문하고<br>AI 에이전트 2종 받아 가세요</h1>
       <p class="lead">질문 4~5개 · 1분이면 끝나요.</p>
       <div class="gift"><img class="bear" src="./bear.png" alt="" width="120" height="131"><span class="bubble">어서 와요!</span><small>설문 참여 선물</small><strong>AI 에이전트 2종<br>+ 나에게 맞는 강의 추천</strong><p class="gift-sub">홍보 영상 만들기 · 견적서 만들기</p></div>
-      <ol class="steps3"><li><b>1</b>질문에 답하기<span>탭으로 4~5번 고르면 끝나요</span></li><li><b>2</b>이름·번호 남기기<span>부스 상담 때 결과를 바로 찾아요</span></li><li><b>3</b>바로 받기<span>추천 강의와 AI 에이전트 2종</span></li></ol>
+      <ol class="steps3"><li><b>1</b>질문에 답하기<span>탭으로 4~5번 고르면 끝나요</span></li><li><b>2</b>이름·번호 남기기<span>부스 상담 때 결과를 바로 찾아요</span></li><li><b>3</b>바로 받기<span>추천 강의와 AI 에이전트 2종</span></li><li><b>4</b>부스에서 상담받기<span>내 상황에 맞는 AI 과정을 2~3분 안에 알려 드려요</span></li></ol>
       <button class="btn pri" id="startBtn" type="button">시작하기</button></section>`;
     $('#startBtn').onclick = () => { track('survey_start'); go('card'); };
     return;
