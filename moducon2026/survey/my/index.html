@@ -136,6 +136,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q = new URLSearchParams(location.search);
 const id = q.get('c'), card = q.get('k'), open = q.get('o') === '1', smsSent = q.get('s') === '1', fromSurvey = q.get('from') === 'survey';
+let nm = ''; try { nm = fromSurvey ? (sessionStorage.getItem('moducon_name') || '') : ''; } catch (x) {}
 const c = window.MODU_COURSES[id];
 
 /* GA4 */
@@ -202,7 +203,7 @@ function render() {
 
   $('#view').innerHTML = `
     <p class="eyebrow">설문 결과</p>
-    <h1>나에게 맞는 과정을<br>찾았어요</h1>
+    <h1>${nm ? esc(nm) + '님에게' : '나에게'} 맞는 과정을<br>찾았어요</h1>
     <p class="lead">아래 <b>① 추천 과정</b>을 확인하고, <b>② AI 에이전트 2종</b>을 받아 가세요.</p>
     ${fromSurvey && smsSent ? '<span class="sent">✓ 이 페이지 주소를 문자로도 보냈어요</span>' : ''}
 
@@ -238,7 +239,7 @@ function render() {
 
     <h3>더 알아보기</h3>
     <div class="links">
-      <a class="link" href="${esc(CONSULT_URL)}" data-track="consult"><span class="ic">💬</span><span><b>상담 신청하기</b><span class="s">과정 추천 · 국비지원 · 기업 교육 상담</span></span><span class="ar">›</span></a>
+      <a class="link" href="${esc(CONSULT_URL)}" data-track="consult"><span class="ic">💬</span><span><b>상담 신청하기</b><span class="s">${fromSurvey ? '부스에서 이 결과로 바로 이어서 상담해요 · 굿즈 선착순' : '과정 추천 · 국비지원 · 기업 교육 상담'}</span></span><span class="ar">›</span></a>
       <a class="link" href="${esc(withUtm(LINKHUB_URL, 'linkhub'))}" data-track="linkhub"><span class="ic">🏠</span><span><b>부스 안내 전체 보기</b><span class="s">AI 체험 · 현장 혜택 · 특별 할인전</span></span><span class="ar">›</span></a>
     </div>
     <p class="again"><a href="${esc(SURVEY_URL)}" data-track="survey_again">↺ 설문 다시 하기</a></p>`;

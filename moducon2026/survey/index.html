@@ -41,6 +41,7 @@
     .opt .ds{display:block;color:var(--mute);font-size:.82rem;margin-top:3px;line-height:1.45;word-break:keep-all}
     .opt .ar{color:#b7bfcd;font-weight:900}
     .note{background:#fff6e5;color:#7a4b00;border-radius:12px;padding:10px 12px;font-size:.84rem;font-weight:650;line-height:1.5;margin:14px 0 0;word-break:keep-all}
+    .hint{color:var(--sub);font-size:.82rem;line-height:1.5;margin:7px 2px 0;word-break:keep-all}
     .field{margin-bottom:10px}.label{display:block;font-weight:800;font-size:.93rem;margin-bottom:8px}.req{color:var(--pri);margin-left:3px}
     input[type=text],input[type=tel]{width:100%;border:1.5px solid var(--line2);border-radius:13px;padding:13px 14px;background:#fff;font-size:1rem}
     input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(47,85,212,.15)}
@@ -257,7 +258,7 @@ function render() {
       <h1>1분 설문하고<br>AI 에이전트 2종 받아 가세요</h1>
       <p class="lead">질문 4~5개 · 1분이면 끝나요.</p>
       <div class="gift"><img class="bear" src="./bear.png" alt="" width="120" height="131"><span class="bubble">어서 와요!</span><small>설문 참여 선물</small><strong>AI 에이전트 2종<br>+ 나에게 맞는 강의 추천</strong><p class="gift-sub">홍보 영상 만들기 · 견적서 만들기</p></div>
-      <ol class="steps3"><li><b>1</b>질문에 답하기<span>탭으로 4~5번 고르면 끝나요</span></li><li><b>2</b>이름·번호 남기기<span>결과를 받을 연락처예요</span></li><li><b>3</b>문자로 받기<span>추천 강의와 AI 에이전트 2종</span></li></ol>
+      <ol class="steps3"><li><b>1</b>질문에 답하기<span>탭으로 4~5번 고르면 끝나요</span></li><li><b>2</b>이름·번호 남기기<span>부스 상담 때 결과를 바로 찾아요</span></li><li><b>3</b>바로 받기<span>추천 강의와 AI 에이전트 2종</span></li></ol>
       <button class="btn pri" id="startBtn" type="button">시작하기</button></section>`;
     $('#startBtn').onclick = () => { track('survey_start'); go('card'); };
     return;
@@ -285,20 +286,20 @@ function renderContact() {
   const c = C[A.course];
   const openAlert = A.card !== '일반 결제' && c.type === 'new';
   $('#view').innerHTML = `<section class="screen">
-    <p class="eyebrow">거의 다 됐어요</p><h2>결과를 받을 이름과 번호를 알려 주세요</h2>
-    <p class="lead">추천 과정과 AI 에이전트 받는 링크를 문자로 보내 드려요.</p>
+    <p class="eyebrow">거의 다 됐어요</p><h2>이름과 번호를 남겨 주세요</h2>
+    <p class="lead">다음 화면에서 추천 과정과 AI 에이전트를 바로 받을 수 있어요.</p>
     <div class="pick"><img src="${esc(c.thumb)}" alt=""><div><small>나에게 맞는 과정</small><b>${esc(c.label || c.name)}</b></div></div>
     <form id="cform" novalidate>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label class="label" for="name">이름<span class="req">*</span></label><input type="text" id="name" autocomplete="name" maxlength="30"></div>
-      <div class="field"><label class="label" for="phone">휴대폰 번호<span class="req">*</span></label><input type="tel" id="phone" autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"></div>
+      <div class="field"><label class="label" for="phone">휴대폰 번호<span class="req">*</span></label><input type="tel" id="phone" autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"><p class="hint">부스 상담 때 이 번호를 말하면 설문 결과를 바로 찾아 이어서 상담해 드려요. 광고 문자는 동의한 분께만 보내요.</p></div>
       ${openAlert ? `<div class="consent hl"><label class="check"><input type="checkbox" id="openAlert"><span>이 과정이 국비지원으로 열리면 연락받기<em>입력한 이름·휴대폰 번호로 오픈 소식을 안내해 드려요</em></span></label></div>` : ''}
       <div class="consent"><label class="check"><input type="checkbox" id="privacy"><span>[필수] 개인정보 수집·이용 동의</span></label>
         <details><summary>내용 보기</summary><table>
           <tr><th>수집 항목</th><td>이름, 휴대폰 번호, 설문 응답</td></tr>
-          <tr><th>이용 목적</th><td>설문 결과·AI 에이전트 안내 문자 발송${openAlert ? ', 국비지원 오픈 안내' : ''}</td></tr>
+          <tr><th>이용 목적</th><td>설문 결과 안내, 과정 상담 연락${openAlert ? ', 국비지원 오픈 안내' : ''}</td></tr>
           <tr><th>보유 기간</th><td>수집일로부터 1년 (이후 지체 없이 파기)</td></tr></table>
-          동의를 거부할 수 있으며, 거부 시 결과 문자를 받을 수 없어요.</details></div>
+          동의를 거부할 수 있으며, 거부 시 설문 결과를 받을 수 없어요.</details></div>
       <div class="consent"><label class="check"><input type="checkbox" id="marketing"><span>[선택] 교육 과정·할인 소식 수신 동의<em>모두콘 특별 할인 등 소식을 문자로 받아요</em></span></label>
         <details><summary>내용 보기</summary><table>
           <tr><th>수집 항목</th><td>이름, 휴대폰 번호</td></tr><tr><th>이용 목적</th><td>교육 과정, 할인·이벤트 안내 (문자)</td></tr><tr><th>보유 기간</th><td>동의 철회 시까지</td></tr></table></details></div>
@@ -318,6 +319,7 @@ async function submit(e) {
   const name = $('#name').value.trim(), phone = $('#phone').value.trim();
   const err = !name ? '이름을 입력해 주세요.' : !/^01\d{8,9}$/.test(phone.replace(/\D/g, '')) ? '휴대폰 번호를 확인해 주세요.' : !$('#privacy').checked ? '개인정보 수집·이용에 동의해 주세요.' : '';
   $('#err').textContent = err; if (err) return;
+  try { sessionStorage.setItem('moducon_name', name); } catch (x) {}   // 결과 화면에서 이름 부르기 (주소에는 넣지 않음)
   const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '결과 만드는 중…';
   const c = C[A.course];
   const data = Object.assign({
