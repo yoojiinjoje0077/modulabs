@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f5f7fb">
   <meta name="robots" content="noindex">
   <meta name="ga4-measurement-id" content="G-5VD787JWYW">
-  <title>나에게 맞는 AI 과정 · 모두콘 2026</title>
+  <title>나에게 맞는 AI 강의 · 모두콘 2026</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root{--bg:#f5f7fb;--line:#e2e7f0;--line2:#d9e0ec;--text:#1b2232;--sub:#4f5869;--mute:#7f8798;--pri:#2f55d4;--pri-d:#2442ad;--tint:#eef2fd;
@@ -187,7 +187,7 @@ function render() {
   // ① 추천 이유 (설문에서 넘어온 답이 있을 때만)
   const qj = q.get('j') || '', qg = q.get('g') || '', qst = q.get('st') || '';
   const pool = card === '1' ? '국비지원 강의 중에서' : (card === '2' || card === '3') ? '국비로 들을 수 있는 강의 중에서'
-    : qst === '패키지' ? '실무까지 한 번에 끝내는 패키지 중에서' : '한 과정씩 들을 수 있는 강의 중에서';
+    : qst === '패키지' ? '실무까지 한 번에 끝내는 패키지 중에서' : '하나씩 들을 수 있는 단과 강의 중에서';
   const why = qg ? [JOB_TEXT[qj] || '', '‘' + qg + '’에 관심 있다고 하셔서,', pool, '이 강의를 골랐어요.'].filter(Boolean).join(' ') : '';
   // ③ 같은 묶음의 다른 강의 최대 2개
   const grp = GROUPS.find(g => g.includes(id)) || [];
@@ -195,17 +195,17 @@ function render() {
   const notes = [];
   if (card === '3' || card === '2') notes.push(`<div class="info b"><b>${card === '3' ? '발급 조건이 맞으면 카드를 새로 만들 수 있어요' : '내일배움카드, 발급 대상인지 확인해 보세요'}</b>카드 지원 혜택과 발급 조건·방법을 한 번에 정리했어요.<br><a href="${esc(withUtm(CARD_GUIDE_URL, 'card_guide'))}" target="_blank" rel="noopener noreferrer" data-track="card_guide">발급 조건·방법 보기 →</a></div>`);
   if (isNew && gov) notes.push(open
-    ? `<div class="info g"><b>국비지원 오픈 알림 신청 완료</b>이 과정이 국비지원으로 열리면 남겨 주신 번호로 연락드릴게요. 지금 바로 일반 결제로 수강할 수도 있어요.</div>`
+    ? `<div class="info g"><b>국비지원 오픈 알림 신청 완료</b>이 강의가 국비지원으로 열리면 남겨 주신 번호로 연락드릴게요. 지금 바로 일반 결제로 수강할 수도 있어요.</div>`
     : `<div class="info y"><b>2027년 국비지원으로 열릴 예정이에요</b>지금은 일반 결제로 수강할 수 있어요.</div>`);
-  if (card === '0') notes.push(`<div class="info b"><b>내일배움카드가 있으면 국비지원 과정도 들을 수 있어요</b>카드 지원 혜택과 발급 방법을 한 번에 정리했어요.<br><a href="${esc(withUtm(CARD_GUIDE_URL, 'card_guide'))}" target="_blank" rel="noopener noreferrer" data-track="card_guide">내일배움카드 발급 방법 보기 →</a></div>`);
+  if (card === '0') notes.push(`<div class="info b"><b>내일배움카드가 있으면 국비지원 강의도 들을 수 있어요</b>카드 지원 혜택과 발급 방법을 한 번에 정리했어요.<br><a href="${esc(withUtm(CARD_GUIDE_URL, 'card_guide'))}" target="_blank" rel="noopener noreferrer" data-track="card_guide">내일배움카드 발급 방법 보기 →</a></div>`);
 
   $('#view').innerHTML = `
     <p class="eyebrow">설문 결과</p>
-    <h1>${nm ? esc(nm) + '님에게' : '나에게'} 맞는 과정을<br>찾았어요</h1>
-    <p class="lead">아래 <b>① 추천 과정</b>을 확인하고, <b>② AI 에이전트 2종</b>을 받아 가세요.</p>
+    <h1>${nm ? esc(nm) + '님에게' : '나에게'} 맞는 강의를<br>찾았어요</h1>
+    <p class="lead">아래 <b>① 추천 강의</b>를 확인하고, <b>② AI 에이전트 2종</b>을 받아 가세요.</p>
     ${fromSurvey && smsSent ? '<span class="sent">✓ 이 페이지 주소를 문자로도 보냈어요</span>' : ''}
 
-    <p class="step">① 나에게 맞는 과정</p>
+    <p class="step">① 나에게 맞는 강의</p>
     ${why ? `<p class="why">💡 ${esc(why)}</p>` : ''}
     <article class="course">
       <img src="${esc(c.thumb)}" alt="">
@@ -215,10 +215,10 @@ function render() {
         <h2>${esc(c.name)}</h2>
         <p class="size">${esc(c.size)}</p>
         <p class="summary">${esc(c.summary)}</p>
-        <p class="size" style="margin:0 0 8px;color:var(--text)">${isPkg ? '이런 과정이 들어 있어요' : '이런 걸 직접 만들어요'}</p>
+        <p class="size" style="margin:0 0 8px;color:var(--text)">${isPkg ? '이런 강의가 들어 있어요' : '이런 걸 직접 만들어요'}</p>
         <ul class="points${isPkg ? ' pk' : ''}">${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-        <a class="cta" href="${esc(withUtm(!gov && c.b2cUrl ? c.b2cUrl : c.url, 'course_' + id))}" target="_blank" rel="noopener noreferrer" data-track="course_detail">과정 자세히 보기</a>
-        ${saleOn ? `<div class="info r"><b>모두콘 특별 할인 40% · 12월 18일 17시까지</b>이 과정도 할인가로 들을 수 있어요.<br><a href="${esc(SALE_URL)}" data-track="sale">할인가 보기 →</a></div>` : ''}
+        <a class="cta" href="${esc(withUtm(!gov && c.b2cUrl ? c.b2cUrl : c.url, 'course_' + id))}" target="_blank" rel="noopener noreferrer" data-track="course_detail">강의 자세히 보기</a>
+        ${saleOn ? `<div class="info r"><b>모두콘 특별 할인 40% · 12월 18일 17시까지</b>이 강의도 할인가로 들을 수 있어요.<br><a href="${esc(SALE_URL)}" data-track="sale">할인가 보기 →</a></div>` : ''}
         ${notes.join('')}
       </div>
     </article>

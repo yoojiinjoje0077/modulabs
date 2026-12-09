@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7fb">
-  <meta name="description" content="1분 설문하고 나에게 맞는 AI 과정과 AI 에이전트 2종을 받아 보세요.">
+  <meta name="description" content="1분 설문하고 나에게 맞는 AI 강의와 AI 에이전트 2종을 받아 보세요.">
   <meta name="ga4-measurement-id" content="G-5VD787JWYW">
-  <title>AI 에이전트 받고 나에게 맞는 과정 찾기 · 모두콘 2026</title>
+  <title>AI 에이전트 받고 나에게 맞는 강의 찾기 · 모두콘 2026</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root{--bg:#f5f7fb;--card:#fff;--line:#e2e7f0;--line2:#d9e0ec;--text:#1b2232;--sub:#4f5869;--mute:#7f8798;--pri:#2f55d4;--pri-d:#2442ad;--tint:#eef2fd;--tint2:#e9eefc;
@@ -162,7 +162,7 @@ if (!utm.utm_source) utm.utm_source = '(direct)';
 document.querySelectorAll('a[data-track]').forEach(a => a.addEventListener('click', () => track('survey_click_' + a.dataset.track)));
 
 /* ── 질문 정의 ──
-   각 선택지: v(저장 값), t(제목), d(설명), e(아이콘), go(다음 화면) 또는 course(추천 과정 ID) */
+   각 선택지: v(저장 값), t(제목), d(설명), e(아이콘), go(다음 화면) 또는 course(추천 강의 ID) */
 const S = {
   card: { key: 'card', eyebrow: 'Q. 내일배움카드', title: '국비지원(내일배움카드)으로 들으실 건가요?', lead: '카드가 없어도 발급 조건이 맞으면 국비지원으로 들을 수 있어요.', opts: [
     { v: '있음', e: '💳', t: '카드가 있어요', go: 'job' },
@@ -170,7 +170,7 @@ const S = {
     { v: '잘 모름', e: '🤔', t: '잘 모르겠어요', d: '발급 대상인지 확인하는 방법도 알려 드려요', go: 'job' },
     { v: '일반 결제', e: '💰', t: '일반 결제로 볼게요', d: '모두콘 특별 할인 중이에요', go: 'job' } ] },
 
-  goalA: { key: 'goal', eyebrow: 'Q. 배우고 싶은 것', title: 'AI로 무엇을 배우고 싶으세요?', lead: '국비지원 과정 중에서 골라 드릴게요.',
+  goalA: { key: 'goal', eyebrow: 'Q. 배우고 싶은 것', title: 'AI로 무엇을 배우고 싶으세요?', lead: '국비지원 강의 중에서 골라 드릴게요.',
     note: () => A.card === '있음' ? '' : '카드는 발급 조건이 맞으면 새로 만들 수 있어요. 방법은 결과 화면에서 알려 드려요.', opts: [
     { v: '업무 자동화 실무', e: '⚡', t: '업무에 바로 쓰는 AI 자동화', d: '회의록·보고서·엑셀 취합을 AI에게 맡기기', course: '57' },
     { v: 'AI 직무 전체', e: '🧑‍💻', t: 'AI·데이터 직무로 커리어 시작', d: '데이터 분석·예측 모델·딥러닝 서비스까지', course: '137' },
@@ -178,18 +178,18 @@ const S = {
     { v: '입문·기초', e: '🌱', t: 'AI가 처음이에요', d: '생활 속 활용이나 이미지·영상 만들기부터', go: 'introTopic' },
     { v: '콘텐츠 제작', e: '🎬', t: '콘텐츠 제작', d: '이미지·영상, 유튜브, 카드뉴스·블로그', go: 'contentTopic' } ] },
 
-  introTopic: { key: 'topic', eyebrow: 'Q. 입문 주제', title: '어떤 주제로 시작하고 싶으세요?', lead: '2027년 국비지원으로 열리는 신규 입문 과정이에요.', note: '지금은 일반 결제로 수강할 수 있고, 국비지원으로 열리면 연락드릴 수 있어요.', opts: [
+  introTopic: { key: 'topic', eyebrow: 'Q. 입문 주제', title: '어떤 주제로 시작하고 싶으세요?', lead: '2027년 국비지원으로 열리는 신규 입문 강의예요.', note: '지금은 일반 결제로 수강할 수 있고, 국비지원으로 열리면 연락드릴 수 있어요.', opts: [
     { v: '생활 속 챗GPT', e: '💬', t: '생활 속 챗GPT 활용', d: '사진 질문, 가게 홍보물, 나만의 GPT', course: '312' },
     { v: 'AI 이미지·영상', e: '🎨', t: 'AI 이미지·영상 만들기', d: '광고·숏폼·상세페이지 완성', course: '314' } ] },
 
-  contentTopic: { key: 'topic', eyebrow: 'Q. 콘텐츠 주제', title: '어떤 콘텐츠를 만들고 싶으세요?', lead: '2027년 국비지원으로 열리는 신규 과정이에요.', note: '지금은 일반 결제로 수강할 수 있고, 국비지원으로 열리면 연락드릴 수 있어요.', opts: [
+  contentTopic: { key: 'topic', eyebrow: 'Q. 콘텐츠 주제', title: '어떤 콘텐츠를 만들고 싶으세요?', lead: '2027년 국비지원으로 열리는 신규 강의예요.', note: '지금은 일반 결제로 수강할 수 있고, 국비지원으로 열리면 연락드릴 수 있어요.', opts: [
     { v: '이미지·영상', e: '🎨', t: '이미지·영상·상세페이지', d: '캐릭터·영상 생성부터 숏폼 편집까지', course: '314' },
     { v: '유튜브', e: '▶️', t: '유튜브 채널', d: '기획·대본·썸네일·채널 운영', course: '315' },
     { v: '카드뉴스·블로그', e: '🗂️', t: '카드뉴스·블로그 자동화', d: 'Claude Code로 콘텐츠 자동 생산', course: '317' } ] },
 
   style: { key: 'style', eyebrow: 'Q. 학습 방식', title: '어떻게 배우고 싶으세요?', lead: '원하는 방식에 맞춰 골라 드릴게요.', opts: [
-    { v: '패키지', e: '📦', t: '한 번에 실무 활용까지', d: '여러 과정을 묶은 패키지로 끝까지', go: 'pkgTopic' },
-    { v: '단과', e: '🧩', t: '한 과정씩 차근차근', d: '관심 주제 하나부터 가볍게', go: 'field' } ] },
+    { v: '패키지', e: '📦', t: '한 번에 실무 활용까지', d: '여러 강의를 묶은 패키지로 끝까지', go: 'pkgTopic' },
+    { v: '단과', e: '🧩', t: '한 강의씩 차근차근', d: '관심 주제 하나부터 가볍게', go: 'field' } ] },
 
   pkgTopic: { key: 'topic', eyebrow: 'Q. 패키지 주제', title: '어떤 분야를 끝내고 싶으세요?', lead: '프로젝트까지 포함된 패키지예요.', opts: [
     { v: '업무 실무', e: '⚡', t: 'AI로 끝내는 실무', d: '문서 작성부터 업무 자동화까지', course: '307' },
@@ -198,7 +198,7 @@ const S = {
     { v: '데이터 분석', e: '📊', t: '데이터 분석 첫걸음', d: '파이썬 기초부터 예측 모델까지', course: '308' },
     { v: 'AI 개발', e: '🧠', t: 'AI 개발 첫걸음', d: '코딩부터 딥러닝 원리까지', course: '311' } ] },
 
-  field: { key: 'topic', eyebrow: 'Q. 관심 분야', title: '어떤 분야가 궁금하세요?', lead: '분야를 고르면 과정을 보여 드릴게요.', opts: [
+  field: { key: 'topic', eyebrow: 'Q. 관심 분야', title: '어떤 분야가 궁금하세요?', lead: '분야를 고르면 강의를 보여 드릴게요.', opts: [
     { v: '업무 자동화', e: '⚡', t: '업무 자동화', d: 'Claude·ChatGPT·Gemini로 일 줄이기', go: 'workPick' },
     { v: '콘텐츠 제작', e: '🎬', t: '콘텐츠 제작', d: '이미지·영상, 유튜브, 카드뉴스·블로그', go: 'contentPick' },
     { v: 'AI 입문', e: '🌱', t: 'AI 입문', d: '생활 속에서 챗GPT 시작하기', course: '312' },
@@ -220,7 +220,7 @@ const S = {
     { v: '137', e: '🧑‍💻', t: '파이썬으로 AI 서비스 만들기', course: '137' },
     { v: '136', e: '🧠', t: 'AI 판단 원리부터 이해하기', course: '136' } ] },
 
-  job: { key: 'job', eyebrow: 'Q. 하는 일', title: '지금 어떤 일을 하고 계세요?', lead: '과정 안내를 더 잘 맞춰 드리기 위한 질문이에요.', opts: [
+  job: { key: 'job', eyebrow: 'Q. 하는 일', title: '지금 어떤 일을 하고 계세요?', lead: '강의 안내를 더 잘 맞춰 드리기 위한 질문이에요.', opts: [
     { v: '사무·기획', e: '🗂️', t: '사무·기획·경영지원', go: 'afterJob' },
     { v: '마케팅·콘텐츠', e: '📣', t: '마케팅·영업·콘텐츠', go: 'afterJob' },
     { v: '개발·데이터', e: '💻', t: '개발·데이터', go: 'afterJob' },
@@ -245,7 +245,7 @@ function progress() {
   if (cur === 'intro' || done === 0) maxTotal = 0;
   const total = maxTotal = Math.max(maxTotal, done + remaining(cur) + 1);   // 전체 수가 줄어 보이지 않게
   $('#fill').style.width = Math.round((done + (cur === 'contact' ? 0.6 : 0)) / total * 100) + '%';
-  $('#count').textContent = cur === 'contact' ? '마지막' : `${done + 1} / ${total}`;
+  $('#count').textContent = cur === 'contact' ? '마지막' : `${done + 1}번째 질문`;   // 답에 따라 질문 수가 달라 전체 수는 보여 주지 않음
 }
 
 function go(id, push = true) {
@@ -271,9 +271,9 @@ function render() {
     v.innerHTML = `<section class="screen">
       <p class="eyebrow">MODUCON 2026</p>
       <h1>1분 설문하고<br>AI 에이전트 2종 받아 가세요</h1>
-      <p class="lead">질문 5~6개 · 1분이면 끝나요.</p>
+      <p class="lead">질문 4~6개 · 1분이면 끝나요.</p>
       <div class="gift"><img class="bear" src="./bear.png" alt="" width="120" height="131"><span class="bubble">어서 와요!</span><small>설문 참여 선물</small><strong>AI 에이전트 2종<br>+ 나에게 맞는 강의 추천</strong><p class="gift-sub">홍보 영상 만들기 · 견적서 만들기</p></div>
-      <ol class="steps3"><li><b>1</b>질문에 답하기<span>대부분 탭으로 고르면 끝나요</span></li><li><b>2</b>이름·번호 남기기<span>부스 상담 때 결과를 바로 찾아요</span></li><li><b>3</b>바로 받기<span>추천 강의와 AI 에이전트 2종</span></li><li><b>4</b>부스에서 상담받기<span>내 상황에 맞는 AI 과정을 2~3분 안에 알려 드려요</span></li></ol>
+      <ol class="steps3"><li><b>1</b>질문에 답하기<span>대부분 탭으로 고르면 끝나요</span></li><li><b>2</b>이름·번호 남기기<span>부스 상담 때 결과를 바로 찾아요</span></li><li><b>3</b>바로 받기<span>추천 강의와 AI 에이전트 2종</span></li><li><b>4</b>부스에서 상담받기<span>내 상황에 맞는 AI 강의를 2~3분 안에 알려 드려요</span></li></ol>
       <button class="btn pri" id="startBtn" type="button">시작하기</button></section>`;
     $('#startBtn').onclick = () => { track('survey_start'); go('card'); };
     return;
@@ -319,7 +319,7 @@ function renderExtra(msg) {
   const opt = '<span class="optional">(선택)</span>';
   $('#view').innerHTML = `<section class="screen">
     <p class="eyebrow">Q. 부스 상담</p><h2>부스에서 상담도 받아 보실래요?</h2>
-    <p class="lead">내 상황에 맞는 AI 과정을 2~3분 안에 알려 드려요.</p>
+    <p class="lead">내 상황에 맞는 AI 강의를 2~3분 안에 알려 드려요.</p>
     <p class="note">현장 상담을 받으면 모두의연구소 굿즈를 선착순으로 드려요.</p>
     <div class="xfield" style="margin-top:18px"><p class="label">현장 상담${opt}</p>
       <div class="chips">${chip('consult', CONSULT_NOW)}${chip('consult', CONSULT_YES)}${chip('consult', CONSULT_NO)}</div>
@@ -334,7 +334,7 @@ function renderExtra(msg) {
       <p class="picked" id="picked" hidden></p></div>
     <div class="xfield"><label class="label" for="question">더 궁금한 점이 있으세요?${opt}</label>
       <textarea id="question" rows="2" maxlength="500" placeholder="예) 국비지원 신청 방법, 수강 기간">${esc(A.question || '')}</textarea></div>
-    <div class="xfield"><label class="label" for="wantEdu">추천 과정 말고 더 배우고 싶은 게 있으세요?${opt}</label>
+    <div class="xfield"><label class="label" for="wantEdu">추천 강의 말고 더 배우고 싶은 게 있으세요?${opt}</label>
       <textarea id="wantEdu" rows="2" maxlength="500" placeholder="예) 엑셀 업무 자동화, 사내 보고서 작성">${esc(A.wantEdu || '')}</textarea></div>
     <button class="btn pri" id="extraBtn" type="button">다음</button></section>`;
   const paint = () => {   // 화면을 다시 그리지 않고 선택·마감 표시만 바꿈
@@ -379,13 +379,13 @@ function renderContact() {
   const openAlert = A.card !== '일반 결제' && c.type === 'new';
   $('#view').innerHTML = `<section class="screen">
     <p class="eyebrow">거의 다 됐어요</p><h2>이름과 번호를 남겨 주세요</h2>
-    <p class="lead">다음 화면에서 추천 과정과 AI 에이전트를 바로 받을 수 있어요.</p>
-    <div class="pick"><img src="${esc(c.thumb)}" alt=""><div><small>나에게 맞는 과정</small><b>${esc(c.label || c.name)}</b></div></div>
+    <p class="lead">다음 화면에서 추천 강의와 AI 에이전트를 바로 받을 수 있어요.</p>
+    <div class="pick"><img src="${esc(c.thumb)}" alt=""><div><small>나에게 맞는 강의</small><b>${esc(c.label || c.name)}</b></div></div>
     <form id="cform" novalidate>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label class="label" for="name">이름<span class="req">*</span></label><input type="text" id="name" autocomplete="name" maxlength="30"></div>
       <div class="field"><label class="label" for="phone">휴대폰 번호<span class="req">*</span></label><input type="tel" id="phone" autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"><p class="hint">부스 상담 때 이 번호를 말하면 설문 결과를 바로 찾아 이어서 상담해 드려요. 광고 문자는 동의한 분께만 보내요.</p></div>
-      ${openAlert ? `<div class="consent hl"><label class="check"><input type="checkbox" id="openAlert"><span>이 과정이 국비지원으로 열리면 연락받기<em>입력한 이름·휴대폰 번호로 오픈 소식을 안내해 드려요</em></span></label></div>` : ''}
+      ${openAlert ? `<div class="consent hl"><label class="check"><input type="checkbox" id="openAlert"><span>이 강의가 국비지원으로 열리면 연락받기<em>입력한 이름·휴대폰 번호로 오픈 소식을 안내해 드려요</em></span></label></div>` : ''}
       <div class="consent"><label class="check"><input type="checkbox" id="privacy"><span>[필수] 개인정보 수집·이용 동의</span></label>
         <details><summary>내용 보기</summary><table>
           <tr><th>수집 항목</th><td>이름, 휴대폰 번호, 설문 응답</td></tr>

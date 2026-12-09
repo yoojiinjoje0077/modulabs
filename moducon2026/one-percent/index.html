@@ -9,12 +9,12 @@
   <meta name="ga4-measurement-id" content="G-5VD787JWYW">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="모두의연구소">
-  <meta property="og:title" content="AI 프롬프트 진단 | 모두콘 2026">
+  <meta property="og:title" content="프롬프트 작성력 테스트 | 모두콘 2026">
   <meta property="og:description" content="업무 상황을 보고 프롬프트를 쓰면 AI가 점수를 매겨 줘요. 동료와 점수 내기 해 보세요! ☕">
   <meta property="og:image" content="https://resources-public-prd.modulabs.co.kr/class/images/5ba43697-529d-40c1-9405-44216931b9ed.png">
   <meta property="og:url" content="https://reco.modulabs.co.kr/moducon2026/one-percent/">
   <meta name="twitter:card" content="summary_large_image">
-  <title>AI 업무 자동화 프롬프트 챌린지 | 모두콘 2026</title>
+  <title>프롬프트 작성력 테스트 | 모두콘 2026</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
     :root{font-family:Pretendard,sans-serif;color:#24211f;background:#fffaf7;font-size:16px}
@@ -158,11 +158,11 @@
     <pre class="example" id="revised"></pre>
     <button type="button" class="secondary" id="retry">다시 작성하기</button>
     <section class="course-preview" aria-labelledby="course-preview-title">
-      <img class="course-thumbnail" src="https://resources-public-prd.modulabs.co.kr/class/images/5ba43697-529d-40c1-9405-44216931b9ed.png" alt="상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링 과정 썸네일" width="1200" height="750" loading="lazy">
+      <img class="course-thumbnail" src="https://resources-public-prd.modulabs.co.kr/class/images/5ba43697-529d-40c1-9405-44216931b9ed.png" alt="상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링 강의 썸네일" width="1200" height="750" loading="lazy">
       <div class="course-preview-body">
         <h3 id="course-preview-title">프롬프트 설계에서 업무 자동화까지</h3>
-        <p>업무 요청을 구조화하고 GPTs·시트·엑셀·Codex로 반복 업무를 처리하며, 결과 검증과 재사용까지 익히는 실습 과정.</p>
-        <a class="course-link" id="course-link" href="https://class.modulabs.co.kr/classes/57?utm_source=moducon_linkhub&amp;utm_medium=linkhub_all&amp;utm_campaign=moducon2026&amp;utm_content=class_team_one_percent_game_result" target="_blank" rel="noopener noreferrer">상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링 과정 확인하기</a>
+        <p>업무 요청을 구조화하고 GPTs·시트·엑셀·Codex로 반복 업무를 처리하며, 결과 검증과 재사용까지 익히는 실습 강의.</p>
+        <a class="course-link" id="course-link" href="https://class.modulabs.co.kr/classes/57?utm_source=moducon_linkhub&amp;utm_medium=linkhub_all&amp;utm_campaign=moducon2026&amp;utm_content=class_team_one_percent_game_result" target="_blank" rel="noopener noreferrer">상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링 강의 확인하기</a>
       </div>
     </section>
   </section>
@@ -209,10 +209,10 @@ const EVAL_API = 'https://moducon-2026-class-booth-links.a01051551913.chatgpt.si
   const shareMsg=m=>{const el=document.getElementById('shareMsg');el.textContent=m;el.classList.toggle('hidden',!m)};
   document.getElementById('share').addEventListener('click',async()=>{
     const url='https://reco.modulabs.co.kr/moducon2026/one-percent/?utm_source=moducon_share&utm_medium=share_onepercent&utm_campaign=moducon2026';
-    const text='모두콘 AI 프롬프트 진단에서 '+lastScore+'점 받았어요! 나보다 높게 받을 수 있을까요? ☕ 점수 낮은 사람이 커피 사기';
+    const text='모두콘 프롬프트 작성력 테스트에서 '+lastScore+'점 받았어요! 나보다 높게 받을 수 있을까요? ☕ 점수 낮은 사람이 커피 사기';
     track('booth_game_share_click',{score:lastScore});
     try{
-      if(navigator.share){await navigator.share({title:'AI 프롬프트 진단',text,url});return}
+      if(navigator.share){await navigator.share({title:'프롬프트 작성력 테스트',text,url});return}
       await navigator.clipboard.writeText(text+String.fromCharCode(10)+url);shareMsg('공유 문구를 복사했어요. 메신저에 붙여 넣어 보세요.');
     }catch(err){if(err&&err.name==='AbortError')return;shareMsg('공유하기를 열지 못했어요. 화면을 캡처해서 보내 보세요.')}
   });
