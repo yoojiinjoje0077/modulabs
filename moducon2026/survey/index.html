@@ -382,7 +382,7 @@ function renderContact() {
   $('#view').innerHTML = `<section class="screen">
     <p class="eyebrow">거의 다 됐어요</p><h2>이름과 번호를 남겨 주세요</h2>
     <p class="lead">다음 화면에서 추천 강의와 AI 에이전트를 바로 받을 수 있어요.</p>
-    <div class="pick"><img src="${esc(c.thumb)}" alt=""><div><small>나에게 맞는 강의</small><b>${esc(c.label || c.name)}</b></div></div>
+    <div class="pick"><img src="${esc(c.thumb)}" alt=""><div><small>나에게 맞는 강의</small><b>${esc(c.name)}</b></div></div>
     <form id="cform" novalidate>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field"><label class="label" for="name">이름<span class="req">*</span></label><input type="text" id="name" autocomplete="name" maxlength="30"></div>
