@@ -48,6 +48,7 @@
     .chip{border:1.5px solid var(--line2);border-radius:8px;background:#fff;color:var(--text);padding:10px 14px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
     .chip.on{border-color:var(--pri);background:var(--tint);color:var(--pri-d)}.chip:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
     .picked{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--tint);color:var(--pri-d);font-size:.88rem;font-weight:700;line-height:1.5;word-break:keep-all}
+    .picked .hl{background:#ffe066;color:#1b1b1b;padding:1px 7px;border-radius:5px;font-weight:900;font-size:1rem}
     .optional{color:var(--mute);font-weight:500;font-size:.85em;margin-left:4px}
     .times{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.hours{grid-template-columns:repeat(7,1fr);margin-bottom:10px}
     .times .chip{padding:9px 0;font-size:.86rem;text-align:center;font-variant-numeric:tabular-nums}
@@ -301,7 +302,7 @@ function render() {
 }
 
 /* 부스 상담 희망 (모두 선택) — 12월 12일 10:00~16:50, 10분 단위, 한 시간대 5명 */
-const CONSULT_NOW = '지금 바로 받을래요', CONSULT_YES = '시간 정해서 받을래요', CONSULT_NO = '현장 상담은 어려워요';
+const CONSULT_NOW = '지금 바로 받을래요', CONSULT_YES = '시간 정해서 받을래요', CONSULT_NO = '현장 상담은 어려워요', CONSULT_SKIP = '지금은 괜찮아요';
 const SLOT_CAP = 5, EVENT_DAY = '2026-12-12';
 const CONSULT_TIMES = [];
 const CONSULT_HOURS = ['10', '11', '12', '13', '14', '15', '16'];
@@ -318,18 +319,19 @@ function loadSlots() {
 }
 function renderExtra(msg) {
   const chip = (k, x, label) => `<button type="button" class="chip${A[k] === x ? ' on' : ''}" data-k="${k}" data-v="${esc(x)}" aria-pressed="${A[k] === x}">${esc(label || x)}</button>`;
-  const opt = '<span class="optional">(선택)</span>';
+  const opt = '<span class="optional">(선택)</span>', req = '<span class="req">*</span>';
   $('#view').innerHTML = `<section class="screen">
     <p class="eyebrow">Q. 부스 상담</p><h2>부스에서 상담도 받아 보실래요?</h2>
     <p class="lead">내 상황에 맞는 AI 강의를 2~3분 안에 알려 드려요.</p>
     <p class="note">현장 상담을 받으면 모두의연구소 굿즈를 선착순으로 드려요.</p>
-    <div class="xfield" style="margin-top:18px"><p class="label">현장 상담${opt}</p>
-      <div class="chips">${chip('consult', CONSULT_NOW)}${chip('consult', CONSULT_YES)}${chip('consult', CONSULT_NO)}</div>
-      <p class="picked" id="nowBox" hidden>결과를 받은 뒤 부스 직원에게 휴대폰 번호를 말해 주세요. 바로 이어서 상담해 드려요.</p>
+    <div class="xfield" style="margin-top:18px"><p class="label">현장 상담${req}</p>
+      <div class="chips">${chip('consult', CONSULT_NOW)}${chip('consult', CONSULT_YES)}${chip('consult', CONSULT_NO)}${chip('consult', CONSULT_SKIP)}</div>
+      <p class="error" id="consultErr" role="alert" hidden style="margin:8px 0 0"></p>
+      <p class="picked" id="nowBox" hidden>결과를 받은 뒤 직원에게 전화번호를 말해 주세요.<br>순서대로 이어서 상담해 드려요.</p>
       <div class="later" id="laterBox" hidden>부스에 오기 어렵다면 행사가 끝난 뒤 전화·문자로 상담받을 수 있어요.<br>
         <a href="../consult/" target="_blank" rel="noopener" data-track="survey_consult_later">「상담 신청하기」 페이지에서 신청하기 →</a></div></div>
-    <div class="xfield" id="timeField" hidden><p class="label">언제가 편하세요?${opt}</p>
-      <p class="hint" style="margin:-3px 2px 10px">12월 12일 · 시를 먼저 고른 뒤 분을 골라 주세요.</p>
+    <div class="xfield" id="timeField" hidden><p class="label">언제가 편하세요?${req}</p>
+      <p class="hint" style="margin:-3px 2px 10px">시를 먼저 고른 뒤 분을 골라 주세요.</p>
       ${msg ? `<p class="error" role="alert" style="margin:0 0 10px">${esc(msg)}</p>` : ''}
       <div class="times hours">${CONSULT_HOURS.map(h => chip('consultHour', h, h + '시')).join('')}</div>
       <div class="times" id="minutes">${CONSULT_TIMES.map(t => chip('consultTime', t)).join('')}</div>
@@ -356,7 +358,8 @@ function renderExtra(msg) {
     $('#timeField').hidden = A.consult !== CONSULT_YES;
     $('#minutes').hidden = !A.consultHour;
     $('#picked').hidden = !A.consultTime;
-    if (A.consultTime) $('#picked').textContent = `12월 12일 ${A.consultTime}에 부스로 오시면 바로 상담해 드려요.`;
+    if (A.consultTime) $('#picked').innerHTML = `<b class="hl">${esc(A.consultTime)}</b>에 부스로 오시면 순서대로 상담해 드려요.<br>시간이 바뀌어도 부스로 오시면 돼요.`;
+    if (A.consult && (A.consult !== CONSULT_YES || A.consultTime)) $('#consultErr').hidden = true;
     $('#laterBox').hidden = A.consult !== CONSULT_NO;
     $('#nowBox').hidden = A.consult !== CONSULT_NOW;
   };
@@ -371,6 +374,8 @@ function renderExtra(msg) {
   }));
   $('#extraBtn').onclick = () => {
     A.question = $('#question').value.trim(); A.wantEdu = $('#wantEdu').value.trim();
+    const err = !A.consult ? '현장 상담을 받으실지 골라 주세요.' : A.consult === CONSULT_YES && !A.consultTime ? '상담받을 시간을 골라 주세요.' : '';
+    if (err) { const e = $('#consultErr'); e.textContent = err; e.hidden = false; e.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     track('survey_extra', { consult: A.consult || '', consult_time: A.consultTime || '', has_question: A.question ? 'Y' : 'N', has_want_edu: A.wantEdu ? 'Y' : 'N' });
     go('contact');
   };
