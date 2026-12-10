@@ -45,6 +45,13 @@
     .info.y{background:#fff6e5;color:#6b4300}.info.r{background:#fdecee;color:#8a1f30}
     .step{font-size:.82rem;font-weight:850;color:var(--pri-d);letter-spacing:.02em;margin:26px 0 10px}.info.g{background:#e6f5ec;color:#185f3a}.info.b{background:var(--tint);color:#22357a}
     .info a{display:inline-flex;margin-top:9px;font-weight:850;text-underline-offset:3px}
+    .cardfirst{margin:18px 0 0;padding:20px 18px;border-radius:10px;background:#fff6e5;border:2px solid #f2b544;color:#4a3000;word-break:keep-all}
+    .cardfirst small{display:inline-block;background:#f2b544;color:#3a2600;font-weight:850;font-size:.76rem;border-radius:4px;padding:3px 8px}
+    .cardfirst strong{display:block;font-size:1.22rem;line-height:1.35;margin:10px 0 6px;letter-spacing:-.02em}
+    .cardfirst p{margin:0;font-size:.9rem;line-height:1.55}
+    .cardfirst ol{list-style:none;padding:0;margin:12px 0 14px;display:grid;gap:6px;font-size:.9rem;font-weight:700}
+    .cardfirst ol b{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:50%;background:#4a3000;color:#fff6e5;font-size:.75rem;margin-right:8px}
+    .cardfirst a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:8px;background:#0b0a0f;color:#fff;font-weight:800;text-decoration:none}
     h3{font-size:1rem;margin:30px 0 12px;letter-spacing:-.03em}
     .links{display:grid;gap:10px}
     .link{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px 16px;text-decoration:none}
@@ -193,7 +200,15 @@ function render() {
   const grp = GROUPS.find(g => g.includes(id)) || [];
   const others = grp.filter(x => x !== id && window.MODU_COURSES[x]).slice(0, 2).map(x => ({ id: x, c: window.MODU_COURSES[x] }));
   const notes = [];
-  if (card === '3' || card === '2') notes.push(`<div class="info b"><b>${card === '3' ? '발급 조건이 맞으면 카드를 새로 만들 수 있어요' : '내일배움카드, 발급 대상인지 확인해 보세요'}</b>카드 지원 혜택과 발급 조건·방법을 한 번에 정리했어요.<br><a href="${esc(withUtm(CARD_GUIDE_URL, 'card_guide'))}" target="_blank" rel="noopener noreferrer" data-track="card_guide">발급 조건·방법 보기 →</a></div>`);
+  // 카드가 없는 사람(발급 희망 · 자격 확인)에게는 카드 안내를 맨 위 큰 상자로 (강의 카드 안의 작은 안내 대신)
+  const cardFirst = (card === '3' || card === '2') ? `
+    <section class="cardfirst">
+      <small>수강료 90% 지원받으려면</small>
+      <strong>${card === '3' ? '먼저 내일배움카드를<br>신청해 두세요' : '내일배움카드 발급 대상인지<br>먼저 확인해 보세요'}</strong>
+      <p>국비지원 강의는 카드가 있어야 신청할 수 있어요. 발급까지 2일 이상 걸리니 미리 준비해 두세요.</p>
+      <ol><li><b>1</b>발급 조건 확인하기</li><li><b>2</b>고용24에서 발급 신청하기</li></ol>
+      <a href="${esc(withUtm(CARD_GUIDE_URL, 'card_guide_top'))}" target="_blank" rel="noopener noreferrer" data-track="card_guide_top">발급 조건·방법 보기 →</a>
+    </section>` : '';
   if (isNew && gov) notes.push(open
     ? `<div class="info g"><b>국비지원 오픈 알림 신청 완료</b>이 강의가 국비지원으로 열리면 남겨 주신 번호로 연락드릴게요. 지금 바로 일반 결제로 수강할 수도 있어요.</div>`
     : `<div class="info y"><b>2027년 국비지원으로 열릴 예정이에요</b>지금은 일반 결제로 수강할 수 있어요.</div>`);
@@ -204,6 +219,7 @@ function render() {
     <h1>${nm ? esc(nm) + '님에게' : '나에게'} 맞는 강의를<br>찾았어요</h1>
     <p class="lead">아래 <b>① 추천 강의</b>를 확인하고, <b>② AI 에이전트 2종</b>을 받아 가세요.</p>
     ${fromSurvey && smsSent ? '<span class="sent">✓ 이 페이지 주소를 문자로도 보냈어요</span>' : ''}
+    ${cardFirst}
 
     <p class="step">① 나에게 맞는 강의</p>
     ${why ? `<p class="why">💡 ${esc(why)}</p>` : ''}
