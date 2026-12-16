@@ -220,7 +220,7 @@
     gtag('set', 'linker', {domains: ['moducon-2026-class-booth-links.a01051551913.chatgpt.site', 'reco.modulabs.co.kr']});
     gtag('js', new Date());
     gtag('config', measurementId);
-    gtag('event', 'booth_page_view', {page_section: 'postcrm'});
+    gtag('event', 'postcrm_page_view', {page_section: 'postcrm'});
     const analyticsScript = document.createElement('script');
     analyticsScript.async = true;
     analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
@@ -266,7 +266,7 @@
   let noticeTimer;
   document.querySelectorAll('[data-track]').forEach((item) => {
     item.addEventListener('click', () => {
-      if (window.gtag) gtag('event', 'booth_click_' + item.dataset.track, {
+      if (window.gtag) gtag('event', 'postcrm_click_' + item.dataset.track, {
         item_id: item.dataset.track,
         link_status: item.dataset.status,
         page_section: 'postcrm',
