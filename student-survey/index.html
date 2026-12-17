@@ -104,6 +104,8 @@
     .pc-list{display:grid;gap:12px}
     .demo{background:#fff6d9;border:1px solid #f1dd9b;color:#6b5512;border-radius:10px;padding:9px 12px;font-size:.8rem;margin:16px 0 0}
     .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .notes{list-style:none;margin:12px 0 0;padding:0;font-size:.82rem;color:var(--sub);line-height:1.6;word-break:keep-all}
+    .notes li{position:relative;padding-left:12px;margin-top:3px}.notes li:before{content:"·";position:absolute;left:2px;font-weight:800}
     .foot{margin-top:auto;padding-top:34px;color:var(--mute);font-size:.76rem;line-height:1.6}.foot a{color:inherit;font-weight:700}
     @media(max-width:380px){main{padding-left:16px;padding-right:16px}.topline{margin-left:-16px;margin-right:-16px}.opt{padding:13px 13px}}
     @media(prefers-reduced-motion:reduce){.screen{animation:none}}
@@ -126,9 +128,13 @@
 <script>
 /* ── 설정 ─────────────────────────────────────────── */
 const API_URL = 'https://script.google.com/macros/s/AKfycbxOYV1iyCFpwf3FySd5jtPDOrPfFApHT-Qwby4_5w6gkxjauz7Mk1ZssiyM_xAD3fZDwQ/exec';   // 응답을 받을 주소(구글 Apps Script 등). 비어 있으면 미리보기 모드
+// 이 시각이 지나면 설문이 자동으로 닫힘(한국 시간). 저장 코드(apps-script.gs)의 CLOSE_AT 과 같게 맞출 것
+const CLOSE_AT = new Date('2026-12-23T13:00:00+09:00');
 /* ─────────────────────────────────────────────────── */
 
 const DEMO = !API_URL;
+let forcedClosed = false;   // 저장 코드가 «마감»이라고 답하면 켜짐
+const isClosed = () => forcedClosed || Date.now() >= CLOSE_AT.getTime();
 const startedAt = Date.now();
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -185,6 +191,10 @@ const Q = {
     '3만 원 미만', '3만~5만 원 미만', '5만~10만 원 미만', '10만~15만 원 미만', '15만~20만 원 미만', '20만 원 이상',
     '내일배움카드(국비지원) 과정으로만 듣고 싶어요', '더 들을 계획이 없어요' ] },
 };
+const NOTES = `<ul class="notes">
+      <li>당첨 문자를 받으시면 12월 24일(목)까지 배송 주소를 회신해 주세요.</li>
+      <li>회신이 없으면 경품은 12월 25일(금) 오후 2시에 예비 당첨자께 넘어가요. 추가 발표는 이때 한 번만 해요.</li>
+    </ul>`;
 const optVal = o => Array.isArray(o) ? o[0] : o;
 const optSub = o => Array.isArray(o) ? o[1] : '';
 
@@ -239,12 +249,24 @@ window.addEventListener('popstate', e => {
 
 function render() {
   progress();
+  if (isClosed() && cur !== 'done') return renderClosed();
   if (cur === 'intro') return renderIntro();
   if (cur === 'contact') return renderContact();
   if (cur === 'done') return renderDone();
   const q = Q[cur];
   if (q.type === 'text') return renderText(q);
   return renderChoice(q);
+}
+
+function renderClosed() {
+  $('#bar').hidden = true;
+  $('#view').innerHTML = `<section class="screen">
+    <p class="eyebrow">모두의연구소 온라인 강의 수강생 설문</p>
+    <h1>설문이<br>마감됐어요</h1>
+    <p class="lead">참여해 주셔서 감사해요.<br>이번 설문은 12월 23일(수) 오후 1시에 마감됐어요.</p>
+    <div class="gift"><small>경품 추첨 안내</small><strong>12월 24일(목) 오후 3시<br>당첨자 발표</strong><p class="gift-sub">당첨되신 분께만 문자로 알려 드려요.</p></div>
+    ${NOTES}</section>`;
+  track('stsurvey_closed_view');
 }
 
 function renderIntro() {
@@ -256,9 +278,10 @@ function renderIntro() {
     <ol class="steps3">
       <li><b>1</b>질문에 답하기<span>수강 경험과 앞으로 듣고 싶은 온라인 강의를 여쭤봐요</span></li>
       <li><b>2</b>휴대폰 번호 남기기<span>모두의연구소에 가입할 때 등록한 번호를 적어 주세요</span></li>
-      <li><b>3</b>추첨 결과 받기<span>당첨되신 분께 문자로 알려 드려요</span></li>
+      <li><b>3</b>추첨 결과 받기<span>12월 24일(목) 오후 3시, 당첨되신 분께만 문자로 알려 드려요</span></li>
     </ol>
-    <button class="btn" id="startBtn" type="button">시작하기</button></section>`;
+    <button class="btn" id="startBtn" type="button">시작하기</button>
+    ${NOTES}</section>`;
   $('#startBtn').onclick = () => { track('stsurvey_start'); go('q1'); };
 }
 
@@ -407,6 +430,7 @@ async function submit(e) {
   const phone = $('#phone').value.trim();
   const err = !/^01\d{8,9}$/.test(phone.replace(/\D/g, '')) ? '휴대폰 번호를 다시 확인해 주세요. (예: 010-1234-5678)' : !$('#privacy').checked ? '개인정보 수집·이용에 동의해 주세요.' : '';
   $('#err').textContent = err; if (err) return;
+  if (isClosed()) { render(); return; }   // 답하는 도중에 마감 시각이 지난 경우
   const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '제출하는 중…';
   const onPath = new Set(path());
   const data = Object.assign({
@@ -422,6 +446,7 @@ async function submit(e) {
     if (DEMO) { console.log('[미리보기] 제출 데이터', data); await new Promise(r => setTimeout(r, 500)); res = { ok: true }; }
     else res = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify(data) })).json();
   } catch (x) { res = { ok: false }; }
+  if (res.error === 'closed') { forcedClosed = true; track('stsurvey_submit_error', { reason: 'closed' }); render(); return; }
   if (!res.ok) { btn.disabled = false; btn.textContent = '제출하기'; $('#err').textContent = '연결이 불안정해요. 잠시 후 다시 눌러 주세요. 답은 그대로 남아 있어요.'; track('stsurvey_submit_error', { reason: res.error || 'network' }); return; }
   track('stsurvey_submit', { q5: data.q5, marketing: data.marketing ? 'Y' : 'N', duration_sec: data.durationSec });
   go('done');
@@ -433,7 +458,7 @@ const PROMO_UTM = 'utm_source=student_survey&utm_medium=survey_done&utm_campaign
 const PROMO_MAIN = {
   id: '57', url: 'https://class.modulabs.co.kr/classes/57',
   thumb: 'https://resources-public-prd.modulabs.co.kr/class/images/b378e762-7209-46df-8c31-1ab34cfbfdfa.png',
-  badges: ['인기 과정'],
+  badges: ['판매 1위'],
   name: '상위 1% 일잘러를 위한 고급 프롬프트 엔지니어링',
   desc: '회의록·주간 보고·엑셀 취합 같은 반복 업무를 AI에게 맡기고, 결과를 검증하는 기준까지 세우는 실무 강의',
   meta: '7강 · 7시간 29분', price: 150000, pay: 15000,
@@ -460,11 +485,12 @@ function renderDone() {
     <p class="eyebrow">제출 완료</p>
     <h1>응답해 주셔서<br>감사해요</h1>
     <p class="lead">남겨 주신 의견은 다음 온라인 강의를 만드는 데 꼼꼼히 참고할게요.</p>
-    <div class="gift"><small>경품 추첨 안내</small><strong>추첨으로 40분께 16,900원 상당의<br>충전식 손난로를 드려요</strong><p class="gift-sub">당첨되신 분께는 남겨 주신 번호로 문자를 드리고,<br>배송 주소는 그때 따로 여쭤볼게요.</p></div>
+    <div class="gift"><small>경품 추첨 안내</small><strong>추첨으로 40분께 16,900원 상당의<br>충전식 손난로를 드려요</strong><p class="gift-sub">12월 24일(목) 오후 3시, 당첨되신 분께만<br>남겨 주신 번호로 문자를 드려요.</p></div>
+    ${NOTES}
 
     <div class="promo">
       <p class="eyebrow">수강생분들께 추천해요</p>
-      <h2>올해가 가기 전에,<br>인기 과정 들어 보세요</h2>
+      <h2>올해가 가기 전에,<br>판매 1위 과정 들어 보세요</h2>
       <a class="pc pc-main" data-cid="${esc(m.id)}" href="${esc(promoUrl(m))}" target="_blank" rel="noopener">
         <img src="${esc(m.thumb)}" alt="" loading="lazy">
         <div class="pc-body">
