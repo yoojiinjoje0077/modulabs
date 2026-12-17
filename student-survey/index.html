@@ -129,7 +129,7 @@
 /* ── 설정 ─────────────────────────────────────────── */
 const API_URL = 'https://script.google.com/macros/s/AKfycbxOYV1iyCFpwf3FySd5jtPDOrPfFApHT-Qwby4_5w6gkxjauz7Mk1ZssiyM_xAD3fZDwQ/exec';   // 응답을 받을 주소(구글 Apps Script 등). 비어 있으면 미리보기 모드
 // 이 시각이 지나면 설문이 자동으로 닫힘(한국 시간). 저장 코드(apps-script.gs)의 CLOSE_AT 과 같게 맞출 것
-const CLOSE_AT = new Date('2026-12-23T13:00:00+09:00');
+const CLOSE_AT = new Date('2026-12-23T12:00:00+09:00');
 /* ─────────────────────────────────────────────────── */
 
 const DEMO = !API_URL;
@@ -192,8 +192,8 @@ const Q = {
     '내일배움카드(국비지원) 과정으로만 듣고 싶어요', '더 들을 계획이 없어요' ] },
 };
 const NOTES = `<ul class="notes">
-      <li>당첨 문자를 받으시면 12월 24일(목)까지 배송 주소를 회신해 주세요.</li>
-      <li>회신이 없으면 경품은 12월 25일(금) 오후 2시에 예비 당첨자께 넘어가요. 추가 발표는 이때 한 번만 해요.</li>
+      <li>당첨 문자를 받으시면 12월 23일(수)까지 배송 주소를 회신해 주세요.</li>
+      <li>회신이 없으면 경품은 12월 24일(목) 오후 2시에 예비 당첨자께 넘어가요. 추가 발표는 이때 한 번만 해요.</li>
     </ul>`;
 const optVal = o => Array.isArray(o) ? o[0] : o;
 const optSub = o => Array.isArray(o) ? o[1] : '';
@@ -263,8 +263,8 @@ function renderClosed() {
   $('#view').innerHTML = `<section class="screen">
     <p class="eyebrow">모두의연구소 온라인 강의 수강생 설문</p>
     <h1>설문이<br>마감됐어요</h1>
-    <p class="lead">참여해 주셔서 감사해요.<br>이번 설문은 12월 23일(수) 오후 1시에 마감됐어요.</p>
-    <div class="gift"><small>경품 추첨 안내</small><strong>12월 24일(목) 오후 3시<br>당첨자 발표</strong><p class="gift-sub">당첨되신 분께만 문자로 알려 드려요.</p></div>
+    <p class="lead">참여해 주셔서 감사해요.<br>이번 설문은 12월 23일(수) 낮 12시에 마감됐어요.</p>
+    <div class="gift"><small>경품 추첨 안내</small><strong>12월 23일(수) 오후 3시<br>당첨자 발표</strong><p class="gift-sub">당첨되신 분께만 문자로 알려 드려요.</p></div>
     ${NOTES}</section>`;
   track('stsurvey_closed_view');
 }
@@ -274,11 +274,11 @@ function renderIntro() {
     <p class="eyebrow">모두의연구소 온라인 강의 수강생 설문</p>
     <h1>2분 설문하고<br>손난로 추첨에 참여하세요</h1>
     <p class="lead">온라인 강의를 들어 보신 분께 여쭤봐요.<br>질문은 최대 9개예요.</p>
-    <div class="gift"><small>설문 참여 선물</small><strong>추첨으로 40분께 16,900원 상당의<br>충전식 손난로를 드려요</strong><p class="gift-sub">12월 23일(수) 오후 1시 마감</p></div>
+    <div class="gift"><small>설문 참여 선물</small><strong>추첨으로 40분께 16,900원 상당의<br>충전식 손난로를 드려요</strong><p class="gift-sub">12월 23일(수) 낮 12시 마감</p></div>
     <ol class="steps3">
       <li><b>1</b>질문에 답하기<span>수강 경험과 앞으로 듣고 싶은 온라인 강의를 여쭤봐요</span></li>
       <li><b>2</b>휴대폰 번호 남기기<span>모두의연구소에 가입할 때 등록한 번호를 적어 주세요</span></li>
-      <li><b>3</b>추첨 결과 받기<span>12월 24일(목) 오후 3시, 당첨되신 분께만 문자로 알려 드려요</span></li>
+      <li><b>3</b>추첨 결과 받기<span>12월 23일(수) 오후 3시, 당첨되신 분께만 문자로 알려 드려요</span></li>
     </ol>
     <button class="btn" id="startBtn" type="button">시작하기</button>
     ${NOTES}</section>`;
@@ -485,7 +485,7 @@ function renderDone() {
     <p class="eyebrow">제출 완료</p>
     <h1>응답해 주셔서<br>감사해요</h1>
     <p class="lead">남겨 주신 의견은 다음 온라인 강의를 만드는 데 꼼꼼히 참고할게요.</p>
-    <div class="gift"><small>경품 추첨 안내</small><strong>추첨으로 40분께 16,900원 상당의<br>충전식 손난로를 드려요</strong><p class="gift-sub">12월 24일(목) 오후 3시, 당첨되신 분께만<br>남겨 주신 번호로 문자를 드려요.</p></div>
+    <div class="gift"><small>경품 추첨 안내</small><strong>추첨으로 40분께 16,900원 상당의<br>충전식 손난로를 드려요</strong><p class="gift-sub">12월 23일(수) 오후 3시, 당첨되신 분께만<br>남겨 주신 번호로 문자를 드려요.</p></div>
     ${NOTES}
 
     <div class="promo">
