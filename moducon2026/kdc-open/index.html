@@ -226,6 +226,32 @@
   .next a{color:var(--g);text-underline-offset:3px}
   @media (min-width:900px){.now-grid.solo{grid-template-columns:1fr}}
   .pick-hint{margin:14px 2px 0;padding:18px 16px;border:1px dashed var(--rule);border-radius:10px;color:#5d5b55;font-size:.92rem;text-align:center}.pick-hint[hidden]{display:none}
+  /* 신청 시작 알림 받기 (12/23 0시에 사라짐) */
+  .alarm-btn{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin:22px 0 0;min-height:54px;border:0;border-radius:6px;background:var(--neon);color:var(--ink);font-weight:800;font-size:1.02rem;cursor:pointer}
+  .alarm-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .alarm-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media (min-width:900px){.alarm-btn{max-width:420px;min-height:58px;font-size:1.08rem;margin-top:28px}}
+  .alarm{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:0;border-radius:12px;background:#fff;color:var(--ink)}
+  .alarm::backdrop{background:rgba(11,10,15,.6)}
+  .alarm form{padding:24px 20px 20px}
+  .alarm h2{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
+  .alarm .a-sub{margin:6px 0 18px;color:#5d5b55;font-size:.9rem;line-height:1.55;word-break:keep-all}
+  .alarm .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:transparent;font-size:1.5rem;line-height:1;color:#5d5b55;cursor:pointer}
+  .alarm label.f{display:block;margin:12px 0 0;font-weight:700;font-size:.9rem}
+  .alarm input[type=text],.alarm input[type=tel]{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--rule);border-radius:6px;font:inherit;font-size:1rem}
+  .alarm input:focus{outline:none;border-color:var(--g)}
+  .alarm .hp{position:absolute;left:-9999px;width:1px;height:1px}
+  .alarm .consent{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}
+  .alarm .check{display:flex;gap:8px;align-items:center;font-size:.92rem;font-weight:700;cursor:pointer}
+  .alarm .check input{width:20px;height:20px;accent-color:var(--g);flex:0 0 auto}
+  .alarm details{margin:6px 0 0 28px;color:#5d5b55;font-size:.82rem;line-height:1.5}
+  .alarm summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .alarm table{width:100%;margin:6px 0;border-collapse:collapse}.alarm th,.alarm td{padding:5px 0;border-top:1px solid var(--rule);text-align:left;vertical-align:top}.alarm th{width:72px;font-weight:700;color:var(--ink)}
+  .alarm .err{min-height:1.3em;margin:12px 0 0;color:#c4314b;font-size:.88rem;font-weight:700}
+  .alarm .send{display:flex;justify-content:center;align-items:center;width:100%;margin-top:6px;min-height:52px;border:0;border-radius:6px;background:var(--ink);color:var(--neon);font-weight:800;font-size:1rem;cursor:pointer}
+  .alarm .send:disabled{opacity:.6;cursor:default}
+  .alarm .done{padding:36px 20px 24px;text-align:center}.alarm .done[hidden]{display:none}
+  .alarm .done b{display:block;font-size:1.2rem;font-weight:800}.alarm .done p{margin:8px 0 20px;color:#5d5b55;font-size:.92rem;line-height:1.55;word-break:keep-all}
   </style>
 </head>
 <body>
@@ -243,6 +269,7 @@
         <div><dt>첫 개강</dt><dd><span class="yr">2027년</span>1/4<small>(월)</small></dd></div>
       </dl>
     </div>
+    <button type="button" class="alarm-btn" id="alarm-open" data-track="alarm_open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>12/23(수) 신청 시작 알림 받기</button>
   </section>
 
   <div class="section-head"><h2>이렇게 신청해요</h2><span class="num">01</span></div>
@@ -387,6 +414,47 @@
     <div class="footer-links"><a data-track="privacy_policy" data-status="ready" href="https://modulabs.co.kr/policy/privacy-policy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a><a data-track="terms_of_use" data-status="ready" href="https://modulabs.co.kr/policy/terms-of-use" target="_blank" rel="noopener noreferrer">이용약관</a></div>
     <p class="copyright">© 2026 MODULABS. All rights reserved.</p>
   </footer>
+  <dialog class="alarm" id="alarm" aria-labelledby="alarm-title">
+    <button type="button" class="x" id="alarm-x" aria-label="닫기">×</button>
+    <form id="alarm-form" novalidate>
+      <h2 id="alarm-title">12/23(수) 신청 시작 알림 받기</h2>
+      <p class="a-sub">2027 신규 K-디지털 기초역량훈련 과정 수강 신청이 열리면 알려 드릴게요.</p>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="f" for="a-name">이름</label>
+      <input type="text" id="a-name" autocomplete="name" maxlength="30" placeholder="홍길동">
+      <label class="f" for="a-phone">휴대폰 번호</label>
+      <input type="tel" id="a-phone" autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000">
+      <div class="consent">
+        <label class="check"><input type="checkbox" id="a-privacy"><span>[필수] 개인정보 수집·이용 동의</span></label>
+        <details><summary>내용 보기</summary>
+          <table>
+            <tr><th>수집 항목</th><td>이름, 휴대폰 번호</td></tr>
+            <tr><th>이용 목적</th><td>2027 신규 K-디지털 기초역량훈련 과정 수강 신청 시작 알림</td></tr>
+            <tr><th>보유 기간</th><td>알림을 보낸 뒤 6개월 (이후 지체 없이 파기)</td></tr>
+          </table>
+          동의하지 않을 수 있지만, 그러면 알림을 보내 드리기 어려워요.
+        </details>
+      </div>
+      <div class="consent">
+        <label class="check"><input type="checkbox" id="a-marketing"><span>[선택] 교육 과정·할인 소식 수신 동의</span></label>
+        <details><summary>내용 보기</summary>
+          <table>
+            <tr><th>수집 항목</th><td>이름, 휴대폰 번호</td></tr>
+            <tr><th>이용 목적</th><td>모두의연구소 교육 과정, 할인·이벤트 안내</td></tr>
+            <tr><th>보유 기간</th><td>동의 철회 시까지</td></tr>
+          </table>
+          동의하지 않아도 알림 신청은 할 수 있어요.
+        </details>
+      </div>
+      <p class="err" id="a-err" role="alert"></p>
+      <button type="submit" class="send" id="a-send">알림 신청하기</button>
+    </form>
+    <div class="done" id="alarm-done" hidden>
+      <b>알림 신청이 끝났어요</b>
+      <p>12/23(수) 수강 신청이 열리면 알려 드릴게요.</p>
+      <button type="button" class="send" id="alarm-close">확인</button>
+    </div>
+  </dialog>
 </main>
 <script>
   const measurementId = document.querySelector('meta[name="ga4-measurement-id"]').content.trim();
@@ -459,6 +527,83 @@
     document.getElementById('pick-hint').hidden = true;
     if (window.gtag) gtag('event', 'kdcopen_filter_' + b.dataset.f, {page_section: 'kdcopen'});
   }));
+  // ===== 12/23(수) 신청 시작 알림 받기: 신청 내용은 부스 설문 응답 시트(설문과 같은 Apps Script)의 «국비오픈알림» 탭에 쌓임 =====
+  const ALARM_API = 'https://script.google.com/macros/s/AKfycbzm3IDzNxWOREmxRNdUvPS4Q0m17F9NVUa8E-LnZEF8vv_9Si2Ob6BRfTCMfY_wLJ30Iw/exec';
+  const alarm = document.getElementById('alarm');
+  if (now >= OPEN) {   // 신청이 열리면 알림 버튼과 창을 없앰
+    document.getElementById('alarm-open').remove(); alarm.remove();
+  } else {
+    const $a = (id) => document.getElementById(id);
+    const phoneEl = $a('a-phone');
+    phoneEl.addEventListener('input', () => {
+      const d = phoneEl.value.replace(/\D/g, '').slice(0, 11);
+      phoneEl.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+    });
+    $a('alarm-open').addEventListener('click', () => { alarm.showModal(); $a('a-name').focus(); });
+    const closeAlarm = () => alarm.close();
+    $a('alarm-x').addEventListener('click', closeAlarm);
+    $a('alarm-close').addEventListener('click', closeAlarm);
+    alarm.addEventListener('click', (e) => { if (e.target === alarm) closeAlarm(); });
+    // 신청 완료 폭죽 (움직임 줄이기 설정을 켠 사람에게는 안 보여 줌)
+    function confetti() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cv = document.createElement('canvas');
+      cv.setAttribute('aria-hidden', 'true');
+      cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647';
+      alarm.appendChild(cv);   // 창(dialog) 위에 보이도록 창 안에 붙임
+      const dpr = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+      const colors = ['#8af188', '#237534', '#ef5264', '#ffd23f', '#4da3ff', '#ffffff'];
+      const parts = [];
+      const burst = (x, y, n) => { for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 7;
+        parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4,
+          r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: colors[i % colors.length], life: 0 });
+      } };
+      burst(W * .5, H * .42, 90);
+      setTimeout(() => burst(W * .2, H * .35, 60), 250);
+      setTimeout(() => burst(W * .8, H * .35, 60), 450);
+      const t0 = performance.now();
+      (function frame(t) {
+        ctx.clearRect(0, 0, W, H);
+        parts.forEach((p) => {
+          p.vx *= .985; p.vy = p.vy * .985 + .22; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, 1 - p.life / 170);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.life / 6))); ctx.restore();
+        });
+        if (t - t0 < 3200) requestAnimationFrame(frame); else cv.remove();
+      })(t0);
+    }
+    $a('alarm-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $a('a-err'); err.textContent = '';
+      const name = $a('a-name').value.trim(), phone = phoneEl.value.replace(/\D/g, '');
+      if (!name) { err.textContent = '이름을 적어 주세요.'; $a('a-name').focus(); return; }
+      if (!/^01[016789]\d{7,8}$/.test(phone)) { err.textContent = '휴대폰 번호를 다시 확인해 주세요.'; phoneEl.focus(); return; }
+      if (!$a('a-privacy').checked) { err.textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
+      if (e.target.website.value) return;   // 스팸 막기
+      const q = new URLSearchParams(location.search);
+      const data = {
+        action: 'kdc_alarm', website: '', name, phone: phoneEl.value,
+        privacy: '동의', marketing: $a('a-marketing').checked ? '동의' : '미동의',
+        utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '',
+        utm_campaign: q.get('utm_campaign') || '', utm_content: q.get('utm_content') || '',
+      };
+      const btn = $a('a-send'); btn.disabled = true; btn.textContent = '보내는 중…';
+      try {
+        let ok = true;
+        if (pv) ok = true;   // 미리 보기 주소에서는 저장하지 않음
+        else { const r = await (await fetch(ALARM_API, { method: 'POST', body: JSON.stringify(data) })).json(); ok = r && r.ok; }
+        if (!ok) throw new Error('fail');
+        e.target.hidden = true; $a('alarm-done').hidden = false; $a('alarm-close').focus();
+        confetti();
+        if (window.gtag) gtag('event', 'kdcopen_alarm_submit', {page_section: 'kdcopen', marketing_opt_in: data.marketing === '동의' ? 'Y' : 'N'});
+      } catch (_) {
+        err.textContent = '잠시 문제가 생겼어요. 다시 눌러 주세요.';
+      } finally { btn.disabled = false; btn.textContent = '알림 신청하기'; }
+    });
+  }
 </script>
 </body>
 </html>
