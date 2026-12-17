@@ -27,7 +27,8 @@
     *{box-sizing:border-box}body{margin:0;min-width:320px}button,input,textarea{font:inherit;color:inherit}
     main{max-width:540px;margin:0 auto;padding:0 20px 60px;min-height:100vh;display:flex;flex-direction:column}
     .topline{height:8px;background:var(--ink);margin:0 -20px 20px}
-    .brand{display:flex;justify-content:space-between;align-items:center}.logo{width:112px;display:block}
+    .brand{display:flex;justify-content:space-between;align-items:center}.logo{width:112px;display:block;transition:width .2s}
+    main.inq .logo{width:80px}
     .bar{display:flex;align-items:center;gap:10px;margin:24px 0 6px;min-height:34px}.bar[hidden]{display:none}
     .prev{border:0;background:none;padding:6px 8px 6px 0;font-weight:700;color:var(--mute);cursor:pointer;font-size:.9rem}
     .track{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}.track i{display:block;height:100%;background:var(--pri);border-radius:6px;transition:width .35s}
@@ -41,6 +42,7 @@
     .gift:after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:repeating-linear-gradient(90deg,rgba(138,241,136,.85) 0 3px,rgba(138,241,136,0) 3px 8px);-webkit-mask:linear-gradient(to bottom,transparent,#000);mask:linear-gradient(to bottom,transparent,#000)}
     .gift small{display:block;font-weight:700;font-size:.78rem;letter-spacing:.06em;margin-bottom:8px;color:var(--neon)}
     .gift strong{display:block;word-break:keep-all;font-size:1.25rem;letter-spacing:-.035em;line-height:1.4;font-weight:800}
+    .gift .gl{display:block;white-space:nowrap;font-size:clamp(.85rem,4.6vw,1.25rem)}
     .gift-sub{word-break:keep-all;position:relative;z-index:1;margin:8px 0 0;font-size:.88rem;color:#cfcdd6}
     .steps3{list-style:none;margin:6px 0 4px;padding:0;border-top:2px solid var(--ink)}
     .steps3 li{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:9px 2px;word-break:keep-all;border-bottom:1px solid var(--line);font-weight:700;font-size:.98rem}
@@ -269,6 +271,7 @@ function path() {
 function clearFrom(ids) { ids.forEach(k => { delete A[k]; delete O[k]; }); }
 
 function progress() {
+  document.querySelector('main').classList.toggle('inq', cur !== 'intro' && cur !== 'done');
   $('#bar').hidden = cur === 'intro' || cur === 'done';
   if (cur === 'intro' || cur === 'done') return;
   const p = path(), i = p.indexOf(cur);
@@ -327,7 +330,7 @@ function renderIntro() {
   $('#view').innerHTML = `<section class="screen">
     <p class="eyebrow">모두의연구소 온라인 강의 수강생 설문</p>
     <h1>2분 설문하고<br>손난로 추첨에 참여하세요</h1>
-    <div class="gift"><small>설문 참여 선물</small><strong>추첨으로 40분께<br>약 17,000원 상당의 충전식 손난로를 드려요</strong><p class="gift-sub">12월 23일(수) 낮 12시 마감</p></div>
+    <div class="gift"><small>설문 참여 선물</small><strong>추첨으로 40분께<span class="gl">약 17,000원 상당의 충전식 손난로 증정</span></strong><p class="gift-sub">12월 23일(수) 낮 12시 마감</p></div>
     <ol class="steps3">
       <li><b>1</b>간단한 질문에 답하기</li>
       <li><b>2</b>당첨 문자 받을 번호 남기기</li>
@@ -542,7 +545,7 @@ function renderDone() {
   $('#view').innerHTML = `<section class="screen done">
     <h1>응답해 주셔서<br>감사해요</h1>
     <p class="lead">남겨 주신 의견은 다음 온라인 강의를 만드는 데 꼼꼼히 참고할게요.</p>
-    <div class="gift"><small>경품 추첨 안내</small><strong>추첨으로 40분께<br>약 17,000원 상당의 충전식 손난로를 드려요</strong><p class="gift-sub">12월 23일(수) 오후 3시, 당첨되신 분께만 남겨 주신 번호로 문자를 드려요.</p></div>
+    <div class="gift"><small>경품 추첨 안내</small><strong>추첨으로 40분께<span class="gl">약 17,000원 상당의 충전식 손난로 증정</span></strong><p class="gift-sub">12월 23일(수) 오후 3시, 당첨되신 분께만 남겨 주신 번호로 문자를 드려요.</p></div>
     ${NOTES}
     ${KAKAO_BTN}
 
