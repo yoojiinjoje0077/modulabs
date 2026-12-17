@@ -177,7 +177,7 @@ const utm = {}; ['utm_source','utm_medium','utm_campaign','utm_content'].forEach
    other: 「기타」 아래에 입력칸이 늘 있음(적으면 「기타」가 선택됨) · none: 고르면 나머지가 회색이 되는 보기 */
 const OTHER = '기타';
 const TOPIC_NONE = '원하는 주제의 강의 없음';
-const KDC_ONLY = '내일배움카드 과정만 희망';
+const KDC_ONLY = '국비지원 과정만 희망';
 const Q = {
   q1: { type: 'single', eyebrow: 'Q. 지금 상황', title: '현재 어떤 상황이신가요?', other: true, opts: [
     '직장인', '취업 준비생', '학생', '프리랜서·자영업·창업', '퇴직·휴직 등 쉬는 중', OTHER ] },
@@ -206,7 +206,7 @@ const Q = {
     '지난 강의로 목적 달성', '지난 강의가 기대 이하', '지난 강의를 끝까지 못 들음', OTHER ] },
   q8_1: { type: 'text', eyebrow: 'Q. 있으면 좋을 온라인 강의', title: '어떤 주제의 온라인 강의가 있으면 좋을까요?', lead: '적고 싶은 게 없으면 그냥 넘어가도 돼요.',
     placeholder: '자유롭게 적어 주세요' },
-  q9: { type: 'single', eyebrow: 'Q. 낼 수 있는 수강료', title: '국비지원 없이 수강료를 전액 내야 한다면, 가장 최근에 들은 온라인 강의와 비슷한 과정에 얼마까지 낼 수 있을까요?', opts: [
+  q9: { type: 'single', eyebrow: 'Q. 낼 수 있는 수강료', title: '국비지원 없이 전액 낸다면, 최근 들은 강의와 비슷한 과정에 얼마까지 낼 수 있나요?', opts: [
     '3만 원 미만', '3만~5만 원 미만', '5만~10만 원 미만', '10만~15만 원 미만', '15만~20만 원 미만', '20만 원 이상',
     KDC_ONLY, '더 들을 계획 없음' ] },
 };
@@ -534,7 +534,7 @@ const PROMO_PRE = [
 ];
 const won = n => n.toLocaleString('ko-KR') + '원';
 const promoUrl = c => c.url + (c.url.includes('?') ? '&' : '?') + PROMO_UTM + c.id;
-const priceRow = c => `<p class="pc-price"><span class="pc-off">90% 지원</span><b>${won(c.pay)}</b><s>${won(c.price)}</s></p>
+const priceRow = c => `<p class="pc-price"><span class="pc-off">국비 90% 지원</span><b>${won(c.pay)}</b><s>${won(c.price)}</s></p>
   <p class="pc-sub">내일배움카드 국비지원 시 자부담 금액</p>`;
 
 function renderDone() {
