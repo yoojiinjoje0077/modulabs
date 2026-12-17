@@ -78,10 +78,10 @@
     .toast{font-size:.84rem;color:#c8283c;font-weight:700;margin:10px 2px 0;min-height:1.2em}
 
     textarea{width:100%;border:1.5px solid var(--line2);border-radius:10px;padding:12px 14px;background:#fff;line-height:1.5;resize:vertical;margin-top:6px;font-size:16px}
-    textarea:focus,.other-wrap input:focus,input[type=tel]:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(35,117,52,.18)}
+    textarea:focus,.other-wrap input:focus,.field input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(35,117,52,.18)}
     .optional{color:var(--mute);font-weight:500;font-size:.85em;margin-left:4px}
     .field{margin-bottom:12px}.label{display:block;font-weight:700;font-size:.93rem;margin-bottom:8px}.req{color:var(--pri);margin-left:3px}
-    input[type=tel]{width:100%;border:1.5px solid var(--line2);border-radius:10px;padding:13px 14px;background:#fff;font-size:1rem}
+    .field input{width:100%;border:1.5px solid var(--line2);border-radius:10px;padding:13px 14px;background:#fff;font-size:1rem}
     .hint{color:var(--sub);font-size:.82rem;line-height:1.5;margin:7px 2px 0;word-break:keep-all}
     .consent{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:6px}
     .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600;font-size:.9rem;line-height:1.45}
@@ -322,7 +322,7 @@ function renderIntro() {
     <div class="gift"><small>설문 참여 선물</small><strong>추첨으로 40분께 16,900원 상당의<br>충전식 손난로를 드려요</strong><p class="gift-sub">12월 23일(수) 낮 12시 마감</p></div>
     <ol class="steps3">
       <li><b>1</b>질문에 답하기<span>수강 경험과 앞으로 듣고 싶은 온라인 강의를 여쭤봐요</span></li>
-      <li><b>2</b>휴대폰 번호 남기기<span>당첨 문자를 받을 휴대폰 번호를 적어 주세요</span></li>
+      <li><b>2</b>이름·휴대폰 번호 남기기<span>당첨 문자를 받을 번호를 적어 주세요</span></li>
       <li><b>3</b>추첨 결과 받기<span>12월 23일(수) 오후 3시, 당첨되신 분께만 문자로 알려 드려요</span></li>
     </ol>
     <button class="btn" id="startBtn" type="button">시작하기</button>
@@ -435,33 +435,38 @@ function renderText(q) {
 
 function renderContact() {
   $('#view').innerHTML = `<section class="screen">
-    <p class="eyebrow">거의 다 됐어요</p><h2>휴대폰 번호를 남겨 주세요</h2>
+    <p class="eyebrow">거의 다 됐어요</p><h2>이름과 휴대폰 번호를 남겨 주세요</h2>
     <form id="cform" novalidate>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field"><label class="label" for="name">이름<span class="req">*</span></label>
+        <input type="text" id="name" autocomplete="name" maxlength="20" placeholder="홍길동" value="${esc(A.name || '')}"></div>
       <div class="field"><label class="label" for="phone">휴대폰 번호<span class="req">*</span></label>
-        <input type="tel" id="phone" autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000" value="${esc(A.phone || '')}">
+        <input type="tel" id="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" value="${esc(A.phone || '')}">
         <p class="hint">당첨되시면 이 번호로 문자를 드려요.</p></div>
-      <div class="consent"><label class="check"><input type="checkbox" id="privacy"${A.privacy ? ' checked' : ''}><span>[필수] 개인정보 수집·이용 동의<em>설문 분석, 경품 추첨 및 당첨자 경품 발송을 위한 개인정보(휴대폰 번호) 수집·이용에 동의합니다.</em></span></label>
+      <div class="consent"><label class="check"><input type="checkbox" id="privacy"${A.privacy ? ' checked' : ''}><span>[필수] 개인정보 수집·이용 동의<em>설문 분석, 경품 추첨 및 당첨자 경품 발송을 위한 개인정보(이름, 휴대폰 번호) 수집·이용에 동의합니다.</em></span></label>
         <details><summary>내용 보기</summary><table>
-          <tr><th>수집 항목</th><td>휴대폰 번호, 설문 응답</td></tr>
+          <tr><th>수집 항목</th><td>이름, 휴대폰 번호, 설문 응답</td></tr>
           <tr><th>이용 목적</th><td>설문 분석, 경품 추첨 및 당첨자 경품 발송</td></tr>
           <tr><th>보유 기간</th><td>수집일로부터 1년 (이후 지체 없이 파기)</td></tr></table>
           동의를 거부할 수 있으며, 거부 시 설문 응답을 제출할 수 없어요.</details></div>
       <div class="consent"><label class="check"><input type="checkbox" id="marketing"${A.marketing ? ' checked' : ''}><span>[선택] 온라인 강의·이벤트 소식 수신 동의<em>모두의연구소의 온라인 강의·이벤트 소식 수신에 동의합니다. 동의하지 않아도 설문 참여와 경품 추첨에는 영향이 없어요.</em></span></label>
         <details><summary>내용 보기</summary><table>
-          <tr><th>수집 항목</th><td>휴대폰 번호</td></tr><tr><th>이용 목적</th><td>온라인 강의, 할인·이벤트 안내 (문자)</td></tr><tr><th>보유 기간</th><td>동의 철회 시까지</td></tr></table></details></div>
+          <tr><th>수집 항목</th><td>이름, 휴대폰 번호</td></tr><tr><th>이용 목적</th><td>온라인 강의, 할인·이벤트 안내 (문자)</td></tr><tr><th>보유 기간</th><td>동의 철회 시까지</td></tr></table></details></div>
       <p class="error" id="err" role="alert"></p>
       <button class="btn" id="submitBtn" type="submit">제출하기</button>
     </form></section>`;
-  const phone = $('#phone');
-  phone.addEventListener('input', () => {
-    const d = phone.value.replace(/\D/g, '').slice(0, 11);
-    phone.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
-    A.phone = phone.value;
-  });
+  // 입력하는 동안에는 손대지 않음(하이픈 자동 삽입은 휴대폰에서 지우기·고치기를 막음). 칸을 벗어날 때만 보기 좋게 정리
+  const phone = $('#phone'), nm = $('#name');
+  phone.addEventListener('input', () => { A.phone = phone.value; });
+  phone.addEventListener('blur', () => { const d = phoneDigits(phone.value); if (/^01\d{8,9}$/.test(d)) phone.value = A.phone = fmtPhone(d); });
+  nm.addEventListener('input', () => { A.name = nm.value; });
   ['privacy', 'marketing'].forEach(k => $('#' + k).addEventListener('change', e => A[k] = e.target.checked));   // 「이전」으로 갔다 와도 체크 유지
   $('#cform').addEventListener('submit', submit);
 }
+
+// 숫자만 남기고, 휴대폰 자동완성이 넣는 국가번호(+82 10…)는 010… 으로 바꿈
+const phoneDigits = v => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('82')) d = '0' + d.slice(2); return d; };
+const fmtPhone = d => d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
 
 function answerText(id) {   // 저장용: 「기타」는 「기타: 적은 내용」으로, 여러 개는 « | »로 이음
   const v = A[id];
@@ -472,8 +477,8 @@ function answerText(id) {   // 저장용: 「기타」는 「기타: 적은 내�
 
 async function submit(e) {
   e.preventDefault();
-  const phone = $('#phone').value.trim();
-  const err = !/^01\d{8,9}$/.test(phone.replace(/\D/g, '')) ? '휴대폰 번호를 다시 확인해 주세요. (예: 010-1234-5678)' : !$('#privacy').checked ? '개인정보 수집·이용에 동의해 주세요.' : '';
+  const phone = phoneDigits($('#phone').value), name = $('#name').value.trim();
+  const err = !name ? '이름을 적어 주세요.' : !/^01\d{8,9}$/.test(phone) ? '휴대폰 번호를 다시 확인해 주세요. (예: 010-1234-5678)' : !$('#privacy').checked ? '개인정보 수집·이용에 동의해 주세요.' : '';
   $('#err').textContent = err; if (err) return;
   if (isClosed()) { render(); return; }   // 답하는 도중에 마감 시각이 지난 경우
   const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = '제출하는 중…';
@@ -483,7 +488,7 @@ async function submit(e) {
     q1: answerText('q1'), q2: answerText('q2'), q3: answerText('q3'), q4: answerText('q4'), q5: answerText('q5'),
     q6: onPath.has('q6') ? answerText('q6') : '', q7: onPath.has('q7') ? answerText('q7') : '', q7_1: onPath.has('q7_1') ? answerText('q7_1') : '',
     q8: onPath.has('q8') ? answerText('q8') : '', q8_1: onPath.has('q8_1') ? answerText('q8_1') : '', q9: answerText('q9'),
-    phone: phone.replace(/\D/g, ''), privacy: true, marketing: $('#marketing').checked,
+    name, phone, privacy: true, marketing: $('#marketing').checked,
     durationSec: Math.round((Date.now() - startedAt) / 1000), website: document.querySelector('input[name=website]').value,
   }, utm);
   let res;
