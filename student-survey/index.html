@@ -95,7 +95,7 @@
     .btn:disabled{background:#c3c1b8;cursor:wait}.btn:focus-visible{outline:3px solid var(--pri);outline-offset:3px}
     .btn[hidden]{display:none}
     .error{color:#c8283c;font-size:.86rem;font-weight:700;margin:10px 0 0;min-height:1.2em}
-    .done{text-align:left}.done h1{margin-top:26px}.done .gift{margin-top:24px}
+    .done{text-align:left}.done h1{margin-top:26px}.done h1.one{white-space:nowrap;font-size:clamp(1.5rem,7vw,2.5rem)}.done .gift{margin-top:24px}
     /* 완료 화면 과정 홍보 */
     .promo{margin-top:34px;padding-top:6px;border-top:2px solid var(--ink)}
     .promo h2{margin-bottom:14px}.promo .pre-title{margin-top:34px}.promo .lead{margin-top:-4px}
@@ -543,7 +543,7 @@ const priceRow = c => `<p class="pc-price"><span class="pc-off">국비 90% 지�
 function renderDone() {
   const m = PROMO_MAIN;
   $('#view').innerHTML = `<section class="screen done">
-    <h1>응답해 주셔서<br>감사해요</h1>
+    <h1 class="one">응답해 주셔서 감사해요</h1>
     <p class="lead">남겨 주신 의견은 다음 온라인 강의를 만드는 데 꼼꼼히 참고할게요.</p>
     <div class="gift"><small>경품 추첨 안내</small><strong>추첨으로 40분께<span class="gl">약 17,000원 상당의 충전식 손난로 증정</span></strong><p class="gift-sub">12월 23일(수) 오후 3시, 당첨되신 분께만 남겨 주신 번호로 문자를 드려요.</p></div>
     ${NOTES}
