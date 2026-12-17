@@ -445,8 +445,9 @@
   document.querySelectorAll('[data-track]').forEach((a) => a.addEventListener('click', () => {
     if (window.gtag) gtag('event', 'kdcopen_click_' + a.dataset.track, {item_id: a.dataset.track, page_section: 'kdcopen', link_url: a.href || ''});
   }));
-  // 모바일: 처음엔 과정을 숨기고 분야를 고르게 함 (데스크톱은 처음부터 전체)
-  if (matchMedia('(max-width: 899px)').matches) {
+  // 휴대폰: 처음엔 과정을 숨기고 분야를 고르게 함 (데스크톱은 처음부터 전체)
+  // 휴대폰(손가락으로 누르는 기기 + 좁은 화면)일 때만 숨김. 데스크톱은 창이 좁아도 처음부터 전체
+  if (matchMedia('(pointer: coarse)').matches && matchMedia('(max-width: 899px)').matches) {
     document.querySelectorAll('.chip').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
     document.querySelectorAll('.course').forEach((c) => { c.hidden = true; });
     document.getElementById('pick-hint').hidden = false;
