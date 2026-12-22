@@ -69,13 +69,14 @@ form,.out,details{background:#fff;border-radius:18px;box-shadow:0 6px 28px #042e
 dl{grid-template-columns:76px 1fr}
 .f{grid-template-columns:104px 1fr}.sum{font-size:38px}.rates{grid-template-columns:1fr 1fr}summary small{display:block;margin:0}td:nth-child(2){padding:10px 8px;font-size:15px}
 nav button{font-size:17px!important}}
+.notice{margin:12px 0 0;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:15px;line-height:1.65}
 </style>
 </head>
 <body class="guide">
 <div class="sample">모두의연구소가 만든 제안용 예시 화면입니다. 실제 대학의 안내가 아니며, 서류, 기한, 부서는 모두 가상입니다.</div>
 <svg class="wave" viewBox="0 0 520 210" aria-hidden="true"><path d="M110 0C190 20 220 100 320 96S450 120 520 210V0Z" fill="#00b6ad" opacity=".28"/><path d="M250 0C310 14 340 66 410 60S490 80 520 118V0Z" fill="#0066b3" opacity=".3"/></svg><svg class="wave2" viewBox="0 0 560 170" aria-hidden="true"><path d="M0 10C110 20 130 90 250 84S470 110 560 170H0Z" fill="#00b6ad" opacity=".22"/><path d="M0 90C90 86 120 130 200 128S290 150 310 170H0Z" fill="#0066b3" opacity=".25"/></svg><div class="bar"><div class="wrap"><span class="logotext">○○대학교</span></div></div>
 <div class="wrap app"><div class="head"><div><div class="org">행정실 직원용</div><h1>학생 문의 답변 도우미</h1><p class="guide-sub">문의 내용을 고르면 학생에게 보낼 답장이 만들어집니다.</p></div></div><nav id="nav" aria-label="문의 종류"></nav><section id="out"></section></div>
-<footer><div class="wrap">예시 화면 · 실제로 쓸 때는 학교 규정에 맞게 내용을 바꿔 주세요.</div></footer>
+<footer><div class="wrap">예시 화면 · 실제로 쓸 때는 학교 규정에 맞게 내용을 바꿔 주세요.<p class="notice">이 페이지는 모두의연구소가 교육 제안을 위해 만든 예시이며, 실제 대학이 운영하는 페이지가 아닙니다. 제안 내용을 확인하신 뒤 한 달 후 삭제될 예정입니다.</p></div></footer>
 <script>
 // 서류가 바뀌면 이 목록의 글자만 고치면 됩니다. docs 한 줄 = [서류 이름, 참고 사항]
 const D={

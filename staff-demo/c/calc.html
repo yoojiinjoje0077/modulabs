@@ -69,6 +69,7 @@ form,.out,details{background:#fff;border-radius:18px;box-shadow:0 6px 28px #042e
 dl{grid-template-columns:76px 1fr}
 .f{grid-template-columns:104px 1fr}.sum{font-size:38px}.rates{grid-template-columns:1fr 1fr}summary small{display:block;margin:0}td:nth-child(2){padding:10px 8px;font-size:15px}
 nav button{font-size:17px!important}}
+.notice{margin:12px 0 0;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:15px;line-height:1.65}
 </style>
 </head>
 <body class="calc">
@@ -89,7 +90,7 @@ nav button{font-size:17px!important}}
   <div class="f"><label for="fmove">교통비</label><div class="in"><input id="fmove" type="number" min="0" step="100" value="30000"><span>원</span></div></div>
  </div>
 </form><div class="out"><h2 id="name"></h2><div class="sum" id="sum" aria-live="polite"></div><p class="err" id="err" role="alert" hidden></p><table><tbody id="rows"></tbody></table></div><details open><summary>기준 금액 <small>우리 학교 규정에 맞게 바꾸면 바로 다시 계산합니다.</small></summary><div class="rates" id="rates"></div></details></div>
-<footer><div class="wrap">예시 화면 · 강사료는 세금을 떼기 전 금액입니다. 지급 전에 학교 규정을 확인해 주세요.</div></footer>
+<footer><div class="wrap">예시 화면 · 강사료는 세금을 떼기 전 금액입니다. 지급 전에 학교 규정을 확인해 주세요.<p class="notice">이 페이지는 모두의연구소가 교육 제안을 위해 만든 예시이며, 실제 대학이 운영하는 페이지가 아닙니다. 제안 내용을 확인하신 뒤 한 달 후 삭제될 예정입니다.</p></div></footer>
 <script>
 // 처음에 보이는 기준 금액(가상). 학교 규정에 맞게 숫자만 바꾸면 됩니다.
 const R={trip:{day:['하루 활동비',20000],meal:['하루 식비',30000],seoul:['1박 숙박비 · 서울',90000],metro:['1박 숙박비 · 광역시',80000],etc:['1박 숙박비 · 그 밖',60000]},
