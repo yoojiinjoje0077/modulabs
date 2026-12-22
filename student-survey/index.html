@@ -47,6 +47,7 @@
     .steps3{list-style:none;margin:6px 0 4px;padding:0;border-top:2px solid var(--ink)}
     .steps3 li{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:9px 2px;word-break:keep-all;border-bottom:1px solid var(--line);font-weight:700;font-size:.98rem}
     .steps3 b{flex:0 0 18px;color:var(--pri);font-size:1.15rem;font-weight:800}
+    .honest{margin:12px 2px 0;color:var(--sub);font-size:.88rem;line-height:1.6;word-break:keep-all}
     .steps3 span{flex-basis:100%;margin-left:30px;margin-top:-2px;color:var(--mute);font-weight:400;font-size:.86rem}
 
     /* 보기 */
@@ -335,6 +336,7 @@ function renderIntro() {
       <li><b>2</b>당첨 문자 받을 번호 남기기</li>
       <li><b>3</b>12월 23일(수) 오후 3시 당첨 문자 발송</li>
     </ol>
+    <p class="honest">경품은 답변 내용과 상관없이 추첨해요. 좋았던 점도 아쉬웠던 점도 솔직하게 들려주세요. 주신 소중한 의견으로 더 좋은 강의를 만들게요.</p>
     <button class="btn" id="startBtn" type="button">시작하기</button>
     ${NOTES}</section>`;
   $('#startBtn').onclick = () => { track('stsurvey_start'); go('q1'); };
