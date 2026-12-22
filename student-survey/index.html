@@ -185,9 +185,8 @@ const Q = {
     '직장인', '취업 준비생', '학생', '프리랜서·자영업·창업', '퇴직·휴직 등 쉬는 중', OTHER ] },
   q2: { type: 'single', eyebrow: 'Q. 처음 들은 목적', title: '모두의연구소 온라인 강의를 처음 들을 때 가장 큰 목적은 무엇이었나요?', other: true, opts: [
     '취업·이직 준비', '지금 하는 업무에 활용', '부업·창업 준비', '자기계발', '일상생활에 활용', OTHER ] },
-  q3: { type: 'single', eyebrow: 'Q. 처음 알게 된 곳', title: '모두의연구소를 처음 알게 된 곳은 어디인가요?', other: true, opts: [
-    '고용24(HRD-Net) 과정 검색', '네이버·구글 검색', 'ChatGPT 등 AI 답변', '인스타그램', '유튜브',
-    '블로그·카페·커뮤니티', '취업·교육 정보 사이트', '지인 추천', '뉴스레터·이메일', '오프라인 행사·세미나', OTHER ] },
+  q3: { type: 'text', required: true, eyebrow: 'Q. 처음 알게 된 곳', title: '모두의연구소를 처음 알게 된 곳은 어디인가요?', lead: '기억나는 대로 자유롭게 적어 주세요.',
+    placeholder: '예) 고용24에서 검색, 인스타그램 광고, 지인 추천' },
   q4: { type: 'multi', max: 2, eyebrow: 'Q. 만족스러웠던 점', title: '가장 최근에 들은 온라인 강의에서 만족스러웠던 점을 골라 주세요.', lead: '최대 2개까지 고를 수 있어요.', other: true,
     none: '특별히 없음', opts: [
     '강의 내용·커리큘럼', '강사의 설명', '실습·프로젝트', '바로 써먹을 수 있는 내용', '수강료·국비지원 혜택', '질문·피드백 지원',
@@ -434,13 +433,15 @@ function renderChoice(q) {
 function renderText(q) {
   const id = cur;
   $('#view').innerHTML = `<section class="screen">
-    <p class="eyebrow">${esc(q.eyebrow)}<span class="optional">(선택)</span></p><h2>${esc(q.title)}</h2>${q.lead ? `<p class="lead">${esc(q.lead)}</p>` : ''}
-    <textarea id="ta" rows="4" maxlength="500" placeholder="${esc(q.placeholder || '')}">${esc(A[id] || '')}</textarea>
+    <p class="eyebrow">${esc(q.eyebrow)}${q.required ? '' : '<span class="optional">(선택)</span>'}</p><h2>${esc(q.title)}</h2>${q.lead ? `<p class="lead">${esc(q.lead)}</p>` : ''}
+    <textarea id="ta" rows="4" maxlength="500" placeholder="${esc(q.placeholder || '')}">${esc(A[id] || '')}</textarea>${q.required ? '<p class="toast" id="msg" role="alert"></p>' : ''}
     <button class="btn" id="nextBtn" type="button"></button></section>`;
   const ta = $('#ta'), btn = $('#nextBtn');
-  const label = () => btn.textContent = ta.value.trim() ? '다음' : '건너뛰기';
+  const label = () => btn.textContent = ta.value.trim() || q.required ? '다음' : '건너뛰기';
   ta.addEventListener('input', () => { A[id] = ta.value; label(); });
-  btn.onclick = () => { A[id] = ta.value.trim(); track('stsurvey_answer', { step: id, answer: A[id] ? '작성' : '건너뜀' }); next(); };
+  btn.onclick = () => {
+    if (q.required && !ta.value.trim()) { const m = $('#msg'); m.textContent = '내용을 적어 주세요.'; m.style.color = '#c8283c'; ta.focus(); return; }
+    A[id] = ta.value.trim(); track('stsurvey_answer', { step: id, answer: A[id] ? '작성' : '건너뜀' }); next(); };
   label();
 }
 
