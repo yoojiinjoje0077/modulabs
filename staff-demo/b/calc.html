@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>출장비 · 강사료 계산기 | 모두의연구소 제안용 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--page,#fff);font:17px/1.6 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #e0a63a;outline-offset:2px}
+.sample{background:#1c2230;color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.logo{display:block}.logotext{font-size:26px;font-weight:800;color:var(--dark)}
+h1{margin:0;letter-spacing:-.03em;line-height:1.3}
+nav button,.kinds button,.tabs button{border:0;background:none;font-weight:600}
+.q{font-weight:700;margin:0 0 10px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.kinds button{border:1px solid #8590a6;background:#fff;padding:8px 18px}
+.kinds button:hover{background:var(--soft)}
+.kinds button[aria-pressed=true]{border-color:var(--main);background:var(--soft);color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
+h2{margin:0 0 14px;font-size:26px;letter-spacing:-.02em}
+.docs{list-style:none;margin:0 0 20px;padding:0}
+.docs li{border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}.cols>div{min-width:0}
+.docs{counter-reset:d}.docs li{counter-increment:d;display:grid;grid-template-columns:22px 1fr;column-gap:10px;padding:11px 4px}.docs li::before{content:counter(d);font-weight:800;color:var(--main);font-size:19px}
+.docs b{font-size:19px}.docs span{grid-column:2;color:var(--sub);font-size:16px}
+.guide-sub{margin:6px 0 0;font-size:17px}
+textarea{display:block;width:100%;border:1px solid #8590a6;border-radius:var(--r,6px);background:#fff;color:inherit;font:16px/1.6 Pretendard,"Malgun Gothic",sans-serif;padding:14px 16px;resize:vertical}
+.hint{margin:8px 0 14px;color:var(--sub);font-size:15px}
+dl{display:grid;grid-template-columns:96px 1fr;gap:8px 16px;margin:0 0 20px}
+dt{font-weight:700}dd{margin:0}.due{color:var(--due);font-weight:700}
+.tip{background:var(--soft);padding:13px 18px;margin:0 0 20px}.tip b{margin-right:10px}
+.copy{border:0;background:var(--main);color:#fff;font-weight:700;padding:12px 24px}.copy:hover{background:var(--dark)}
+.done{margin-left:14px;color:var(--sub)}
+.f{display:grid;grid-template-columns:140px 1fr;align-items:center;gap:16px;margin-bottom:14px}.f label{font-weight:700}
+.in{display:flex;align-items:center;gap:10px}
+input:not([type=checkbox]),select{width:100%;height:48px;border:1px solid #8590a6;border-radius:var(--r);background:#fff;padding:0 14px;font-variant-numeric:tabular-nums}
+.in span{color:var(--sub);white-space:nowrap;min-width:32px}
+.out h2{margin:0;font-size:18px}
+.sum{font-size:50px;line-height:1.25;font-weight:800;letter-spacing:-.03em;color:var(--main);font-variant-numeric:tabular-nums;margin:2px 0 14px}
+table{width:100%;border-collapse:collapse}td{border-top:1px solid var(--line);padding:10px 0;vertical-align:top}
+td:nth-child(2){color:var(--sub);padding:10px 14px}td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.err{color:var(--due);font-weight:700;margin:12px 0}
+summary{font-weight:700;cursor:pointer;font-size:18px}summary small{font-weight:400;color:var(--sub);font-size:16px;margin-left:10px}
+.rates{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 16px;margin-top:12px}.rates label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between}.rates input:not([type=checkbox]){height:42px;margin-top:4px}
+footer{padding:16px 0 24px;color:var(--sub);font-size:14px}
+[hidden]{display:none!important}
+:root{--main:#034ea2;--dark:#001c54;--soft:#f3f7fb;--ink:#121a2b;--sub:#525c6e;--line:#cdd6e2;--due:#a8231c;--r:0px;--gold:#b3a177}
+.bar{border-top:12px solid var(--main);border-bottom:1px solid var(--line)}.bar .wrap{padding-top:12px;padding-bottom:12px}.logo{height:62px;margin:0 auto}.logotext{text-align:center;display:block}
+.head{text-align:center;padding:24px 0 20px}.org{color:var(--sub)}h1{font-family:"Noto Serif KR",Batang,serif;font-weight:700;font-size:36px;color:var(--dark)}
+.head h1::after{content:"";display:block;width:64px;height:3px;background:var(--gold);margin:12px auto 0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--main)}
+nav button{padding:13px;font-size:18px;color:var(--main)}nav button+button{border-left:1px solid var(--line)}nav button:hover{background:var(--soft)}nav button[aria-pressed=true]{background:var(--main);color:#fff}
+nav button:focus-visible,.tabs button:focus-visible{outline-offset:-4px}
+section{padding:22px 0 24px}.q{display:inline-block;margin-right:20px}.kinds{display:inline-flex;vertical-align:middle;margin-bottom:18px}
+section h2{background:var(--dark);color:#fff;font-size:20px;text-align:center;padding:9px;margin:0;border-top:3px solid var(--gold)}
+.docs{border:1px solid var(--line);border-top:0;margin-bottom:18px}.docs li:last-child{border:0}.docs li{padding:11px 20px}
+dl{gap:0;grid-template-columns:116px 1fr;border-top:2px solid var(--dark)}dt,dd{padding:9px 20px;border-bottom:1px solid var(--line)}dt{background:var(--soft);text-align:center}
+.tip{border-left:0;background:#f7f4ec}.tip b{color:#6b5c30}
+.calc .app{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.calc .head{grid-column:1/-1;padding-bottom:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--main);margin-top:18px}.tabs button{padding:11px;font-size:18px;color:var(--main)}.tabs button[aria-pressed=true]{background:var(--main);color:#fff}
+form{padding-top:8px}.out{border:1px solid var(--line);border-top:3px solid var(--gold);background:var(--soft);padding:18px 26px}.sum{font-size:44px;color:var(--dark)}
+details{grid-column:1/-1;border-top:2px solid var(--dark);margin-top:12px;padding:14px 0 20px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:760px){nav{grid-template-columns:1fr 1fr}nav button+button{border-left:0}.q{display:block}dl{grid-template-columns:92px 1fr}dt,dd{padding:9px 10px}.calc .head,details{grid-column:1}.out{padding:18px 14px}}
+
+@media(max-width:760px){.wrap{padding:0 16px}h1{font-size:28px!important}.app,.calc .app{grid-template-columns:1fr!important}.cols{grid-template-columns:1fr;gap:20px}
+dl{grid-template-columns:76px 1fr}.done{display:block;margin:10px 0 0}
+.f{grid-template-columns:104px 1fr}.sum{font-size:38px}.rates{grid-template-columns:1fr 1fr}summary small{display:block;margin:0}td:nth-child(2){padding:10px 8px;font-size:15px}
+nav button{font-size:17px!important}}
+</style>
+</head>
+<body class="calc">
+<div class="sample">모두의연구소가 만든 제안용 예시 화면입니다. 실제 대학의 안내가 아니며, 기준 금액은 모두 가상입니다.</div>
+<div class="bar"><div class="wrap"><span class="logotext">○○대학교</span></div></div>
+<div class="wrap app"><div class="head"><div><div class="org">행정실 직원용</div><h1>출장비 · 강사료 계산기</h1></div><div class="tabs" id="tabs" role="group" aria-label="계산 종류"><button data-m="trip" aria-pressed="true">출장비</button><button data-m="fee" aria-pressed="false">강사료</button></div></div><form id="form" onsubmit="return false">
+ <div data-for="trip">
+  <div class="f"><label for="area">출장 지역</label><select id="area"><option value="seoul">서울</option><option value="metro">광역시</option><option value="etc">그 밖의 지역</option></select></div>
+  <div class="f"><label for="days">출장 기간</label><div class="in"><input id="days" type="number" min="1" max="30" value="2"><span>일</span></div></div>
+  <div class="f"><label for="nights">숙박</label><div class="in"><input id="nights" type="number" min="0" max="30" value="1"><span>박</span></div></div>
+  <div class="f"><label for="move">왕복 교통비</label><div class="in"><input id="move" type="number" min="0" step="100" value="90000"><span>원</span></div></div>
+  <div class="f"><label for="ppl">인원</label><div class="in"><input id="ppl" type="number" min="1" max="50" value="2"><span>명</span></div></div>
+ </div>
+ <div data-for="fee" hidden>
+  <div class="f"><label for="who">강사 구분</label><select id="who"><option value="out">외부 전문가</option><option value="in">교내 교직원</option></select></div>
+  <div class="f"><label for="hours">강의 시간</label><div class="in"><input id="hours" type="number" min="1" max="40" value="3"><span>시간</span></div></div>
+  <div class="f"><label for="pages">원고 분량</label><div class="in"><input id="pages" type="number" min="0" max="200" value="10"><span>쪽</span></div></div>
+  <div class="f"><label for="fmove">교통비</label><div class="in"><input id="fmove" type="number" min="0" step="100" value="30000"><span>원</span></div></div>
+ </div>
+</form><div class="out"><h2 id="name"></h2><div class="sum" id="sum" aria-live="polite"></div><p class="err" id="err" role="alert" hidden></p><table><tbody id="rows"></tbody></table></div><details open><summary>기준 금액 <small>우리 학교 규정에 맞게 바꾸면 바로 다시 계산합니다.</small></summary><div class="rates" id="rates"></div></details></div>
+<footer><div class="wrap">예시 화면 · 강사료는 세금을 떼기 전 금액입니다. 지급 전에 학교 규정을 확인해 주세요.</div></footer>
+<script>
+// 처음에 보이는 기준 금액(가상). 학교 규정에 맞게 숫자만 바꾸면 됩니다.
+const R={trip:{day:['하루 활동비',20000],meal:['하루 식비',30000],seoul:['1박 숙박비 · 서울',90000],metro:['1박 숙박비 · 광역시',80000],etc:['1박 숙박비 · 그 밖',60000]},
+ fee:{out1:['외부 전문가 · 첫 1시간',200000],out2:['외부 전문가 · 추가 1시간',100000],in1:['교내 교직원 · 첫 1시간',100000],in2:['교내 교직원 · 추가 1시간',50000],page:['원고료 · 1쪽',10000]}};
+const $=i=>document.getElementById(i),won=n=>n.toLocaleString('ko-KR')+'원';let m='trip';
+const read=(id,l)=>{const e=$(id),v=e.valueAsNumber;if(!Number.isInteger(v)||v<+e.min||(e.max&&v>+e.max))throw `${l} 칸에는 ${e.min}${e.max?`부터 ${e.max}까지`:' 이상'}의 숫자를 넣어 주세요.`;return v};
+function rows(){
+ for(const k in R[m])if(!(R[m][k][1]>=0))throw `기준 금액 «${R[m][k][0]}»에 0 이상의 숫자를 넣어 주세요.`;
+ const r=k=>R[m][k][1];
+ if(m==='trip'){
+  const d=read('days','출장 기간'),n=read('nights','숙박'),t=read('move','왕복 교통비'),p=read('ppl','인원'),a=$('area').value;
+  if(n>=d)throw `${d}일 출장이면 숙박은 ${d-1}박까지 넣을 수 있습니다.`;
+  return [['활동비',`${won(r('day'))} × ${d}일 × ${p}명`,r('day')*d*p],['식비',`${won(r('meal'))} × ${d}일 × ${p}명`,r('meal')*d*p],['숙박비',`${won(r(a))} × ${n}박 × ${p}명`,r(a)*n*p],['교통비',`${won(t)} × ${p}명`,t*p]];
+ }
+ const w=$('who').value,h=read('hours','강의 시간'),g=read('pages','원고 분량'),t=read('fmove','교통비');
+ return [['첫 1시간',won(r(w+1)),r(w+1)],['추가 시간',`${won(r(w+2))} × ${h-1}시간`,r(w+2)*(h-1)],['원고료',`${won(r('page'))} × ${g}쪽`,r('page')*g],['교통비','입력한 금액',t]];
+}
+function calc(){
+ $('name').textContent=m==='trip'?'출장비 합계':'강사료 합계 (세금 떼기 전)';
+ try{const x=rows();$('sum').textContent=won(x.reduce((s,y)=>s+y[2],0));$('rows').innerHTML=x.map(y=>`<tr><td>${y[0]}</td><td>${y[1]}</td><td>${won(y[2])}</td></tr>`).join('');$('err').hidden=true}
+ catch(e){if(typeof e!=='string')throw e;$('sum').textContent='-';$('rows').innerHTML='';$('err').textContent=e;$('err').hidden=false}
+}
+function mode(x){
+ m=x;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ document.querySelectorAll('[data-for]').forEach(d=>d.hidden=d.dataset.for!==m);
+ $('rates').innerHTML=Object.entries(R[m]).map(([k,v])=>`<label>${v[0]} (원)<input type="number" min="0" step="1000" data-k="${k}" value="${v[1]}"></label>`).join('');calc();
+}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)mode(b.dataset.m)};
+$('form').oninput=calc;
+$('rates').oninput=e=>{R[m][e.target.dataset.k][1]=e.target.valueAsNumber;calc()};
+mode('trip');
+</script>
+</body>
+</html>
