@@ -34,7 +34,9 @@ dl{display:grid;grid-template-columns:96px 1fr;gap:8px 16px;margin:0 0 20px}
 dt{font-weight:700}dd{margin:0}.due{color:var(--due);font-weight:700}
 .tip{background:var(--soft);padding:13px 18px;margin:0 0 20px}.tip b{margin-right:10px}
 .copy{border:0;background:var(--main);color:#fff;font-weight:700;padding:12px 24px}.copy:hover{background:var(--dark)}
-.done{margin-left:14px;color:var(--sub)}
+.toast{position:fixed;left:50%;top:24px;z-index:50;transform:translate(-50%,-16px);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 22px;font-size:16px;line-height:1.5;box-shadow:0 6px 20px rgba(16,24,48,.16);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}.toast b{display:block}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .f{display:grid;grid-template-columns:140px 1fr;align-items:center;gap:16px;margin-bottom:14px}.f label{font-weight:700}
 .in{display:flex;align-items:center;gap:10px}
 input:not([type=checkbox]),select{width:100%;height:48px;border:1px solid #8590a6;border-radius:var(--r);background:#fff;padding:0 14px;font-variant-numeric:tabular-nums}
@@ -68,7 +70,7 @@ footer{border-top:1px solid var(--line)}
 @media(max-width:760px){nav{grid-template-columns:1fr 1fr}nav button+button{border-left:0}.q{display:block}dl{grid-template-columns:92px 1fr}dt,dd{padding:9px 10px}.calc .head,details{grid-column:1}.out{padding:18px 14px}}
 
 @media(max-width:760px){.wrap{padding:0 16px}h1{font-size:28px!important}.app,.calc .app{grid-template-columns:1fr!important}.cols{grid-template-columns:1fr;gap:20px}
-dl{grid-template-columns:76px 1fr}.done{display:block;margin:10px 0 0}
+dl{grid-template-columns:76px 1fr}
 .f{grid-template-columns:104px 1fr}.sum{font-size:38px}.rates{grid-template-columns:1fr 1fr}summary small{display:block;margin:0}td:nth-child(2){padding:10px 8px;font-size:15px}
 nav button{font-size:17px!important}}
 </style>
@@ -95,14 +97,16 @@ const D={
   '본인':{docs:[['신분증','학생증도 가능']],due:'바로 발급',how:'무인 발급기 또는 행정실 방문',who:'학사지원팀',tip:'졸업생도 무인 발급기를 쓸 수 있습니다.'},
   '대리인':{docs:[['위임장','행정실 양식'],['본인 신분증 사본','주민등록번호 뒷자리는 가림'],['대리인 신분증','방문할 때 확인']],due:'바로 발급',how:'행정실 방문',who:'학사지원팀',tip:'위임장에 본인 서명이 꼭 있어야 합니다.'}}}
 };
-const $=i=>document.getElementById(i);let a='휴학',b='일반 휴학';
+const $=i=>document.getElementById(i);let a='휴학',b='일반 휴학',timer;
+const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.append(toast);
+function say(h,m){toast.innerHTML=`<b>${h}</b>${m}`;toast.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('on'),3500)}
 function draw(){
  const g=D[a],r=g.k[b];
  $('nav').innerHTML=Object.keys(D).map(x=>`<button data-a="${x}" aria-pressed="${x===a}">${x}</button>`).join('');
  $('out').innerHTML=`<p class="q">${g.q}</p><div class="kinds">${Object.keys(g.k).map(x=>`<button data-b="${x}" aria-pressed="${x===b}">${x}</button>`).join('')}</div>
  <div class="cols"><div><h2>안내할 서류 ${r.docs.length}가지</h2><ol class="docs">${r.docs.map(([n,m])=>`<li><b>${n}</b><span>${m}</span></li>`).join('')}</ol>
  <dl><dt>기한</dt><dd class="due">${r.due}</dd><dt>제출 방법</dt><dd>${r.how}</dd><dt>담당 부서</dt><dd>${r.who}</dd></dl></div>
- <div><h2>학생에게 보낼 답장</h2><textarea id="msg" spellcheck="false" aria-label="학생에게 보낼 답장"></textarea><p class="hint">보내기 전에 고쳐 쓸 수 있습니다.</p><button class="copy">답장 복사</button><span class="done" role="status"></span></div></div>`;
+ <div><h2>학생에게 보낼 답장</h2><textarea id="msg" spellcheck="false" aria-label="학생에게 보낼 답장"></textarea><p class="hint">보내기 전에 고쳐 쓸 수 있습니다.</p><button class="copy">답장 복사</button></div></div>`;
  const t=$('msg');t.value=reply();t.style.height=t.scrollHeight+4+'px';
 }
 function reply(){const r=D[a].k[b];return `안녕하세요, ○○대학교 행정실입니다.\n문의하신 ${b===a||b.includes(a)?b:a+'('+b+')'}에 필요한 서류를 안내드립니다.\n\n${r.docs.map(([n,m],i)=>`${i+1}. ${n} (${m})`).join('\n')}\n\n기한: ${r.due}\n제출 방법: ${r.how}\n담당 부서: ${r.who}\n\n참고: ${r.tip}`}
@@ -112,7 +116,7 @@ $('out').onclick=async e=>{
  if(t.dataset.b){b=t.dataset.b;draw();document.querySelector(`[data-b="${b}"]`).focus();return}
  const s=$('msg').value;let ok=false;
  try{await navigator.clipboard.writeText(s);ok=true}catch{const x=document.createElement('textarea');x.value=s;document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}
- document.querySelector('.done').textContent=ok?'복사했습니다. 학생에게 보낼 메일이나 메신저에 붙여 넣으세요.':'복사하지 못했습니다. 화면의 내용을 직접 복사해 주세요.';
+ ok?say('복사했습니다.','학생에게 보낼 메일이나 메신저에 붙여 넣으세요.'):say('복사하지 못했습니다.','화면의 내용을 직접 복사해 주세요.');
 };
 draw();
 </script>
