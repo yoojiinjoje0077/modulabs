@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>공모전 포스터 만들기 | 모두의연구소 학생 교육 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p{margin:0;letter-spacing:-.025em}h1,h2,h3{line-height:1.28}
+.sample{background:#1c1c1e;color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+footer{font-size:14px;padding:22px 24px 30px;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,16px);max-width:calc(100vw - 32px);width:max-content;background:#1c1c1e;color:#fff;border-radius:10px;padding:13px 22px;opacity:0;pointer-events:none;transition:.2s}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{background:#17151d;color:#fff}:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 480px minmax(0,1fr);gap:48px;max-width:1360px;margin:0 auto;padding:32px;align-items:center}
+h1{font-size:46px;letter-spacing:-.05em;line-height:1.15}h1+p{color:#bcb7c9;margin:14px 0 24px;font-size:17px}
+canvas{display:block;width:100%;height:auto;box-shadow:0 24px 60px #000}
+.r label{display:block;font-size:14px;color:#bcb7c9;margin-bottom:14px}.r input[type=text]{display:block;width:100%;border:0;border-bottom:1px solid #6d667e;background:none;color:#fff;font-size:18px;padding:5px 0 7px}
+.s{font-weight:700;margin:18px 0 9px}.o{display:flex;flex-wrap:wrap;gap:9px}.o button{border:0;border-radius:24px;background:#302c3b;color:#fff;padding:10px 18px}.o button[aria-pressed=true]{background:#fff;color:#17151d;font-weight:700}
+#pal button{width:58px;height:58px;border-radius:50%;padding:0;border:3px solid #17151d;box-shadow:0 0 0 1px #6d667e}#pal button[aria-pressed=true]{box-shadow:0 0 0 4px #fff}
+.btn{border:0;border-radius:30px;background:#ffd43b;color:#17151d;font-weight:800;font-size:17px;padding:15px 30px;margin-top:20px}.btn:hover{background:#ffe27a}
+.up{display:inline-block;border:1px solid #6d667e;border-radius:24px;padding:9px 18px;cursor:pointer}.up:focus-within{outline:3px solid #ffd43b}.up input{position:absolute;opacity:0;width:1px;height:1px}.x{border:0;background:none;text-decoration:underline;color:#bcb7c9}
+footer{color:#bcb7c9}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.r{grid-column:1/-1}}
+@media(max-width:700px){main{display:flex;flex-direction:column;align-items:stretch;padding:24px 16px;gap:24px}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="sample">모두의연구소가 만든 학생 교육 예시입니다. 행사 이름과 날짜는 가상입니다.</div>
+<main><div class="l"><h1>글만 넣으면<br>포스터 한 장</h1><p>모양과 색을 바꾸며 여러 시안을 비교해 보세요.</p><p class="s">모양</p><div class="o" id="lay"></div><p class="s">색</p><div class="o" id="pal"></div><p class="s">사진(선택)</p><label class="up">내 사진 고르기<input type="file" id="img" accept="image/*"></label> <button class="x" id="rm" hidden>사진 빼기</button></div>
+<canvas id="c" width="1080" height="1350" role="img" aria-label="포스터 미리보기"></canvas>
+<div class="r"><label>큰 제목<input type="text" id="a" maxlength="28" value="우리 학교 숏폼 공모전"></label><label>한 줄 소개<input type="text" id="b" maxlength="40" value="캠퍼스의 하루를 30초에 담아 주세요"></label><label>날짜<input type="text" id="d" maxlength="28" value="2027. 4. 5 - 4. 23"></label><label>참가 대상<input type="text" id="w" maxlength="28" value="재학생 누구나, 팀 참가 가능"></label><label>주최<input type="text" id="h" maxlength="24" value="○○대학교 학생회"></label><button class="btn" id="save">이미지로 저장하기</button></div></main>
+<footer>교육 제안을 위해 만든 예시 페이지입니다. 입력한 내용은 이 화면에서만 쓰이고, 저장하거나 보내지 않습니다.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=i=>document.getElementById(i);let tm;
+function say(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),3000)}
+async function copy(s,m){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const x=document.createElement('textarea');x.value=s;document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}say(ok?m:'복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.')}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=[['코랄','#ff5a4f','#fff1e6','#2a1030'],['파랑','#2f4bff','#e3ff57','#0b1033'],['초록','#0f7a4f','#ffe08a','#06281b'],['노랑','#ffd21f','#ff6b9d','#1b1b1b']],L=['동그라미','띠','네모'];let p=0,l=0,im=null;
+const x=$('c').getContext('2d'),FF='Pretendard,"Malgun Gothic",sans-serif';
+$('lay').innerHTML=L.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');$('pal').innerHTML=P.map((c,i)=>`<button data-i="${i}" aria-label="${c[0]}" title="${c[0]}" style="background:linear-gradient(135deg,${c[1]} 50%,${c[2]} 50%)"></button>`).join('');
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},con=(a,b)=>{const m=lum(a),n=lum(b);return(Math.max(m,n)+.05)/(Math.min(m,n)+.05)};
+const ink=bg=>con(bg,'#ffffff')>=4.5?'#ffffff':P[p][3];
+function wrap(s,w,z,wt,mx){for(;z>30;z-=4){x.font=`${wt} ${z}px ${FF}`;const o=[];let c='';for(const k of s.split(/\s+/)){const t=c?c+' '+k:k;if(x.measureText(t).width>w&&c){o.push(c);c=k}else c=t}if(c)o.push(c);if(o.length<=mx&&o.every(t=>x.measureText(t).width<=w))return{o,z}}return{o:[s],z}}
+function text(s,X,Y,w,z,wt,mx,col,lh=1.14){const r=wrap(s,w,z,wt,mx);x.font=`${wt} ${r.z}px ${FF}`;x.fillStyle=col;r.o.forEach((t,i)=>x.fillText(t,X,Y+r.z+i*r.z*lh));return Y+r.o.length*r.z*lh}
+function pic(X,Y,w,h){const s=Math.max(w/im.width,h/im.height),a=im.width*s,b=im.height*s;x.drawImage(im,X+(w-a)/2,Y+(h-b)/2,a,b)}
+function draw(){const [,A,B,C]=P[p],v=i=>$(i).value.trim();x.textBaseline='alphabetic';x.letterSpacing='-2px';
+ if(l===0){x.fillStyle=A;x.fillRect(0,0,1080,1350);x.save();x.beginPath();x.arc(760,960,430,0,7);x.fillStyle=B;x.fill();if(im){x.clip();pic(330,530,860,860)}x.restore();if(!im){x.fillStyle=C;x.beginPath();x.moveTo(680,820);x.lineTo(960,975);x.lineTo(680,1130);x.closePath();x.fill()}
+  const y=text(v('a'),72,66,900,150,900,3,ink(A));text(v('b'),76,y+22,860,42,600,2,ink(A));x.fillStyle=C;x.fillRect(0,1170,1080,180);text(v('d'),72,1188,620,58,800,1,'#ffffff');text(v('w'),72,1268,620,34,500,1,'#ffffff');x.textAlign='right';text(v('h'),1008,1262,320,34,700,1,'#ffffff');x.textAlign='left'}
+ if(l===1){x.fillStyle=B;x.fillRect(0,0,1080,1350);if(im){pic(0,0,1080,700)}else{for(let i=0;i<7;i++){x.fillStyle=i%2?A:C;x.fillRect(i*154.3,0,154.3,180+((i*137)%420))}}
+  x.fillStyle=A;x.fillRect(0,640,1080,430);text(v('a'),72,662,936,136,900,2,ink(A));text(v('b'),76,1000,930,40,600,1,ink(A));const k=ink(B);text(v('d'),72,1108,936,72,900,1,k);text(v('w'),76,1200,620,36,600,1,k);x.textAlign='right';text(v('h'),1008,1262,500,36,800,1,k);x.textAlign='left'}
+ if(l===2){x.fillStyle=C;x.fillRect(0,0,1080,1350);x.fillStyle=A;x.fillRect(60,60,960,800);if(im){pic(60,60,960,800);}else{x.fillStyle=B;x.fillRect(60,60,480,400);x.fillRect(540,460,480,400);x.fillStyle=C;x.beginPath();x.arc(780,260,130,0,7);x.arc(300,660,130,0,7);x.fill()}
+  x.restore();if(im){x.save();x.beginPath();x.rect(0,860,1080,490);x.rect(0,0,60,1350);x.rect(1020,0,60,1350);x.rect(0,0,1080,60);x.fillStyle=C;x.fill();x.restore()}
+  const y=text(v('a'),60,880,960,108,900,2,'#ffffff');text(v('b'),64,y+10,950,36,500,1,'#ffffff');text(v('d'),60,1218,560,50,800,1,con(C,B)>4.5?B:'#ffffff');text(v('w'),62,1280,560,30,500,1,'#ffffff');x.textAlign='right';text(v('h'),1020,1274,400,34,700,1,'#ffffff');x.textAlign='left'}
+ [...$('lay').children].forEach((e,i)=>e.setAttribute('aria-pressed',i===l));[...$('pal').children].forEach((e,i)=>e.setAttribute('aria-pressed',i===p))}
+$('lay').onclick=e=>{if(e.target.dataset.i){l=+e.target.dataset.i;draw()}};$('pal').onclick=e=>{if(e.target.dataset.i){p=+e.target.dataset.i;draw()}};['a','b','d','w','h'].forEach(i=>$(i).oninput=draw);
+$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{im=i;$('rm').hidden=false;draw()};i.onerror=()=>say('이 사진은 열 수 없습니다. JPG나 PNG를 골라 주세요.');i.src=u};$('rm').onclick=()=>{im=null;$('img').value='';$('rm').hidden=true;draw()};
+$('save').onclick=()=>$('c').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='포스터.png';a.click();say('포스터를 저장했습니다.')});
+draw();Promise.all([500,600,700,800,900].map(w=>document.fonts.load(`${w} 40px Pretendard`,'가나다 포스터'))).then(draw);document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

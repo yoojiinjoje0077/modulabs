@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>팀플 시간 맞추기 | 모두의연구소 학생 교육 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p{margin:0;letter-spacing:-.025em}h1,h2,h3{line-height:1.28}
+.sample{background:#1c1c1e;color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+footer{font-size:14px;padding:22px 24px 30px;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,16px);max-width:calc(100vw - 32px);width:max-content;background:#1c1c1e;color:#fff;border-radius:10px;padding:13px 22px;opacity:0;pointer-events:none;transition:.2s}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{background:#f4f6f3;color:#26332f}:focus-visible{outline:3px solid #26332f;outline-offset:2px}
+main{max-width:1280px;margin:0 auto;padding:30px 40px 10px;display:grid;grid-template-columns:400px minmax(0,1fr);gap:44px;align-items:start}
+.a p{font-weight:700}h1{font-size:62px;line-height:1.08;letter-spacing:-.06em;margin:14px 0 12px}.a .st{font-size:19px;font-weight:600;min-height:31px}
+.len{display:flex;align-items:center;gap:6px;margin:24px 0 8px;font-weight:700}.len button{border:1px solid #9fada4;background:none;border-radius:30px;padding:6px 15px;font-weight:700;margin-left:2px}.len button[aria-pressed=true]{background:#2f6b57;color:#fff}
+#best{list-style:none;margin:0 0 20px;padding:0}#best button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;border:0;border-bottom:1px solid #cbd4cd;background:none;padding:13px 4px;text-align:left;font-size:18px;font-weight:700}#best button span{font-size:15px;font-weight:500}#best button:hover{background:#e6ece7}#best button[aria-pressed=true] b::before{content:"✓ "}
+.btn{border:0;border-radius:30px;background:#2f6b57;color:#fff;font-weight:700;padding:15px 28px}.btn:hover{background:#235343}.btn:disabled{opacity:.4;cursor:default}
+.b{background:#fff;border-radius:16px;padding:20px 22px 22px}.who{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.who button{display:flex;align-items:center;gap:7px;border:2px solid transparent;border-radius:30px;background:#f1f1f1;padding:6px 14px 6px 10px;font-weight:700}.who button i{width:16px;height:16px;border-radius:50%;background:var(--c)}.who button[aria-pressed=true]{border-color:#26332f;background:#fff}
+.how{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;min-height:34px;font-size:15px;color:#505050;margin-bottom:8px}.how input{width:110px;border:0;border-bottom:2px solid #26332f;padding:2px 4px;font-weight:700;color:#26332f}.how button{border:0;background:none;padding:0;text-decoration:underline}
+.t{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));column-gap:8px;user-select:none}.t>b{text-align:center;padding-bottom:6px}.hr{position:relative}.hr span{position:absolute;right:4px;transform:translateY(-50%);font-size:14px;color:#666}
+.d{position:relative;height:calc(11*var(--h));background:repeating-linear-gradient(#eef0ed 0 1px,transparent 1px var(--h)),#fff}.t{--h:45px}
+.bl{position:absolute;border-radius:5px;background:var(--c)}
+.fr{position:absolute;left:0;right:0;border:0;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1.5px #2f6b57;color:#2f6b57;font-weight:800;padding:0;line-height:1.25;font-size:16px}.fr:hover{background:#e8f1ec}.fr.on,.fr.on:hover{background:#2f6b57!important;color:#fff!important;z-index:2!important}.fr.some{box-shadow:none;outline:1.5px dashed #8a9a91;outline-offset:-2px;color:#4c5c54;background:rgba(255,255,255,.88);z-index:1}
+.c{position:absolute;left:0;right:0;height:var(--h);border:0;background:none;padding:0}.c:hover{background:#ececec}.c.o{background:var(--c)}
+footer{color:#5b6a62}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr);padding:22px 12px 6px;gap:22px}h1{font-size:46px}.a{padding:0 4px}.b{padding:14px 10px 16px}.t{--h:42px;column-gap:4px;grid-template-columns:26px repeat(5,minmax(0,1fr))}.fr{font-size:14px}.hr span{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="sample">모두의연구소가 만든 학생 교육 예시입니다. 팀원 이름과 시간표는 가상입니다.</div>
+<main><section class="a"><p>팀플 시간 맞추기</p><h1 id="big" aria-live="polite"></h1><div class="st" id="st"></div><div class="len" id="len" role="group" aria-label="필요한 시간">필요한 시간 <button data-l="1">1시간</button><button data-l="2">2시간</button><button data-l="3">3시간</button></div><ul id="best"></ul><button class="btn" id="copy">단톡방에 보낼 글 복사</button></section>
+<section class="b"><div class="who" id="who" role="group" aria-label="시간표 고르기"></div><div class="how" id="how"></div><div class="t" id="t"></div></section></main>
+<footer>교육 제안을 위해 만든 예시 페이지입니다. 입력한 내용은 이 화면에서만 쓰이고, 저장하거나 보내지 않습니다.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=i=>document.getElementById(i);let tm;
+function say(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),3000)}
+async function copy(s,m){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const x=document.createElement('textarea');x.value=s;document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}say(ok?m:'복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.')}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const Y='월화수목금',H0=9,HN=11,CO=['#a9c0d8','#e6c1a9','#b3cfb4','#dcbccd','#d3c8a8','#b3cccf'];const mk=s=>{const o=new Set;s.split(' ').forEach(x=>{const [a,b]=x.slice(1).split('-').map(Number);for(let h=a;h<b;h++)o.add(Y.indexOf(x[0])+'-'+h)});return o};
+let M=[{n:'나',c:0,s:mk('월9-12 월17-20 화13-16 수9-12 수18-20 목13-15 금10-12')},{n:'지우',c:1,s:mk('월13-15 화9-12 수13-15 목9-12 목17-20 금13-16')},{n:'서준',c:2,s:mk('월9-11 월17-20 화9-11 화16-18 수10-12 수17-20 목10-12 금9-12 금17-20')},{n:'하린',c:3,s:mk('월10-12 화14-17 화18-20 수9-11 목9-11 목13-14 금12-14 금16-20')}],cur=-1,L=2,sel=null;
+const nm=m=>m.n.trim()||'이름 없음',no=(d,h,l)=>M.filter(m=>{for(let k=0;k<l;k++)if(m.s.has(d+'-'+(h+k)))return true;return false}),lab=x=>`${x.h}시-${x.h+x.l}시`;
+function find(){const o=[];for(let d=0;d<5;d++)for(let h=H0;h+L<=H0+HN;h++){const n=no(d,h,L);if(n.length<M.length)o.push({d,h,l:L,n})}o.sort((a,b)=>a.n.length-b.n.length||(a.h>=12?0:1)-(b.h>=12?0:1)||a.d-b.d||a.h-b.h);const r=[];for(const x of o){if(!r.some(y=>y.d===x.d&&Math.abs(y.h-x.h)<L))r.push(x);if(r.length===4)break}return r}
+let R=[];const say2=x=>x.n.length?`${x.n.map(nm).join(', ')} 빼고 가능`:`${M.length}명 모두 가능`;
+function side(){R=find();if(!sel||!R.some(x=>x.d===sel.d&&x.h===sel.h))sel=R[0]||null;else sel=R.find(x=>x.d===sel.d&&x.h===sel.h);
+ $('big').innerHTML=sel?`${Y[sel.d]}요일<br>${lab(sel)}`:'맞는 시간이<br>없어요';$('st').textContent=sel?say2(sel):'필요한 시간을 줄이거나 시간표를 고쳐 보세요.';$('copy').disabled=!sel;
+ $('best').innerHTML=R.map((x,i)=>`<li><button data-i="${i}" aria-pressed="${x===sel}"><b>${Y[x.d]} ${lab(x)}</b><span>${esc(say2(x))}</span></button></li>`).join('');[...$('len').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===L))}
+function grid(){let s='<b></b>'+[...Y].map(y=>`<b>${y}</b>`).join('')+'<div class="hr">'+Array.from({length:HN},(_,i)=>i?`<span style="top:calc(${i}*var(--h))">${H0+i}</span>`:'').join('')+'</div>';const N=M.length;
+ for(let d=0;d<5;d++){s+='<div class="d">';if(cur<0){M.forEach((m,i)=>{for(let h=H0;h<H0+HN;h++)if(m.s.has(d+'-'+h)){let e=h;while(m.s.has(d+'-'+(e+1)))e++;s+=`<div class="bl" title="${esc(nm(m))} ${h}시-${e+1}시" style="--c:${CO[m.c]};left:calc(${i/N*100}% + 1px);width:calc(${100/N}% - 2px);top:calc(${h-H0}*var(--h) + 1px);height:calc(${e+1-h}*var(--h) - 2px)"></div>`;h=e}});
+   R.forEach((x,i)=>{if(x.d===d)s+=`<button class="fr${x===sel?' on':''}${x.n.length?' some':''}" data-i="${i}" style="top:calc(${x.h-H0}*var(--h) + 1px);height:calc(${x.l}*var(--h) - 2px)" aria-label="${Y[d]}요일 ${lab(x)} ${esc(say2(x))}">${x.n.length?`${N-x.n.length}명`:'모두'}${x.l>1?'<br>':' '}가능</button>`})}
+  else for(let h=H0;h<H0+HN;h++){const o=M[cur].s.has(d+'-'+h);s+=`<button class="c${o?' o':''}" data-k="${d}-${h}" style="--c:${CO[M[cur].c]};top:calc(${h-H0}*var(--h))" aria-pressed="${o}" aria-label="${Y[d]}요일 ${h}시 바쁨"></button>`}s+='</div>'}$('t').innerHTML=s}
+function head(){$('who').innerHTML=`<button data-i="-1" aria-pressed="${cur<0}" style="padding-left:14px">모두 겹쳐 보기</button>`+M.map((m,i)=>`<button data-i="${i}" aria-pressed="${cur===i}" style="--c:${CO[m.c]}"><i></i><span>${esc(nm(m))}</span></button>`).join('')+(M.length<6?'<button data-i="add" style="padding-left:14px">+ 팀원</button>':'');
+ $('how').innerHTML=cur<0?'<span>색칠된 곳은 바쁜 시간입니다. 이름을 누르면 시간표를 고칠 수 있습니다.</span>':`<label>이름 <input id="nm" maxlength="8" value="${esc(M[cur].n)}"></label><span>바쁜 시간을 누르거나 마우스로 끌어 칠하세요.</span>${M.length>2?'<button id="del">이 팀원 빼기</button>':''}`;
+ if(cur>=0){$('nm').oninput=e=>{M[cur].n=e.target.value;$('who').children[cur+1].querySelector('span').textContent=nm(M[cur]);side()};if($('del'))$('del').onclick=()=>{M.splice(cur,1);cur=-1;all()}}}
+const all=()=>{side();head();grid()};
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;if(i==='add'){const c=CO.findIndex((_,j)=>!M.some(m=>m.c===j));M.push({n:`팀원 ${M.length+1}`,c,s:new Set});cur=M.length-1}else cur=+i;all();$('who').querySelector('[aria-pressed=true]').focus()};
+const choose=e=>{const b=e.target.closest('[data-i]');if(b){sel=R[+b.dataset.i];if(cur>=0){cur=-1;head()}side();grid()}};$('best').onclick=choose;
+let dg=null,ms=false;const set=(b,o)=>{o?M[cur].s.add(b.dataset.k):M[cur].s.delete(b.dataset.k);b.classList.toggle('o',o);b.setAttribute('aria-pressed',o);side()};
+$('t').addEventListener('pointerdown',e=>{ms=false;const b=e.target.closest('.c');if(!b||e.pointerType!=='mouse')return;ms=true;dg=!b.classList.contains('o');set(b,dg)});$('t').addEventListener('pointerover',e=>{const b=e.target.closest('.c');if(b&&dg!==null)set(b,dg)});addEventListener('pointerup',()=>dg=null);
+$('t').onclick=e=>{const b=e.target.closest('.c');if(b){if(!ms||e.detail===0)set(b,!b.classList.contains('o'));ms=false}else choose(e)};
+$('len').onclick=e=>{if(e.target.dataset.l){L=+e.target.dataset.l;sel=null;side();if(cur<0)grid()}};$('copy').onclick=()=>copy(`팀플 ${Y[sel.d]}요일 ${lab(sel)}에 모이자! (${say2(sel)})\n안 되는 사람은 알려 줘.`,'단톡방에 붙여 넣으세요.');all();
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>경험 정리 노트 | 모두의연구소 학생 교육 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p{margin:0;letter-spacing:-.025em}h1,h2,h3{line-height:1.28}
+.sample{background:#1c1c1e;color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+footer{font-size:14px;padding:22px 24px 30px;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,16px);max-width:calc(100vw - 32px);width:max-content;background:#1c1c1e;color:#fff;border-radius:10px;padding:13px 22px;opacity:0;pointer-events:none;transition:.2s}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{background:#fff;color:#111}:focus-visible{outline:3px solid #111;outline-offset:2px}
+main{max-width:1280px;margin:0 auto;padding:26px 40px 30px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 30px}.top p{font-weight:700}
+#tabs{display:flex;flex-wrap:wrap;gap:6px}#tabs button{border:0;border-radius:30px;background:#f0f0f0;padding:10px 20px;font-weight:700}#tabs button:hover{background:#e2e2e2}#tabs button[aria-pressed=true]{background:#111;color:#fff}
+h1{font-size:clamp(34px,4.7vw,60px);letter-spacing:-.055em;line-height:1.14;margin:26px 0 30px;min-height:1.14em}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+h2{font-size:17px;margin-bottom:12px}
+.k{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;background:#fff;padding:12px 0;border-top:1px solid #d9d9d9}
+.k label,.k .t{align-self:start}.k label span{background:var(--c);padding:3px 8px;font-weight:700;font-size:15px;white-space:nowrap}
+.k textarea,.k input{display:block;width:100%;border:0;background:none;resize:none;overflow:hidden;font-size:16px;line-height:1.6;padding:2px 4px}.k textarea:focus,.k input:focus{outline:2px solid #111;outline-offset:2px;background:#fff}
+.mv{display:flex;gap:2px}.mv button{border:0;background:none;width:32px;height:32px;border-radius:50%;font-size:17px;line-height:1;color:#555}.mv button:hover{background:#eee;color:#111}.mv button:disabled{opacity:.25;cursor:default;background:none}
+.off h2{margin:26px 0 8px;color:#666}.off .k label span{background:#eee}.off .k textarea{color:#666}
+.pv{position:sticky;top:20px}.sheet{background:#f6f6f4;padding:34px 38px 30px}.sheet .ti{font-weight:800;font-size:19px;margin-bottom:14px}
+#txt{font-size:19px;line-height:2.05;letter-spacing:-.02em;min-height:260px;margin:0}#txt mark{color:inherit;background:linear-gradient(transparent 12%,var(--c) 12% 88%,transparent 88%);padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding-top:18px;border-top:2px solid #111}.ft b{font-size:34px;letter-spacing:-.04em;line-height:1}.ft select{border:0;border-bottom:2px solid #111;background:none;font-weight:700;padding:2px}.ft small{display:block;font-size:14px;color:#555;margin-top:4px}
+.btn{border:0;border-radius:30px;background:#111;color:#fff;font-weight:700;padding:14px 28px}.btn:hover{background:#444}
+.tip{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}.tip ul{list-style:none;margin:0;padding:0;font-size:15.5px}.tip li{padding:7px 0;border-top:1px solid #d9d9d9}
+footer{color:#555}
+@media(max-width:900px){main{padding:20px 16px}.g{grid-template-columns:minmax(0,1fr);gap:34px}.pv{position:static;order:-1}.sheet{padding:22px 18px}#txt{font-size:17px;min-height:0}h1{margin:20px 0 22px}#tabs{width:100%}#tabs button{flex:1;padding:10px 6px;white-space:nowrap}.k{grid-template-columns:minmax(0,1fr) auto;gap:6px}.k textarea,.k input{grid-column:1/-1;grid-row:2}.mv button{width:40px;height:40px}.tip{grid-template-columns:minmax(0,1fr);gap:22px}}
+</style>
+</head>
+<body>
+<div class="sample">모두의연구소가 만든 학생 교육 예시입니다. 적혀 있는 경험은 가상입니다.</div>
+<main><div class="top"><p>경험 정리 노트</p><div id="tabs" role="group" aria-label="자기소개서 문항 고르기"></div></div>
+<h1 id="ask" aria-live="polite"></h1>
+<div class="g"><section><h2>내 이야기 조각</h2><div id="on"></div><div class="off" id="offw"><h2>이번 문항에서 뺀 조각</h2><div id="off"></div></div></section>
+<section class="pv"><div class="sheet"><div class="ti" id="ti"></div><p id="txt"></p>
+<div class="ft"><div><b id="n"></b> / <label><select id="max" aria-label="목표 글자 수"><option value="300">300자</option><option value="500">500자</option><option value="700">700자</option></select></label><small id="n2"></small></div><button class="btn" id="copy">글 복사하기</button></div></div>
+<div class="tip"><div><h2>더 좋아지려면</h2><ul id="tips"></ul></div><div><h2>면접에서 이어질 질문</h2><ul id="iv"></ul></div></div></section></div></main>
+<footer>교육 제안을 위해 만든 예시 페이지입니다. 입력한 내용은 이 화면에서만 쓰이고, 저장하거나 보내지 않습니다.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=i=>document.getElementById(i);let tm;
+function say(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),3000)}
+async function copy(s,m){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const x=document.createElement('textarea');x.value=s;document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}say(ok?m:'복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.')}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P={act:['활동','#e4e4e4','교내 축제 먹거리 부스 운영'],prob:['문제','#fbdfe3','첫날 점심에 주문이 몰려 대기 줄이 길어졌고, 재료가 일찍 떨어졌습니다.'],role:['내 역할','#dfeaf7','저는 재고와 주문을 맡았습니다.'],did:['내가 한 일','#fff2ac','시간대별 주문 수를 표로 정리해 붐비는 시간을 찾았습니다. 그 시간에 맞춰 재료를 미리 준비하고 주문 받는 사람을 한 명 늘렸습니다.'],team:['함께한 일','#e9e1f6','팀원 네 명과 매일 마감 후 10분씩 불편했던 점을 나누고 역할을 다시 정했습니다.'],res:['결과','#d5efdc','둘째 날에는 평균 대기 시간이 15분에서 6분으로 줄었습니다.'],learn:['배운 점','#fce5cb','느낌보다 기록을 먼저 보면 해결할 순서가 보인다는 것을 배웠습니다.']};
+const K={'문제 해결':['어려운 문제를 해결한 경험은?',['prob','role','did','res','learn'],['다른 방법은 생각해 보지 않았나요?','원인을 어떻게 확인했나요?','같은 문제가 또 생기면 무엇부터 할까요?']],'협업':['함께 목표를 이룬 경험은?',['role','prob','team','did','res'],['의견이 다른 팀원과는 어떻게 맞췄나요?','본인이 없었다면 무엇이 달라졌을까요?','다음에는 어떤 역할을 맡고 싶나요?']],'도전':['새로운 일에 도전한 경험은?',['role','prob','did','learn','res'],['가장 자신 없었던 부분은 무엇이었나요?','중간에 계획을 바꾼 적이 있나요?','결과가 나빴다면 어떻게 했을까요?']],'성장':['경험을 통해 배운 점은?',['learn','prob','did','res'],['배운 점을 다른 일에도 써 봤나요?','그 전에는 어떻게 했나요?','지원한 직무에서는 어떻게 활용할까요?']]};
+let q='문제 해결',ord=[...K[q][1]];const V=Object.fromEntries(Object.keys(P).map(k=>[k,P[k][2]])),el={};
+const dot=s=>{s=s.trim();return s&&!/[.!?]$/.test(s)?s+'.':s},full=()=>ord.map(k=>dot(V[k])).filter(Boolean).join(' '),grow=t=>{if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=t.scrollHeight+'px'}};
+for(const k in P){const d=document.createElement('div');d.className='k';d.style.setProperty('--c',P[k][1]);d.innerHTML=`<label for="${k}"><span>${P[k][0]}</span></label>${k==='act'?`<input id="act">`:`<textarea id="${k}" rows="1"></textarea>`}${k==='act'?'':`<div class="mv"><button data-a="up" aria-label="${P[k][0]} 위로">↑</button><button data-a="dn" aria-label="${P[k][0]} 아래로">↓</button><button data-a="x" aria-label="${P[k][0]} 빼기">×</button></div>`}`;el[k]=d;const t=d.querySelector('input,textarea');t.value=V[k];t.oninput=()=>{V[k]=t.value;grow(t);text()};d.onclick=e=>{const a=e.target.dataset.a;if(!a)return;const i=ord.indexOf(k);if(a==='x')i<0?ord.push(k):ord.splice(i,1);else{const j=i+(a==='up'?-1:1);[ord[i],ord[j]]=[ord[j],ord[i]]}lay();e.target.disabled||e.target.focus()}}
+function text(){$('ti').textContent=V.act.trim()||'(활동 이름)';$('txt').innerHTML=ord.filter(k=>V[k].trim()).map(k=>`<mark style="--c:${P[k][1]}">${esc(dot(V[k]))}</mark>`).join(' ')||'왼쪽 이야기 조각을 넣어 보세요.';
+ const s=full(),m=+$('max').value,n=[...s].length;$('n').textContent=n+'자';$('n2').textContent=n>m?`${n-m}자 넘었습니다`:`${m-n}자 더 쓸 수 있습니다`;
+ const t=[];if(n>m)t.push('겹치는 문장부터 줄여 보세요.');if(ord.includes('res')&&!/\d/.test(V.res))t.push('결과에 숫자를 넣을 수 있나요? 횟수, 시간, 인원도 좋습니다.');if(!ord.includes('did')||V.did.trim().length<40)t.push('내가 직접 한 일을 더 자세히 적어 보세요.');if(!ord.includes('res'))t.push('결과가 빠져 있습니다.');if(n<m*.7)t.push('왜 그렇게 했는지 이유를 한 문장 더해 보세요.');t.push('사실과 맞는지, 내 말투인지 마지막에 확인하세요.');$('tips').innerHTML=t.slice(0,3).map(x=>`<li>${x}</li>`).join('')}
+function lay(){const a=Object.fromEntries(Object.keys(P).map(k=>[k,el[k].isConnected?el[k].getBoundingClientRect().top:null])),out=Object.keys(P).filter(k=>k!=='act'&&!ord.includes(k));$('on').append(el.act,...ord.map(k=>el[k]));$('off').append(...out.map(k=>el[k]));$('offw').hidden=!out.length;
+ for(const k in P){const d=el[k],i=ord.indexOf(k);grow(d.querySelector('input,textarea'));if(k!=='act'){const [u,n,x]=d.querySelectorAll('button');u.hidden=n.hidden=i<0;u.disabled=i===0;n.disabled=i===ord.length-1;x.textContent=i<0?'+':'×';x.setAttribute('aria-label',P[k][0]+(i<0?' 넣기':' 빼기'))}
+  if(a[k]!==null&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const y=a[k]-d.getBoundingClientRect().top;if(y)d.animate([{transform:`translateY(${y}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}}text()}
+function pick(k){q=k;ord=[...K[q][1]];$('ask').textContent=K[q][0];$('iv').innerHTML=K[q][2].map(x=>`<li>${x}</li>`).join('');[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===q));lay()}
+$('tabs').innerHTML=Object.keys(K).map(k=>`<button>${k}</button>`).join('');$('tabs').onclick=e=>{if(e.target.tagName==='BUTTON')pick(e.target.textContent)};$('max').onchange=text;$('copy').onclick=()=>copy(full(),'글을 복사했습니다.');pick(q);document.fonts.ready.then(()=>{for(const k in el)grow(el[k].querySelector('input,textarea'))});addEventListener('resize',()=>{for(const k in el)grow(el[k].querySelector('input,textarea'))});
+</script>
+</body>
+</html>
