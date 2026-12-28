@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>특강 홍보 글 한 번에 쓰기 | 모두의연구소 제안용 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:#111;background:#fff;font:16px/1.6 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #e08700;outline-offset:2px}
+.sample{background:#222;color:#fff;font-size:14px;text-align:center;padding:6px 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}.logo{display:block;height:36px}
+h1,h2,p{margin:0}h1,h2{letter-spacing:-.03em;line-height:1.3}
+textarea{display:block;width:100%;border:0;background:none;color:inherit;font:15px/1.7 Pretendard,"Malgun Gothic",sans-serif;resize:vertical}
+.btn{border:0;border-radius:8px;background:#1d6b50;color:#fff;font-weight:700;padding:11px 22px}.btn:hover{background:#143f32}.btn.l{background:#e4f2ea;color:#143f32}.btn.l:hover{background:#d2e1f3}.btn:disabled{opacity:.4;cursor:default}
+.hint{color:#4e5b6f;font-size:14px}
+footer{border-top:1px solid #d5e1ee;background:#fff;padding:18px 0 26px;color:#4e5b6f;font-size:14px}.notice{margin-top:8px}
+.toast{position:fixed;left:50%;top:24px;z-index:50;transform:translate(-50%,-16px);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#111;border-radius:10px;border-left:5px solid #1d6b50;padding:13px 22px;box-shadow:0 6px 24px rgba(16,24,48,.28);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}.toast b{display:block}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:760px){.wrap{padding:0 16px}.logo{height:auto;max-width:80%}}
+
+.sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:760px}
+.l{padding:24px 48px 34px max(32px,calc((100vw - 1240px)/2))}.l .logo{margin-bottom:30px}.l h1{font-size:46px;line-height:1.16;letter-spacing:-.05em}.l h1 em{font-style:normal;color:#1d6b50}.l>p{margin:10px 0 18px;color:#4e5b6f;font-size:17px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.f label{border-bottom:2px solid #111;padding:9px 0 3px;font-size:14px;font-weight:600;color:#1d6b50}.f .w{grid-column:1/-1}.f input{display:block;width:100%;border:0;background:none;padding:1px 0 3px;font-size:18px;font-weight:600;color:#111}
+#chk{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}#chk span{border-radius:8px;background:#edf5f0;padding:6px 13px;font-size:14px}#chk b{margin-right:7px}#chk .bad{background:#fdeaea;color:#b3261e}
+.s{background:linear-gradient(150deg,#6bbf98,#1d6b50 72%);padding:28px max(28px,calc((100vw - 1240px)/2)) 34px 40px;display:flex;flex-direction:column;align-items:center}
+#tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:rgba(0,45,30,.28);border-radius:30px;padding:6px;margin-bottom:22px}#tabs button{border:0;border-radius:24px;background:none;color:#fff;font-weight:700;padding:9px 18px}#tabs button:hover{background:rgba(255,255,255,.16)}#tabs button[aria-pressed=true]{background:#fff;color:#1d6b50}
+.dv{background:#fff;overflow:hidden;box-shadow:0 18px 44px rgba(0,45,30,.38)}.dv textarea{padding:16px 20px 18px}.bar{font-weight:700}
+.ph{width:350px;max-width:100%;border:10px solid #111;border-radius:38px}.ph .bar{display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:15px}.ph .bar::before{content:"센";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#1d6b50;color:#fff;font-size:15px}
+.im{position:relative;aspect-ratio:1/.8;background:#ffd84d;color:#143f32;padding:22px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.im::before{content:"";position:absolute;right:-52px;bottom:-62px;width:220px;height:220px;border-radius:50%;background:#ff7a59}.im::after{content:"";position:absolute;right:98px;bottom:-34px;width:104px;height:104px;background:#1d6b50;transform:rotate(18deg)}.im>*{position:relative;z-index:1}.im b{font-size:29px;line-height:1.22;letter-spacing:-.04em;overflow-wrap:anywhere}.im span{align-self:flex-start;background:#fff;border-radius:20px;padding:4px 14px;font-weight:700;font-size:14px}
+.ph.sm{background:#f1f3f6}.sm .im{display:none}.sm textarea{width:auto;min-width:86%;margin:20px 14px 170px;border-radius:18px;background:#fff}
+.wb{width:100%;border-radius:12px}.wb .im,.nw .im{display:none}.wb .bar{background:#e8edf3;color:#4e5b6f;padding:11px 20px;font-size:14px}.wb .bar::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff7a59;box-shadow:18px 0 #ffd84d,36px 0 #5cc98a;margin-right:52px}
+.nw{width:100%;border-radius:2px;padding:18px 14px}.nw .bar{margin:0 20px;padding-bottom:10px;border-bottom:2px solid #111;font-size:18px;letter-spacing:-.02em}
+.s .btn{margin-top:20px;background:#fff;color:#1d6b50;padding:13px 40px;border-radius:30px}.s .btn:hover{background:#e4f2ea}.s .hint{margin-top:10px;color:#fff;text-align:center}
+@media(max-width:900px){.sp{grid-template-columns:minmax(0,1fr)}.l{padding:20px 16px 28px}.l h1{font-size:37px}.s{padding:22px 16px 30px}#tabs button{padding:9px 13px;font-size:15px}}
+.lt{height:auto!important;font-size:21px;font-weight:800;letter-spacing:-.03em}</style>
+</head>
+<body>
+<div class="sample">모두의연구소가 만든 제안용 예시 화면입니다. 실제 대학의 자료가 아니며, 특강 이름, 날짜, 내용은 모두 가상입니다.</div>
+<main class="sp"><div class="l"><div class="logo lt">○○대학교</div><h1>한 번 쓰고,<br><em>네 곳에 알리세요</em></h1><p>교수학습센터 특강 내용을 넣으면 알릴 곳에 맞는 글이 나옵니다.</p>
+<div class="f"><label class="w">특강 이름<input id="name" type="text" value="2027 봄학기 학습법 특강"></label><label class="w">모집 대상<input id="who" type="text" value="재학생 누구나"></label><label class="w">혜택<input id="give" type="text" value="비교과 포인트와 강의 자료"></label><label>접수 시작<input id="open" type="date" value="2027-03-08"></label><label>접수 마감<input id="due" type="date" value="2027-03-19"></label><label class="w">신청 방법<input id="how" type="text" value="비교과 시스템"></label></div><div id="chk" aria-live="polite"></div></div>
+<div class="s"><div id="tabs" role="group" aria-label="올릴 곳 고르기"></div><div class="dv" id="dv"><div class="bar" id="br"></div><div class="im" aria-hidden="true"><b id="i1"></b><span id="i2"></span></div><textarea id="msg" spellcheck="false" aria-label="홍보 글"></textarea></div><button class="btn" id="copy">글 복사</button><p class="hint">직접 고친 글은 다른 곳을 누르기 전에 복사해 주세요.</p></div></main>
+<footer><div class="wrap">예시 화면 · 인스타그램 그림은 미리보기이며 글만 복사됩니다. 공휴일은 확인하지 않습니다. 올리기 전에 담당자가 사실과 표현을 확인해 주세요.<p class="notice">이 페이지는 모두의연구소가 교육 제안을 위해 만든 예시이며, 실제 대학이 운영하는 페이지가 아닙니다.</p></div></footer>
+<script>
+const $=i=>document.getElementById(i);let timer;
+const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.append(toast);
+function say(h,m){toast.innerHTML=`<b>${h}</b>${m}`;toast.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('on'),3500)}
+async function copy(s,m){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const x=document.createElement('textarea');x.value=s;document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}
+ ok?say('복사했습니다.',m):say('복사하지 못했습니다.','화면의 내용을 직접 복사해 주세요.')}
+const W='일월화수목금토',day=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const kd=(d,y=true)=>`${y?d.getUTCFullYear()+'년 ':''}${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${W[d.getUTCDay()]})`,ko=(v,y)=>kd(day(v),y);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fit(t,s,min=0){t.value=s;t.style.height='auto';t.style.height=Math.max(t.scrollHeight+4,min)+'px'}
+function tabs(keys,cur,set){$('tabs').innerHTML=keys.map((k,i)=>`<button data-i="${i}" aria-pressed="${k===cur}">${k}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.i;set(keys[i]);document.querySelector(`#tabs [data-i="${i}"]`).focus()}}}
+const g=i=>$(i).value.trim()||'(입력)',per=()=>`${$('open').value?ko($('open').value):'(시작일)'} ~ ${end()}`,end=()=>$('due').value?ko($('due').value,false):'(마감일)';
+// 올릴 곳이 늘면 이 목록에 글 모양 하나만 더하면 됩니다.
+const T={
+ '홈페이지 공지':()=>`[모집] ${g('name')} 참가자 모집 안내\n\n${g('name')} 참가자를 아래와 같이 모집합니다.\n관심 있는 분들의 많은 참여 바랍니다.\n\n1. 모집 대상: ${g('who')}\n2. 혜택: ${g('give')}\n3. 접수 기간: ${per()}\n4. 신청 방법: ${g('how')}\n\n자세한 내용은 붙임 안내문을 확인해 주세요.\n\n문의: (담당 부서와 연락처)`,
+ '인스타그램':()=>`기다리던 소식이 왔어요! 📢\n${g('name')} 참가자를 모집합니다.\n\n✔ 누가: ${g('who')}\n✔ 혜택: ${g('give')}\n✔ 언제까지: ${end()}\n✔ 신청: ${g('how')}\n\n함께하고 싶은 친구에게 이 글을 보내 주세요.\n\n${[g('name').replace(/^[0-9]+년? */,''),'참가자모집','신청안내'].map(x=>'#'+x.replace(/[^0-9A-Za-z가-힣]/g,'')).filter((x,i,a)=>x.length>1&&a.indexOf(x)===i).join(' ')}`,
+ '문자':()=>`[교수학습센터]\n${g('name')} 접수\n~${$('due').value?(+$('due').value.slice(5,7))+'/'+(+$('due').value.slice(8)):'(마감일)'}, ${g('how')}`,
+ '교수님께 메일':()=>`안녕하세요, 교수님.\n교수학습센터입니다.\n\n${g('name')} 참가자를 모집합니다.\n수업 시간에 학생들에게 안내해 주시면 감사하겠습니다.\n\n- 모집 대상: ${g('who')}\n- 혜택: ${g('give')}\n- 접수 기간: ${per()}\n- 신청 방법: ${g('how')}\n\n문의: (담당자와 연락처)\n\n감사합니다.`};
+
+const F={'인스타그램':['ph','교수학습센터'],'홈페이지 공지':['wb','홈페이지 공지사항'],'문자':['ph sm','교수학습센터'],'교수님께 메일':['nw','받는 사람: 교수님']};
+let a='인스타그램';const bytes=s=>[...s].reduce((n,c)=>n+(c.charCodeAt(0)<128?1:2),0);
+function draw(){
+ tabs(Object.keys(F),a,k=>{a=k;draw()});$('dv').className='dv '+F[a][0];$('br').textContent=F[a][1];$('i1').textContent=g('name');$('i2').textContent=end()+' 마감';
+ const s=T[a](),o=$('open').value,d=$('due').value,c=[];
+ if(o&&d){const n=(day(d)-day(o))/864e5+1,h=day(d).getUTCDay();c.push(n>0?['접수 기간',n+'일']:['접수 기간','마감일이 시작일보다 늦어야 합니다.',1]);c.push(h%6?['마감 요일',W[h]+'요일']:['마감 요일',`${W[h]}요일입니다. 문의를 받을 수 있는지 확인해 주세요.`,1])}else c.push(['접수 기간','시작일과 마감일을 넣어 주세요.',1]);
+ if(a==='문자'){const b=bytes(s);c.push(b<=90?['문자 길이',`${b}바이트 · 짧은 문자`]:['문자 길이',`${b}바이트 · 90바이트를 넘어 긴 문자로 나갑니다.`,1])}else c.push(['글 길이',`${s.replace(/\s/g,'').length}자`]);
+ $('chk').innerHTML=c.map(([k,v,b])=>`<span class="${b?'bad':''}"><b>${k}</b>${v}</span>`).join('');fit($('msg'),s)}
+for(const i of ['name','who','give','open','due','how'])$(i).oninput=draw;
+$('copy').onclick=()=>copy($('msg').value,`${a}에 붙여 넣으세요.`);draw();document.fonts.ready.then(draw);
+</script>
+</body>
+</html>

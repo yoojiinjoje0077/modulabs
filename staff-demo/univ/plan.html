@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>물품 구매 일정표 만들기 | 모두의연구소 제안용 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:#111;background:#fff;font:16px/1.6 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #e08700;outline-offset:2px}
+.sample{background:#222;color:#fff;font-size:14px;text-align:center;padding:6px 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}.logo{display:block;height:36px}
+h1,h2,p{margin:0}h1,h2{letter-spacing:-.03em;line-height:1.3}
+textarea{display:block;width:100%;border:0;background:none;color:inherit;font:15px/1.7 Pretendard,"Malgun Gothic",sans-serif;resize:vertical}
+.btn{border:0;border-radius:8px;background:#2f5670;color:#fff;font-weight:700;padding:11px 22px}.btn:hover{background:#22333f}.btn.l{background:#e6ecef;color:#22333f}.btn.l:hover{background:#d6dfe4}.btn:disabled{opacity:.4;cursor:default}
+.hint{color:#4e5b6f;font-size:14px}
+footer{border-top:1px solid #d5e1ee;background:#fff;padding:18px 0 26px;color:#4e5b6f;font-size:14px}.notice{margin-top:8px}
+.toast{position:fixed;left:50%;top:24px;z-index:50;transform:translate(-50%,-16px);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#111;border-radius:10px;border-left:5px solid #2f5670;padding:13px 22px;box-shadow:0 6px 24px rgba(16,24,48,.28);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}.toast b{display:block}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:760px){.wrap{padding:0 16px}.logo{height:auto;max-width:80%}}
+
+.top{background:#fff;padding:13px 0}
+.board{background:#22313b;color:#fff;padding:26px 0 34px}
+.hd{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}.hd h1{font-size:32px}.hd p{color:#c9d5dc}
+.big{text-align:right;font-weight:800;font-size:44px;line-height:1.1;letter-spacing:-.04em;color:#8fe6d3}.big small{display:block;margin-bottom:5px;font-size:16px;font-weight:500;letter-spacing:0;color:#dbe8f5}.big.no{color:#ff9aa3}
+.cond{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:14px;margin:20px 0}.cond label{font-size:14px;color:#c9d5dc}
+.board input:not([type=checkbox]){width:100%;height:40px;border:1px solid #5a707c;border-radius:8px;background:#2e414d;color:#fff;padding:0 12px;color-scheme:dark}.cond input{margin-top:4px;font-size:16px}
+.board ::placeholder{color:#b4c3cc}
+.gt{border-top:1px solid #5a707c}.r{display:grid;grid-template-columns:150px 78px 196px 1fr 44px 34px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid #3a4e5a}
+.r.h{color:#c9d5dc;font-size:13px;padding:7px 0}.r .n{font-weight:700}.r input.d{text-align:right;padding:0 6px!important}.dt{font-size:15px;font-variant-numeric:tabular-nums;line-height:1.35}.dt small{display:block;color:#ffcf7a;font-size:12.5px}
+.ax,.bg{position:relative}.ax{height:20px}.ax i{position:absolute;font-style:normal;padding-left:5px;border-left:1px solid #5a707c;white-space:nowrap}
+.bg{height:26px;background:#2e414d;border-radius:6px}.bg i{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#1f9a86,#8be0cd);min-width:5px}.bg u{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed #ffcf7a}
+.r input[type=checkbox]{width:19px;height:19px;accent-color:#3fb5a0;justify-self:center}.x{border:0;background:none;color:#c9d5dc;font-size:20px;line-height:1;padding:8px;border-radius:6px}.x:hover{background:#3a4e5a;color:#fff}
+.bt{display:flex;gap:18px;align-items:center;margin-top:14px;color:#c9d5dc;font-size:14px}.add{border:1px dashed #8ba0ab;border-radius:8px;background:none;color:#fff;padding:8px 18px;font-weight:600;white-space:nowrap}.add:hover{background:#3a4e5a}.bt b{color:#ffcf7a}
+#err{color:#ffb3ba;font-weight:700;padding:10px 0}
+.msg{padding-top:30px;padding-bottom:34px;display:grid;grid-template-columns:250px 1fr;gap:34px}.msg h2{font-size:23px;margin-bottom:12px}#tabs{display:grid;gap:8px}#tabs button{text-align:left;border:1px solid #cbd4d9;border-radius:8px;background:#fff;padding:12px 16px;font-weight:600}#tabs button[aria-pressed=true]{background:#22313b;border-color:#22313b;color:#fff}
+.paper{border:1px solid #cbd4d9;border-radius:10px;padding:18px 22px}.paper+div{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.hd,.msg{grid-template-columns:minmax(0,1fr);gap:18px}.big{text-align:left;font-size:36px}.cond{grid-template-columns:1fr 1fr}.cond label:first-child,.cond label:last-child{grid-column:1/-1}.r.h{display:none}.r{grid-template-columns:1fr 70px 30px 34px;gap:7px 10px;padding:11px 0}.r .dt{grid-row:2;grid-column:1/-1}.r .bg{grid-row:3;grid-column:1/-1;height:14px}.bt{flex-wrap:wrap}}
+.lt{height:auto!important;font-size:21px;font-weight:800;letter-spacing:-.03em}</style>
+</head>
+<body>
+<div class="sample">모두의연구소가 만든 제안용 예시 화면입니다. 실제 대학의 자료가 아니며, 구매 건명, 기간, 날짜는 모두 가상입니다.</div>
+<div class="top"><div class="wrap"><div class="logo lt">○○대학교</div></div></div>
+<main><div class="board"><div class="wrap"><div class="hd"><div><h1>물품 구매 일정표 만들기</h1><p>시작일 하나만 바꾸면 뒤 일정과 안내문이 함께 바뀝니다.</p></div><div class="big" id="sum" aria-live="polite"></div></div>
+<div class="cond"><label>구매 건명<input id="name" type="text" value="2027년 사무실 PC 교체"></label><label>시작일<input id="open" type="date" value="2027-03-02"></label><label>완료 기한<input id="lim" type="date" value="2027-05-31"></label><label>우리 대학 쉬는 날<input id="off" type="text" placeholder="예: 5/4, 5/14"></label></div>
+<p id="err" role="alert" hidden></p>
+<div class="gt"><div class="r h"><span>단계</span><span>기간(일)</span><span>날짜</span><div class="ax" id="ax"></div><span>부서<br>안내</span><span></span></div><div id="rows"></div></div>
+<div class="bt"><button class="add" id="add">+ 단계 추가</button><span><b>┆</b> 완료 기한 · 주말과 2027년 공휴일은 자동으로 피합니다. «부서 안내»를 켠 단계만 부서에 보내는 글에 들어갑니다.</span></div></div></div>
+<div class="wrap msg"><div><h2>일정 알리기</h2><div id="tabs" role="group" aria-label="받는 사람 고르기"></div></div><div><div class="paper"><textarea id="msg" spellcheck="false" aria-label="보낼 글"></textarea></div><div><button class="btn" id="copy">글 복사</button><button class="btn l" id="ics">캘린더 파일 받기</button></div></div></div></main>
+<footer><div class="wrap">예시 화면 · 2027년 공휴일과 대체공휴일을 넣어 두었습니다. 다른 해의 공휴일과 새로 정해지는 임시공휴일은 «우리 대학 쉬는 날»에 적어 주세요. 단계별 기간은 예시입니다.<p class="notice">이 페이지는 모두의연구소가 교육 제안을 위해 만든 예시이며, 실제 대학이 운영하는 페이지가 아닙니다.</p></div></footer>
+<script>
+const $=i=>document.getElementById(i);let timer;
+const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.append(toast);
+function say(h,m){toast.innerHTML=`<b>${h}</b>${m}`;toast.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('on'),3500)}
+async function copy(s,m){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const x=document.createElement('textarea');x.value=s;document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}
+ ok?say('복사했습니다.',m):say('복사하지 못했습니다.','화면의 내용을 직접 복사해 주세요.')}
+const W='일월화수목금토',day=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const kd=(d,y=true)=>`${y?d.getUTCFullYear()+'년 ':''}${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${W[d.getUTCDay()]})`,ko=(v,y)=>kd(day(v),y);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fit(t,s,min=0){t.value=s;t.style.height='auto';t.style.height=Math.max(t.scrollHeight+4,min)+'px'}
+function tabs(keys,cur,set){$('tabs').innerHTML=keys.map((k,i)=>`<button data-i="${i}" aria-pressed="${k===cur}">${k}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.i;set(keys[i]);document.querySelector(`#tabs [data-i="${i}"]`).focus()}}}
+
+const HOL=new Set('1/1 2/8 2/9 3/1 5/3 5/5 5/13 7/19 8/16 9/14 9/15 9/16 10/4 10/11 12/27'.split(' ').map(x=>'2027/'+x)),D=864e5;
+// n 단계 이름, d 기간(일), p 부서에 알릴지, t 팀이 미리 할 일(이름을 바꾸면 빠진다)
+let S=[['부서 수요 조사',7,1,'신청 양식 준비'],['규격 · 예산 확정',5,0,'필요 사양과 예산 확인'],['견적 비교',7,0,'견적 받을 업체 확인'],['내부 결재',5,0,'결재 서류 준비'],['업체 계약',7,0,'계약 서류 확인'],['납품 · 설치',21,1,'부서별 설치 날짜 정하기'],['검수 · 지급',7,1,'검수 확인서 준비']].map(([n,d,p,t])=>({n,d,p:!!p,t,o:n}));
+let a='팀 공유용',P=[],spare=0;
+function rows(){$('rows').innerHTML=S.map((s,i)=>`<div class="r" data-i="${i}"><input class="n" type="text" aria-label="${i+1}번째 단계 이름" value="${esc(s.n)}"><input class="d" type="number" min="1" max="365" aria-label="${i+1}번째 단계 기간(일)" value="${s.d||''}"><span class="dt"></span><div class="bg"></div><input class="p" type="checkbox" aria-label="${i+1}번째 단계를 부서에 안내" ${s.p?'checked':''}><button class="x" aria-label="${i+1}번째 단계 빼기" title="단계 빼기">×</button></div>`).join('');draw()}
+function plan(){
+ if(!$('open').value||!$('lim').value)throw '시작일과 완료 기한을 넣어 주세요.';
+ if(!S.length)throw '단계를 하나 이상 넣어 주세요.';
+ if(S.some(s=>!Number.isInteger(s.d)||s.d<1||s.d>365))throw '단계별 기간에는 1부터 365까지의 숫자를 넣어 주세요.';
+ const off=$('off').value.split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const q=/^([0-9]{1,2})\/([0-9]{1,2})$/.exec(x);if(!q||q[1]<1||q[1]>12||q[2]<1||q[2]>31)throw '쉬는 날은 5/4, 9/17처럼 쉼표로 나눠 적어 주세요.';return +q[1]+'/'+ +q[2]});
+ const rest=d=>{const k=d.getUTCMonth()+1+'/'+d.getUTCDate();return d.getUTCDay()%6===0||off.includes(k)||HOL.has(d.getUTCFullYear()+'/'+k)},work=d=>{while(rest(d))d=new Date(+d+D);return d};
+ let c=day($('open').value);return S.map(s=>{const b=work(c),raw=new Date(+b+(s.d-1)*D),e=work(raw);c=new Date(+e+D);return {n:s.n.trim()||'(단계 이름)',pub:s.p,todo:s.n===s.o?s.t:'',b,e,mv:Math.round((e-raw)/D)}})}
+const span=p=>`${kd(p.b,false)} ~ ${kd(p.e,false)}`;
+function text(){
+ const n=$('name').value.trim()||'(구매 건명)',L=P[P.length-1],lim=ko($('lim').value);
+ if(a==='부서 안내용')return `안녕하세요. ${n} 일정을 안내드립니다.\n\n${P.filter(p=>p.pub).map(p=>`- ${p.n}: ${span(p)}`).join('\n')||'(부서에 안내할 단계를 골라 주세요)'}\n\n일정이 바뀌면 다시 안내드리겠습니다.\n감사합니다.`;
+ if(a==='결재 보고용')return `${n} 추진 일정\n\n- 전체 기간: ${kd(P[0].b)} ~ ${kd(L.e)}\n${P.map(p=>`- ${p.n} 마감: ${kd(p.e,false)}`).join('\n')}\n\n${spare>=0?`완료 기한(${lim})까지 ${spare}일의 여유가 있습니다.`:`완료 기한(${lim})보다 ${-spare}일 늦습니다. 시작일이나 단계별 기간을 조정해야 합니다.`}`;
+ return `[${n}] 일정 공유합니다.\n\n${P.map((p,i)=>`${i+1}. ${p.n}: ${span(p)}${p.todo?`\n   미리 할 일: ${p.todo}`:''}`).join('\n')}\n\n${spare>=0?`전체 여유는 ${spare}일입니다.`:`지금 일정은 ${-spare}일 늦습니다. 기간을 함께 조정해 주세요.`}`}
+function draw(){
+ tabs(['팀 공유용','부서 안내용','결재 보고용'],a,k=>{a=k;draw()});let er='';
+ try{P=plan()}catch(e){if(typeof e!=='string')throw e;er=e;P=[]}
+ $('err').textContent=er;$('err').hidden=!er;$('copy').disabled=$('ics').disabled=!!er;$('sum').className='big';
+ const R=[...document.querySelectorAll('#rows .r')];
+ if(er){$('sum').textContent='-';$('ax').innerHTML='';R.forEach(r=>{r.querySelector('.dt').textContent='';r.querySelector('.bg').innerHTML=''});fit($('msg'),'');return}
+ const s=+P[0].b,L=P[P.length-1],lim=+day($('lim').value)+D,tot=(Math.max(+L.e+D,lim)-s)*1.01,at=t=>(t-s)/tot*100;spare=Math.round((lim-D-L.e)/D);
+ $('sum').innerHTML=`<small>${kd(L.e)}에 끝납니다</small>${spare>=0?spare+'일 여유':-spare+'일 늦음'}`;if(spare<0)$('sum').className='big no';
+ let ax=`<i style="left:0">${P[0].b.getUTCMonth()+1}월</i>`,m=new Date(Date.UTC(P[0].b.getUTCFullYear(),P[0].b.getUTCMonth()+1,1)),step=tot/D>420?3:1;
+ for(let k=1;+m<s+tot;k++){if(k%step===0&&at(+m)>7&&at(+m)<95)ax+=`<i style="left:${at(+m)}%">${m.getUTCMonth()+1}월</i>`;m=new Date(Date.UTC(m.getUTCFullYear(),m.getUTCMonth()+1,1))}$('ax').innerHTML=ax;
+ P.forEach((p,i)=>{R[i].querySelector('.dt').innerHTML=span(p)+(p.mv?`<small>쉬는 날을 피해 ${p.mv}일 옮김</small>`:'');R[i].querySelector('.bg').innerHTML=`<i style="left:${at(+p.b)}%;width:${(p.e-p.b+D)/tot*100}%"></i>${lim>s?`<u style="left:${at(lim)}%"></u>`:''}`});
+ fit($('msg'),text())}
+for(const i of ['name','open','lim','off'])$(i).oninput=draw;
+$('rows').oninput=e=>{const s=S[e.target.closest('.r').dataset.i],c=e.target.classList;if(c.contains('n'))s.n=e.target.value;else if(c.contains('d'))s.d=e.target.valueAsNumber;else s.p=e.target.checked;draw()};
+$('rows').onclick=e=>{if(e.target.className==='x'){S.splice(+e.target.closest('.r').dataset.i,1);rows();$('add').focus()}};
+$('add').onclick=()=>{S.push({n:'새 단계',d:7,p:false,t:'',o:''});rows();const x=document.querySelector('#rows .r:last-child .n');x.focus();x.select()};
+$('copy').onclick=()=>copy($('msg').value,'메신저나 메일, 보고 문서에 붙여 넣으세요.');
+$('ics').onclick=()=>{const f=d=>d.toISOString().slice(0,10).replace(/-/g,''),q=x=>x.replace(/([\\;,])/g,'\\$1'),n=q($('name').value.trim()||'구매');
+ const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//demo//plan//KO',...P.flatMap((p,i)=>['BEGIN:VEVENT',`UID:${f(p.b)}-${i}@demo`,`DTSTAMP:${f(new Date())}T000000Z`,`DTSTART;VALUE=DATE:${f(p.b)}`,`DTEND;VALUE=DATE:${f(new Date(+p.e+D))}`,`SUMMARY:${n} - ${q(p.n)}`,'END:VEVENT']),'END:VCALENDAR'].join('\r\n');
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));l.download='구매일정.ics';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1000);say('캘린더 파일을 받았습니다.','구글 캘린더나 아웃룩에서 가져오면 됩니다.')};
+rows();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>참여 신청 서류 확인 도우미 | 모두의연구소 제안용 예시</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:#111;background:#fff;font:16px/1.6 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #e08700;outline-offset:2px}
+.sample{background:#222;color:#fff;font-size:14px;text-align:center;padding:6px 16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}.logo{display:block;height:36px}
+h1,h2,p{margin:0}h1,h2{letter-spacing:-.03em;line-height:1.3}
+textarea{display:block;width:100%;border:0;background:none;color:inherit;font:15px/1.7 Pretendard,"Malgun Gothic",sans-serif;resize:vertical}
+.btn{border:0;border-radius:8px;background:#5b3fd1;color:#fff;font-weight:700;padding:11px 22px}.btn:hover{background:#43299f}.btn.l{background:#e4edf8;color:#2a1a73}.btn.l:hover{background:#d2e1f3}.btn:disabled{opacity:.4;cursor:default}
+.hint{color:#4e5b6f;font-size:14px}
+footer{border-top:1px solid #d5e1ee;background:#fff;padding:18px 0 26px;color:#4e5b6f;font-size:14px}.notice{margin-top:8px}
+.toast{position:fixed;left:50%;top:24px;z-index:50;transform:translate(-50%,-16px);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#111;border-radius:10px;border-left:5px solid #5b3fd1;padding:13px 22px;box-shadow:0 6px 24px rgba(16,24,48,.28);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}.toast b{display:block}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:760px){.wrap{padding:0 16px}.logo{height:auto;max-width:80%}}
+
+body{background:#e6e1f8}.app{max-width:1240px;margin:22px auto 26px;display:grid;grid-template-columns:236px 350px 1fr;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 34px rgba(0,40,90,.13);min-height:690px}.app>*{min-width:0}
+.side{background:#f8f6fe;border-right:1px solid #e1dcf3;padding:24px 18px;display:flex;flex-direction:column}.side .logo{height:auto;width:100%;margin-bottom:24px}.side h1{font-size:23px}.side p{margin:6px 0 18px;color:#4e5b6f;font-size:14.5px}
+.side .btn{width:100%;padding:13px;background:#5b3fd1}.side .btn:hover{background:#43299f}#tabs{display:grid;gap:4px;margin-top:20px}#tabs button{display:flex;justify-content:space-between;border:0;border-radius:8px;background:none;padding:10px 14px;font-weight:600;text-align:left}#tabs button:hover{background:#ebe6fc}#tabs button[aria-pressed=true]{background:#dfd8fb;color:#2a1a73}
+.lst{border-right:1px solid #e1dcf3}.lst h2{padding:22px 20px 14px;font-size:20px;border-bottom:1px solid #e1dcf3}
+.it{display:grid;grid-template-columns:42px 1fr;gap:13px;align-items:center;width:100%;border:0;border-bottom:1px solid #ece8f8;background:#fff;padding:13px 20px;text-align:left}.it:hover{background:#faf8ff}.it[aria-pressed=true]{background:#efeafe;box-shadow:inset 4px 0 #5b3fd1}.it b{display:block;line-height:1.4}.it small{font-size:14px;color:#b3261e}.it.k small{color:#1d7044}
+.av{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fde7e5;color:#b3261e;font-weight:800}.k .av{background:#ddf2e6;color:#1d7044}
+#err{padding:18px 20px;color:#b3261e;font-weight:700}
+.rd{padding:22px 28px 26px}.rd h2{font-size:25px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.chips span{border-radius:20px;padding:5px 14px;font-size:14px;font-weight:600;background:#ddf2e6;color:#1d7044}.chips .no{background:#fde7e5;color:#b3261e}
+.ml{border:1px solid #e1dcf3;border-radius:12px;margin-bottom:14px}.ml div{padding:12px 20px;border-bottom:1px solid #e1dcf3;color:#4e5b6f;font-size:15px}.ml div b{color:#111;margin-left:10px}.ml textarea{padding:16px 20px;border-radius:0 0 12px 12px}.rd .hint{margin-top:10px}
+dialog{border:0;border-radius:16px;padding:26px 28px;width:min(680px,calc(100vw - 32px));box-shadow:0 20px 60px rgba(0,20,60,.4)}dialog::backdrop{background:rgba(0,25,60,.5)}dialog h2{font-size:23px}dialog .hint{margin:4px 0 14px}#list{white-space:pre;overflow:auto;height:250px;tab-size:25;font-size:14px;border:1px solid #b9c9da;border-radius:10px;padding:13px 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 20px}.two label{font-weight:600;font-size:15px}.two input{display:block;width:100%;height:42px;margin-top:4px;border:1px solid #b9c9da;border-radius:8px;padding:0 12px;font-weight:400}
+@media(max-width:1080px){.app{grid-template-columns:220px 1fr;margin:0;border-radius:0}.rd{grid-column:1/-1;border-top:1px solid #e1dcf3}.lst{border:0}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{border:0;padding:18px 16px}.side .logo{width:78%;margin-bottom:16px}#tabs{grid-template-columns:repeat(3,1fr)}#tabs button{padding:10px 8px;font-size:15px}.rd{padding:20px 16px}dialog{padding:20px 16px}}
+.lt{height:auto!important;font-size:21px;font-weight:800;letter-spacing:-.03em}</style>
+</head>
+<body>
+<div class="sample">모두의연구소가 만든 제안용 예시 화면입니다. 실제 대학의 자료가 아니며, 학생과 접수 내용은 모두 가상입니다.</div>
+<main class="app"><div class="side"><div class="logo lt">○○대학교</div><h1>참여 신청<br>서류 확인</h1><p>빠진 서류를 찾고, 학생마다 보낼 메일을 써 줍니다.</p><button class="btn" id="paste">명단 붙여 넣기</button><div id="tabs" role="group" aria-label="보기 고르기"></div></div>
+<div class="lst"><h2 id="sum" aria-live="polite"></h2><p id="err" role="alert" hidden></p><div id="rows"></div></div>
+<div class="rd" id="rd"><h2 id="tt"></h2><div class="chips" id="chips"></div><div class="ml"><div>제목 <b id="sj"></b></div><textarea id="msg" spellcheck="false" aria-label="메일 내용"></textarea></div><button class="btn" id="copy">메일 복사</button><p class="hint">보내기 전에 고쳐 쓸 수 있습니다.</p></div></main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">접수 명단 붙여 넣기</h2><p class="hint">엑셀 표를 제목 줄까지 복사해 붙여 넣습니다. 낸 서류는 O로 적습니다.</p><textarea id="list" spellcheck="false" wrap="off" aria-label="접수 명단"></textarea><div class="two"><label>참여 대상<input id="area" type="text" value="공과대학"></label><label>보완 마감일<input id="due" type="date" value="2027-03-12"></label></div><button class="btn" id="ok">확인 결과 보기</button></dialog>
+<footer><div class="wrap">예시 화면 · 붙여 넣은 내용은 이 화면에서만 처리하며 어디로도 보내지 않습니다. 선발 여부는 판단하지 않습니다.<p class="notice">이 페이지는 모두의연구소가 교육 제안을 위해 만든 예시이며, 실제 대학이 운영하는 페이지가 아닙니다.</p></div></footer>
+<script>
+const $=i=>document.getElementById(i);let timer;
+const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.append(toast);
+function say(h,m){toast.innerHTML=`<b>${h}</b>${m}`;toast.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('on'),3500)}
+async function copy(s,m){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch{const x=document.createElement('textarea');x.value=s;document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}
+ ok?say('복사했습니다.',m):say('복사하지 못했습니다.','화면의 내용을 직접 복사해 주세요.')}
+const W='일월화수목금토',day=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+const kd=(d,y=true)=>`${y?d.getUTCFullYear()+'년 ':''}${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${W[d.getUTCDay()]})`,ko=(v,y)=>kd(day(v),y);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fit(t,s,min=0){t.value=s;t.style.height='auto';t.style.height=Math.max(t.scrollHeight+4,min)+'px'}
+function tabs(keys,cur,set){$('tabs').innerHTML=keys.map((k,i)=>`<button data-i="${i}" aria-pressed="${k===cur}">${k}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.i;set(keys[i]);document.querySelector(`#tabs [data-i="${i}"]`).focus()}}}
+$('list').value=[['이름','소속','참여 신청서','재학증명서','개인정보 동의서'],['A학생','공과대학','O','O','O'],['B학생','공과대학','O','',''],['C학생','경영대학','O','O','O'],['D학생','공과대학','O','O','O'],['E학생','공과대학','O','O','O'],['E학생','공과대학','O','O','O'],['F학생','공과대학','O','O','O']].map(r=>r.join('\t')).join('\n');
+let m='전체',sel=null,R=[];
+function check(){
+ const L=$('list').value.split('\n').filter(x=>x.trim()).map(x=>x.split('\t').map(y=>y.trim()));
+ if(L.length<2||L[0].length<3)throw '제목 줄과 학생을 한 명 이상 붙여 넣어 주세요. 엑셀에서 복사하면 칸이 자동으로 나뉩니다.';
+ const H=L[0],N=L.slice(1).map(r=>r[0]),area=$('area').value.trim();
+ return L.slice(1).map((r,i)=>{const miss=H.slice(2).filter((h,j)=>!/^(o|ㅇ|○|예|y)$/i.test(r[j+2]||'')),far=area&&!(r[1]||'').includes(area),dup=r[0]&&N.filter(x=>x===r[0]).length>1;
+  return {i,docs:H.slice(2),name:r[0]||'(이름 없음)',area:r[1]||'빈칸',miss,far,dup,bad:miss.length||far||dup,why:[miss.length?miss.join(', ')+' 없음':'',far?`소속 확인 (${r[1]||'빈칸'})`:'',dup?'두 번 신청':''].filter(Boolean).join(' · ')}})}
+function mail(r){
+ const top=`안녕하세요, ${r.name}님.\n사업단 프로그램에 신청해 주셔서 감사합니다.\n\n`,d=$('due').value;
+ if(!r.bad)return top+'제출하신 서류를 모두 확인했습니다. 추가로 내실 서류는 없습니다.\n선발 결과는 심사가 끝난 뒤 안내드리겠습니다.\n\n감사합니다.';
+ const q=[...r.miss.map(x=>`${x}: 접수된 파일이 없습니다. 파일을 보내 주세요.`),r.far?`소속: «${r.area}»으로 적혀 있습니다. 이번 프로그램은 ${$('area').value.trim()} 학생이 대상이니 소속을 다시 확인해 주세요.`:'',r.dup?'신청 건수: 같은 이름으로 두 번 접수되었습니다. 어느 신청을 사용할지 알려 주세요.':''].filter(Boolean);
+ return top+`신청 내용을 확인하던 중 아래 ${q.length}가지가 필요해 연락드립니다.\n\n${q.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n\n${d?ko(d)+'까지 ':''}이 메일에 회신해 주시면 됩니다.\n\n감사합니다.`}
+
+function draw(){
+ try{R=check();$('err').hidden=true}catch(e){if(typeof e!=='string')throw e;R=[];$('err').textContent=e;$('err').hidden=false}
+ const bad=R.filter(r=>r.bad),V=m==='전체'?R:R.filter(r=>!!r.bad===(m==='보완 필요'));
+ tabs(['전체','보완 필요','확인 완료'],m,k=>{m=k;draw()});[R.length,bad.length,R.length-bad.length].forEach((n,i)=>$('tabs').children[i].insertAdjacentHTML('beforeend',`<span>${n}</span>`));
+ $('sum').textContent=R.length?`${R.length}건 중 ${bad.length}건 보완 필요`:'접수 명단';
+ if(!V.some(r=>r.i===sel))sel=((V.find(r=>r.bad)||V[0])||{i:null}).i;
+ $('rows').innerHTML=V.map(r=>`<button class="it ${r.bad?'':'k'}" data-i="${r.i}" aria-pressed="${r.i===sel}"><span class="av" aria-hidden="true">${esc([...r.name][0])}</span><span><b>${esc(r.name)}</b><small>${r.bad?esc(r.why):'서류 확인 완료'}</small></span></button>`).join('');
+ const r=R.find(x=>x.i===sel);$('rd').hidden=!r;if(!r)return;
+ $('tt').textContent=r.name;$('sj').textContent=r.bad?'신청 내용 보완 요청드립니다':'신청 서류 확인을 마쳤습니다';
+ $('chips').innerHTML=r.docs.map(d=>{const n=r.miss.includes(d);return `<span class="${n?'no':''}">${esc(d)} ${n?'없음':'확인'}</span>`}).join('')+`<span class="${r.far?'no':''}">${esc(r.area)}</span>`+(r.dup?'<span class="no">두 번 신청</span>':'');
+ fit($('msg'),mail(r),300)}
+for(const i of ['list','area','due'])$(i).oninput=draw;
+$('paste').onclick=()=>{$('dlg').showModal();$('list').focus();$('list').select()};$('ok').onclick=()=>$('dlg').close();
+$('rows').onclick=e=>{const t=e.target.closest('.it');if(t){sel=+t.dataset.i;draw();document.querySelector('.it[aria-pressed=true]').focus({preventScroll:true});if(innerWidth<1081)$('rd').scrollIntoView()}};
+$('copy').onclick=()=>copy($('msg').value,'메일에 붙여 넣으세요.');draw();
+</script>
+</body>
+</html>
