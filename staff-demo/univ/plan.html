@@ -39,6 +39,19 @@ footer{border-top:1px solid #d5e1ee;background:#fff;padding:18px 0 26px;color:#4
 .paper{border:1px solid #cbd4d9;border-radius:10px;padding:18px 22px}.paper+div{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:760px){.hd,.msg{grid-template-columns:minmax(0,1fr);gap:18px}.big{text-align:left;font-size:36px}.cond{grid-template-columns:1fr 1fr}.cond label:first-child,.cond label:last-child{grid-column:1/-1}.r.h{display:none}.r{grid-template-columns:1fr 70px 30px 34px;gap:7px 10px;padding:11px 0}.r .dt{grid-row:2;grid-column:1/-1}.r .bg{grid-row:3;grid-column:1/-1;height:14px}.bt{flex-wrap:wrap}}
 .lt{height:auto!important;font-size:21px;font-weight:800;letter-spacing:-.03em}</style>
+<meta name="ga4-measurement-id" content="G-5VD787JWYW">
+<script>
+/* 방문 통계(GA4). 화면에 입력한 내용은 보내지 않고, 페이지 보기와 버튼을 눌렀다는 사실만 셉니다. */
+(()=>{if(location.hostname!=='reco.modulabs.co.kr')return;
+const id=document.querySelector('meta[name="ga4-measurement-id"]').content,base={page_section:'univ_proposal_staff',content_group:'대학 제안서 교직원용'};
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config',id,base);
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+const track=(n,p)=>gtag('event',n,{...base,demo_name:'구매 일정표 만들기',...p});let used=false;track('univ_demo_page_view');
+document.addEventListener('click',e=>{const b=e.target.closest('button,input,textarea,select,[data-i]');if(!b)return;
+if(!used){used=true;track('univ_demo_start')}
+if(['copy','save','ics'].includes(b.id))track('univ_demo_result',{result_type:b.id})},true)})();
+</script>
 </head>
 <body>
 <div class="sample">모두의연구소가 만든 제안용 예시 화면입니다. 실제 대학의 자료가 아니며, 구매 건명, 기간, 날짜는 모두 가상입니다.</div>

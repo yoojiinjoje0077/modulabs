@@ -31,6 +31,19 @@ main{max-width:1280px;margin:0 auto;padding:30px 40px 10px;display:grid;grid-tem
 footer{color:#5b6a62}
 @media(max-width:980px){main{grid-template-columns:minmax(0,1fr);padding:22px 12px 6px;gap:22px}h1{font-size:46px}.a{padding:0 4px}.b{padding:14px 10px 16px}.t{--h:42px;column-gap:4px;grid-template-columns:26px repeat(5,minmax(0,1fr))}.fr{font-size:14px}.hr span{font-size:13px}}
 </style>
+<meta name="ga4-measurement-id" content="G-5VD787JWYW">
+<script>
+/* 방문 통계(GA4). 화면에 입력한 내용은 보내지 않고, 페이지 보기와 버튼을 눌렀다는 사실만 셉니다. */
+(()=>{if(location.hostname!=='reco.modulabs.co.kr')return;
+const id=document.querySelector('meta[name="ga4-measurement-id"]').content,base={page_section:'univ_proposal_student',content_group:'대학 제안서 학생용'};
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config',id,base);
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+const track=(n,p)=>gtag('event',n,{...base,demo_name:'팀플 시간 맞추기',...p});let used=false;track('univ_demo_page_view');
+document.addEventListener('click',e=>{const b=e.target.closest('button,input,textarea,select,[data-i]');if(!b)return;
+if(!used){used=true;track('univ_demo_start')}
+if(['copy','save','ics'].includes(b.id))track('univ_demo_result',{result_type:b.id})},true)})();
+</script>
 </head>
 <body>
 <div class="sample">모두의연구소가 만든 학생 교육 예시입니다. 팀원 이름과 시간표는 가상입니다.</div>

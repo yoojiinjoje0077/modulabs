@@ -28,6 +28,19 @@ footer{color:#bcb7c9}
 @media(max-width:1100px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.r{grid-column:1/-1}}
 @media(max-width:700px){main{display:flex;flex-direction:column;align-items:stretch;padding:24px 16px;gap:24px}h1{font-size:34px}}
 </style>
+<meta name="ga4-measurement-id" content="G-5VD787JWYW">
+<script>
+/* 방문 통계(GA4). 화면에 입력한 내용은 보내지 않고, 페이지 보기와 버튼을 눌렀다는 사실만 셉니다. */
+(()=>{if(location.hostname!=='reco.modulabs.co.kr')return;
+const id=document.querySelector('meta[name="ga4-measurement-id"]').content,base={page_section:'univ_proposal_student',content_group:'대학 제안서 학생용'};
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config',id,base);
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+const track=(n,p)=>gtag('event',n,{...base,demo_name:'공모전 포스터 만들기',...p});let used=false;track('univ_demo_page_view');
+document.addEventListener('click',e=>{const b=e.target.closest('button,input,textarea,select,[data-i]');if(!b)return;
+if(!used){used=true;track('univ_demo_start')}
+if(['copy','save','ics'].includes(b.id))track('univ_demo_result',{result_type:b.id})},true)})();
+</script>
 </head>
 <body>
 <div class="sample">모두의연구소가 만든 학생 교육 예시입니다. 행사 이름과 날짜는 가상입니다.</div>

@@ -35,6 +35,19 @@ dialog{border:0;border-radius:16px;padding:26px 28px;width:min(680px,calc(100vw 
 @media(max-width:1080px){.app{grid-template-columns:220px 1fr;margin:0;border-radius:0}.rd{grid-column:1/-1;border-top:1px solid #e1dcf3}.lst{border:0}}
 @media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{border:0;padding:18px 16px}.side .logo{width:78%;margin-bottom:16px}#tabs{grid-template-columns:repeat(3,1fr)}#tabs button{padding:10px 8px;font-size:15px}.rd{padding:20px 16px}dialog{padding:20px 16px}}
 .lt{height:auto!important;font-size:21px;font-weight:800;letter-spacing:-.03em}</style>
+<meta name="ga4-measurement-id" content="G-5VD787JWYW">
+<script>
+/* 방문 통계(GA4). 화면에 입력한 내용은 보내지 않고, 페이지 보기와 버튼을 눌렀다는 사실만 셉니다. */
+(()=>{if(location.hostname!=='reco.modulabs.co.kr')return;
+const id=document.querySelector('meta[name="ga4-measurement-id"]').content,base={page_section:'univ_proposal_staff',content_group:'대학 제안서 교직원용'};
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config',id,base);
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+const track=(n,p)=>gtag('event',n,{...base,demo_name:'신청 서류 확인',...p});let used=false;track('univ_demo_page_view');
+document.addEventListener('click',e=>{const b=e.target.closest('button,input,textarea,select,[data-i]');if(!b)return;
+if(!used){used=true;track('univ_demo_start')}
+if(['copy','save','ics'].includes(b.id))track('univ_demo_result',{result_type:b.id})},true)})();
+</script>
 </head>
 <body>
 <div class="sample">모두의연구소가 만든 제안용 예시 화면입니다. 실제 대학의 자료가 아니며, 학생과 접수 내용은 모두 가상입니다.</div>

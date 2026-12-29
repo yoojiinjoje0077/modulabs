@@ -35,6 +35,19 @@ h2{font-size:17px;margin-bottom:12px}
 footer{color:#555}
 @media(max-width:900px){main{padding:20px 16px}.g{grid-template-columns:minmax(0,1fr);gap:34px}.pv{position:static;order:-1}.sheet{padding:22px 18px}#txt{font-size:17px;min-height:0}h1{margin:20px 0 22px}#tabs{width:100%}#tabs button{flex:1;padding:10px 6px;white-space:nowrap}.k{grid-template-columns:minmax(0,1fr) auto;gap:6px}.k textarea,.k input{grid-column:1/-1;grid-row:2}.mv button{width:40px;height:40px}.tip{grid-template-columns:minmax(0,1fr);gap:22px}}
 </style>
+<meta name="ga4-measurement-id" content="G-5VD787JWYW">
+<script>
+/* 방문 통계(GA4). 화면에 입력한 내용은 보내지 않고, 페이지 보기와 버튼을 눌렀다는 사실만 셉니다. */
+(()=>{if(location.hostname!=='reco.modulabs.co.kr')return;
+const id=document.querySelector('meta[name="ga4-measurement-id"]').content,base={page_section:'univ_proposal_student',content_group:'대학 제안서 학생용'};
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config',id,base);
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);
+const track=(n,p)=>gtag('event',n,{...base,demo_name:'경험 정리 노트',...p});let used=false;track('univ_demo_page_view');
+document.addEventListener('click',e=>{const b=e.target.closest('button,input,textarea,select,[data-i]');if(!b)return;
+if(!used){used=true;track('univ_demo_start')}
+if(['copy','save','ics'].includes(b.id))track('univ_demo_result',{result_type:b.id})},true)})();
+</script>
 </head>
 <body>
 <div class="sample">모두의연구소가 만든 학생 교육 예시입니다. 적혀 있는 경험은 가상입니다.</div>
