@@ -473,7 +473,7 @@
   const pv = new URLSearchParams(location.search).get('preview');
   const now = pv === 'open' ? Date.parse('2026-12-23T00:00:00+09:00') : pv === 'end' ? Date.parse('2027-01-01T00:00:00+09:00') : pv === 'start' ? Date.parse('2027-01-04T00:00:00+09:00') : Date.now();
   const OPEN = Date.parse('2026-12-23T00:00:00+09:00');   // 수강 신청 시작 → 과정 카드에 신청 링크
-  const END1 = Date.parse('2027-01-01T00:00:00+09:00');   // 1% 과정 국비 마감(12/31) 지나면 1% 칸 빼기
+  const END1 = Date.parse('2026-12-31T18:00:00+09:00');   // 1% 과정 국비 마감(12/31 18시) 지나면 1% 칸 빼기
   const START = Date.parse('2027-01-04T00:00:00+09:00');  // 첫 개강 지나면 «개강까지 기다리지 않고» 문구 바꾸기
   if (now >= OPEN) {
     const step = document.getElementById('step-open');
